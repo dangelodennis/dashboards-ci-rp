@@ -1,0 +1,307 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Syne:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:var(--color-text-primary);font-size:14px}
+.db{background:var(--color-background-tertiary);padding-bottom:2rem}
+.topbar{background:#1E3A5F;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo-pill{background:rgba(255,255,255,0.15);border-radius:6px;padding:4px 10px;font-family:'Syne',sans-serif;font-size:12px;font-weight:600;color:#fff;letter-spacing:0.04em}
+.topbar-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:600;color:#fff;margin-left:12px}
+.cycle-pill{background:#C31C21;border-radius:6px;padding:4px 12px;font-size:12px;font-weight:500;color:#fff}
+.nav{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);display:flex;overflow-x:auto;padding:0 20px}
+.nav-item{padding:12px 16px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;user-select:none}
+.nav-item.active{color:#1E3A5F;border-bottom-color:#1E3A5F;font-weight:500}
+@media(prefers-color-scheme:dark){.nav-item.active{color:#5A9BF0;border-bottom-color:#5A9BF0}}
+.content{padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.tab-panel{display:none}.tab-panel.active{display:flex;flex-direction:column;gap:14px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;position:relative;overflow:hidden}
+.kpi-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em}
+.kpi-value{font-family:'Syne',sans-serif;font-size:28px;font-weight:600;line-height:1}
+.kpi-sub{font-size:11px;margin-top:5px;color:var(--color-text-secondary)}
+.up{color:#0F6E56}.dn{color:#A32D2D}
+.kpi-accent{position:absolute;top:0;right:0;width:4px;height:100%;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px}
+.card-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.card-title i{font-size:15px;color:var(--color-text-secondary)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row23{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500}
+.bg{background:#E1F5EE;color:#085041}.ba{background:#FAEEDA;color:#633806}.br{background:#FCEBEB;color:#791F1F}.bb{background:#E6F1FB;color:#0C447C}.bgr{background:#D3D1C7;color:#444441}
+@media(prefers-color-scheme:dark){.bg{background:#085041;color:#9FE1CB}.ba{background:#633806;color:#FAC775}.br{background:#791F1F;color:#F7C1C1}.bb{background:#0C447C;color:#B5D4F4}.bgr{background:#444441;color:#D3D1C7}}
+.at-table{width:100%;border-collapse:collapse}
+.at-table th{font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.04em;padding:0 8px 8px;text-align:left;border-bottom:0.5px solid var(--color-border-tertiary)}
+.at-table td{padding:8px 8px;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px;vertical-align:middle}
+.at-table tr:last-child td{border-bottom:none}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px}
+.stat-row:last-child{border-bottom:none}
+.prog-bar-wrap{flex:1;background:var(--color-background-secondary);border-radius:3px;height:8px;overflow:hidden;margin:0 10px}
+.prog-bar{height:100%;border-radius:3px}
+.risk-card{border-radius:var(--border-radius-md);padding:12px 14px;margin-bottom:6px;display:flex;align-items:flex-start;gap:10px}
+.risk-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.status-legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.status-chip{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--color-text-secondary)}
+.status-dot{width:8px;height:8px;border-radius:50%}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Dashboard de Rematrícula — Cultura Inglesa RP</h2>
+
+<div class="db">
+  <div class="topbar">
+    <div style="display:flex;align-items:center">
+      <span class="logo-pill">CI RP</span>
+      <span class="topbar-title">Rematrícula</span>
+    </div>
+    <span class="cycle-pill">Ciclo: Jul/Ago 2026</span>
+  </div>
+
+  <div class="nav">
+    <div class="nav-item active" onclick="setTab('geral',this)">Visão geral</div>
+    <div class="nav-item" onclick="setTab('lista',this)">Lista de alunos</div>
+    <div class="nav-item" onclick="setTab('professor',this)">Por professor</div>
+    <div class="nav-item" onclick="setTab('risco',this)">Em risco</div>
+    <div class="nav-item" onclick="setTab('historico',this)">Ciclo anterior</div>
+  </div>
+
+  <div class="content">
+
+    <!-- GERAL -->
+    <div class="tab-panel active" id="tab-geral">
+      <div class="kpi-row" id="kpi-geral"></div>
+      <div class="row2">
+        <div class="card">
+          <div class="card-title"><i class="ti ti-chart-donut" aria-hidden="true"></i>Status do ciclo atual</div>
+          <div style="position:relative;width:100%;height:180px"><canvas id="statusChart" role="img" aria-label="Status de rematrícula dos alunos elegíveis">Distribuição dos alunos por status de rematrícula.</canvas></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px" id="status-legend-geral"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-calendar" aria-hidden="true"></i>Progresso do ciclo</div>
+          <div style="position:relative;width:100%;height:180px"><canvas id="progressChart" role="img" aria-label="Progresso semanal de rematrículas confirmadas">Rematrículas confirmadas por semana do ciclo.</canvas></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="card">
+          <div class="card-title"><i class="ti ti-coin" aria-hidden="true"></i>Projeção de receita</div>
+          <div id="receita-wrap"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-school" aria-hidden="true"></i>Conversão por nível</div>
+          <div id="nivel-wrap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LISTA -->
+    <div class="tab-panel" id="tab-lista">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px" id="filtros-lista">
+        <button onclick="filterLista('todos',this)" class="period-btn active" style="background:rgba(30,58,95,0.1);border:1px solid rgba(30,58,95,0.3);color:var(--color-text-primary);border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer">Todos</button>
+        <button onclick="filterLista('nao_abordado',this)" class="period-btn" style="background:transparent;border:1px solid var(--color-border-tertiary);color:var(--color-text-secondary);border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer">Não abordado</button>
+        <button onclick="filterLista('em_contato',this)" class="period-btn" style="background:transparent;border:1px solid var(--color-border-tertiary);color:var(--color-text-secondary);border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer">Em contato</button>
+        <button onclick="filterLista('confirmado',this)" class="period-btn" style="background:transparent;border:1px solid var(--color-border-tertiary);color:var(--color-text-secondary);border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer">Confirmado</button>
+        <button onclick="filterLista('perdido',this)" class="period-btn" style="background:transparent;border:1px solid var(--color-border-tertiary);color:var(--color-text-secondary);border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer">Perdido</button>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <table class="at-table" style="width:100%">
+          <thead><tr>
+            <th style="padding:12px 16px">Aluno</th>
+            <th style="padding:12px 8px">Nível</th>
+            <th style="padding:12px 8px">Professor</th>
+            <th style="padding:12px 8px;text-align:center">Status</th>
+            <th style="padding:12px 8px;text-align:right">Vencimento</th>
+            <th style="padding:12px 8px;text-align:center">Risco</th>
+          </tr></thead>
+          <tbody id="lista-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- POR PROFESSOR -->
+    <div class="tab-panel" id="tab-professor">
+      <div class="kpi-row" id="kpi-prof"></div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-users" aria-hidden="true"></i>Taxa de rematrícula por professor responsável pela turma</div>
+        <table class="at-table" id="prof-table"></table>
+      </div>
+    </div>
+
+    <!-- EM RISCO -->
+    <div class="tab-panel" id="tab-risco">
+      <div class="kpi-row" id="kpi-risco"></div>
+      <div class="card">
+        <div class="card-title" style="color:#993C1D"><i class="ti ti-alert-triangle" style="color:#993C1D" aria-hidden="true"></i>Alunos elegíveis com sinais de risco</div>
+        <div id="risco-lista"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-info-circle" aria-hidden="true"></i>Como interpretar o risco</div>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--color-text-secondary);line-height:1.6">
+          <p>O risco é calculado pela combinação de três fatores: frequência abaixo de 75% nas últimas 4 semanas, sem sinalização positiva registrada no ciclo atual, e tempo de resposta acima de 7 dias em contatos anteriores.</p>
+          <p>Ação recomendada: o professor da turma deve fazer uma abordagem qualitativa antes de qualquer contato comercial.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTÓRICO -->
+    <div class="tab-panel" id="tab-historico">
+      <div class="kpi-row" id="kpi-hist"></div>
+      <div class="row2">
+        <div class="card">
+          <div class="card-title"><i class="ti ti-arrows-diff" aria-hidden="true"></i>Ciclo atual vs anterior</div>
+          <div style="position:relative;width:100%;height:200px"><canvas id="histChart" role="img" aria-label="Comparativo de rematrícula ciclo atual vs anterior por nível">Comparativo de conversão por nível entre ciclo atual e anterior.</canvas></div>
+          <div style="display:flex;gap:14px;margin-top:10px">
+            <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary)"><span style="width:10px;height:10px;border-radius:2px;background:#1E3A5F;display:inline-block"></span>Atual (Jul/26)</span>
+            <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary)"><span style="width:10px;height:10px;border-radius:2px;background:#B5D4F4;display:inline-block"></span>Anterior (Jan/26)</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-trending-up" aria-hidden="true"></i>O que melhorou</div>
+          <div id="melhoria-wrap"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const STATUS_CONFIG={
+  confirmado:{l:'Confirmado',c:'#0F6E56',bg:'#E1F5EE',tc:'#085041',badge:'bg'},
+  em_contato:{l:'Em contato',c:'#1D5FAD',bg:'#E6F1FB',tc:'#0C447C',badge:'bb'},
+  aguardando:{l:'Aguardando resp.',c:'#BA7517',bg:'#FAEEDA',tc:'#633806',badge:'ba'},
+  nao_abordado:{l:'Não abordado',c:'#888780',bg:'#F1EFE8',tc:'#444441',badge:'bgr'},
+  perdido:{l:'Perdido',c:'#A32D2D',bg:'#FCEBEB',tc:'#791F1F',badge:'br'}
+};
+
+const ALUNOS=[
+  {nome:'Ana Carolina M.',nivel:'Teenagers',prof:'Marcelo',status:'confirmado',venc:'12/Jul',risco:'baixo',freq:92,dias:0},
+  {nome:'Bruno Tavares',nivel:'Adults',prof:'Christiane',status:'confirmado',venc:'10/Jul',risco:'baixo',freq:88,dias:0},
+  {nome:'Camila Ribeiro',nivel:'Young Learners',prof:'Aline',status:'em_contato',venc:'15/Jul',risco:'médio',freq:78,dias:2},
+  {nome:'Diego Santos',nivel:'Business',prof:'Erik',status:'aguardando',venc:'08/Jul',risco:'alto',freq:64,dias:6},
+  {nome:'Fernanda Lima',nivel:'Teenagers',prof:'Andy',status:'em_contato',venc:'14/Jul',risco:'baixo',freq:85,dias:1},
+  {nome:'Gabriel Costa',nivel:'Adults',prof:'Christiane',status:'nao_abordado',venc:'18/Jul',risco:'médio',freq:71,dias:0},
+  {nome:'Helena Vieira',nivel:'Young Learners',prof:'Aline',status:'confirmado',venc:'10/Jul',risco:'baixo',freq:94,dias:0},
+  {nome:'Igor Mendes',nivel:'Teenagers',prof:'Marcelo',status:'perdido',venc:'05/Jul',risco:'—',freq:55,dias:12},
+  {nome:'Julia Fonseca',nivel:'Adults',prof:'Monica',status:'nao_abordado',venc:'20/Jul',risco:'alto',freq:62,dias:0},
+  {nome:'Kleber Alves',nivel:'Business',prof:'Erik',status:'em_contato',venc:'12/Jul',risco:'médio',freq:75,dias:3},
+  {nome:'Laura Pinto',nivel:'Young Learners',prof:'Judelyn',status:'confirmado',venc:'09/Jul',risco:'baixo',freq:97,dias:0},
+  {nome:'Matheus Rocha',nivel:'Teenagers',prof:'Andy',status:'aguardando',venc:'11/Jul',risco:'alto',freq:61,dias:8},
+  {nome:'Natália Cruz',nivel:'Adults',prof:'Christiane',status:'confirmado',venc:'10/Jul',risco:'baixo',freq:89,dias:0},
+  {nome:'Otávio Ramos',nivel:'Young Learners',prof:'Beatriz',status:'nao_abordado',venc:'22/Jul',risco:'médio',freq:73,dias:0},
+  {nome:'Paula Gomes',nivel:'Business',prof:'Erik',status:'perdido',venc:'03/Jul',risco:'—',freq:48,dias:15},
+];
+
+let filtroAtivo='todos';
+let charts={};
+
+function destroyChart(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
+
+function kpiHTML(kpis){
+  return kpis.map(k=>{
+    const cl=k.up===true?'up':k.up===false?'dn':'';
+    return `<div class="kpi"><div class="kpi-accent" style="background:${k.t}"></div><div class="kpi-label">${k.l}</div><div class="kpi-value">${k.v}</div><div class="kpi-sub"><span class="${cl}">${k.s}</span></div></div>`;
+  }).join('');
+}
+
+function setTab(tab,el){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  renderTab(tab);
+}
+
+function filterLista(f,btn){
+  filtroAtivo=f;
+  document.querySelectorAll('#filtros-lista button').forEach(b=>{
+    b.style.background='transparent';b.style.color='var(--color-text-secondary)';
+    b.style.border='1px solid var(--color-border-tertiary)';
+  });
+  btn.style.background='rgba(30,58,95,0.1)';btn.style.color='var(--color-text-primary)';
+  btn.style.border='1px solid rgba(30,58,95,0.3)';
+  renderListaBody(f);
+}
+
+function renderListaBody(f){
+  const filtered=f==='todos'?ALUNOS:ALUNOS.filter(a=>a.status===f);
+  const tbody=document.getElementById('lista-body');
+  tbody.innerHTML=filtered.map(a=>{
+    const sc=STATUS_CONFIG[a.status];
+    const riskC=a.risco==='alto'?'#A32D2D':a.risco==='médio'?'#BA7517':a.risco==='baixo'?'#0F6E56':'#888780';
+    const riskBg=a.risco==='alto'?'#FCEBEB':a.risco==='médio'?'#FAEEDA':a.risco==='baixo'?'#E1F5EE':'#F1EFE8';
+    return `<tr><td style="padding:9px 16px;font-size:13px;font-weight:500">${a.nome}</td><td style="padding:9px 8px;font-size:12px;color:var(--color-text-secondary)">${a.nivel}</td><td style="padding:9px 8px;font-size:12px;color:var(--color-text-secondary)">${a.prof}</td><td style="padding:9px 8px;text-align:center"><span class="badge ${sc.badge}">${sc.l}</span></td><td style="padding:9px 8px;font-size:12px;text-align:right;color:var(--color-text-secondary)">${a.venc}</td><td style="padding:9px 8px;text-align:center"><span style="display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500;background:${riskBg};color:${riskC}">${a.risco}</span></td></tr>`;
+  }).join('');
+}
+
+function renderTab(tab){
+  if(tab==='geral'){
+    document.getElementById('kpi-geral').innerHTML=kpiHTML([
+      {l:'Elegíveis',v:'487',s:'alunos no ciclo',t:'#1E3A5F',up:null},
+      {l:'Confirmados',v:'214',s:'43,9% dos elegíveis',t:'#0F6E56',up:true},
+      {l:'Em contato / Aguard.',v:'118',s:'24,2% — em aberto',t:'#BA7517',up:null},
+      {l:'Perdidos',v:'29',s:'5,9% do total',t:'#A32D2D',up:false}
+    ]);
+    destroyChart('status');destroyChart('progress');
+    charts['status']=new Chart(document.getElementById('statusChart'),{type:'doughnut',data:{labels:Object.values(STATUS_CONFIG).map(s=>s.l),datasets:[{data:[214,68,50,126,29],backgroundColor:Object.values(STATUS_CONFIG).map(s=>s.c),borderWidth:2,borderColor:'var(--color-background-primary)'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false}}}});
+    document.getElementById('status-legend-geral').innerHTML=Object.entries(STATUS_CONFIG).map(([k,s])=>`<span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary)"><span style="width:8px;height:8px;border-radius:50%;background:${s.c};display:inline-block"></span>${s.l}</span>`).join('');
+    charts['progress']=new Chart(document.getElementById('progressChart'),{type:'line',data:{labels:['S1','S2','S3','S4','S5','S6'],datasets:[{label:'Confirmados',data:[38,72,114,163,196,214],borderColor:'#0F6E56',backgroundColor:'rgba(15,110,86,0.08)',fill:true,tension:0.3,pointRadius:4,borderWidth:2},{label:'Meta',data:[80,160,240,320,400,487],borderColor:'#BA7517',borderDash:[5,3],borderWidth:2,pointRadius:0,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:10},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#888'},grid:{color:'rgba(128,128,128,0.1)'}}}}});
+    document.getElementById('receita-wrap').innerHTML=`<div class="stat-row"><span>Receita confirmada</span><span style="font-weight:500;color:#0F6E56">R$ 89.880</span></div><div class="stat-row"><span>Receita em risco (perdido + não abordado)</span><span style="font-weight:500;color:#A32D2D">R$ 64.890</span></div><div class="stat-row"><span>Receita potencial (todos)</span><span style="font-weight:500;color:#1E3A5F">R$ 204.540</span></div><div class="stat-row"><span style="color:var(--color-text-secondary)">% receita confirmada</span><span class="badge bg">43,9%</span></div>`;
+    document.getElementById('nivel-wrap').innerHTML=[
+      {l:'Young Learners',conf:58,tot:142,c:'#1D5FAD'},
+      {l:'Teenagers',conf:71,tot:168,c:'#0F6E56'},
+      {l:'Adults',conf:62,tot:131,c:'#BA7517'},
+      {l:'Business',conf:23,tot:46,c:'#993C1D'}
+    ].map(n=>{const pct=Math.round(n.conf/n.tot*100);return `<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><div style="width:90px;font-size:12px;color:var(--color-text-secondary);flex-shrink:0">${n.l}</div><div style="flex:1;background:var(--color-background-secondary);border-radius:3px;height:8px;overflow:hidden"><div style="width:${pct}%;height:100%;background:${n.c};border-radius:3px"></div></div><div style="font-size:12px;font-weight:500;min-width:36px;text-align:right">${pct}%</div></div>`;}).join('');
+  } else if(tab==='lista'){
+    renderListaBody(filtroAtivo);
+  } else if(tab==='professor'){
+    const profs=[
+      {n:'Aline',total:38,conf:21,pct:55.3,status:'amber'},
+      {n:'Marcelo',total:42,conf:27,pct:64.3,status:'green'},
+      {n:'Andy',total:35,conf:18,pct:51.4,status:'amber'},
+      {n:'Christiane',total:44,conf:31,pct:70.5,status:'green'},
+      {n:'Erik',total:28,conf:12,pct:42.9,status:'red'},
+      {n:'Monica',total:36,conf:20,pct:55.6,status:'amber'},
+      {n:'Beatriz',total:22,conf:11,pct:50.0,status:'amber'},
+      {n:'Judelyn',total:18,conf:9,pct:50.0,status:'amber'},
+      {n:'Andy',total:35,conf:18,pct:51.4,status:'amber'},
+      {n:'Maura',total:14,conf:8,pct:57.1,status:'amber'},
+    ];
+    const uniqueProfs=[...new Map(profs.map(p=>[p.n,p])).values()];
+    document.getElementById('kpi-prof').innerHTML=kpiHTML([
+      {l:'Melhor conversão',v:uniqueProfs.reduce((a,b)=>a.pct>b.pct?a:b).n,s:uniqueProfs.reduce((a,b)=>a.pct>b.pct?a:b).pct.toFixed(1)+'%',t:'#0F6E56',up:true},
+      {l:'Conversão média',v:'55,4%',s:'todos os professores',t:'#1E3A5F',up:null},
+      {l:'Atenção urgente',v:'Erik',s:'42,9% — abaixo da média',t:'#A32D2D',up:false},
+      {l:'Total confirmados',v:'214',s:'de 487 elegíveis',t:'#0F6E56',up:null}
+    ]);
+    document.getElementById('prof-table').innerHTML=`<thead><tr><th>Professor</th><th style="text-align:right">Elegíveis</th><th style="text-align:right">Confirmados</th><th style="text-align:right">Conv.%</th><th>Progresso</th></tr></thead><tbody>${uniqueProfs.map(p=>{const w=Math.min(100,Math.round(p.pct));const bc=p.status==='green'?'#0F6E56':p.status==='amber'?'#BA7517':'#A32D2D';const bdg=p.status==='green'?'bg':p.status==='amber'?'ba':'br';return `<tr><td style="padding:9px 8px;font-weight:500">${p.n}</td><td style="padding:9px 8px;text-align:right">${p.total}</td><td style="padding:9px 8px;text-align:right;font-weight:500">${p.conf}</td><td style="padding:9px 8px;text-align:right"><span class="badge ${bdg}">${p.pct.toFixed(1)}%</span></td><td style="padding:9px 8px"><div style="display:flex;align-items:center;gap:6px"><div style="width:80px;height:6px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden"><div style="width:${w}%;height:100%;background:${bc};border-radius:3px"></div></div><span style="font-size:11px;color:var(--color-text-secondary)">${w}%</span></div></td></tr>`;}).join('')}</tbody>`;
+  } else if(tab==='risco'){
+    const riscos=ALUNOS.filter(a=>a.risco==='alto'||a.risco==='médio');
+    document.getElementById('kpi-risco').innerHTML=kpiHTML([
+      {l:'Em risco alto',v:''+ALUNOS.filter(a=>a.risco==='alto').length,s:'abordagem imediata',t:'#A32D2D',up:false},
+      {l:'Em risco médio',v:''+ALUNOS.filter(a=>a.risco==='médio').length,s:'monitorar esta semana',t:'#BA7517',up:null},
+      {l:'Não abordados',v:''+ALUNOS.filter(a=>a.status==='nao_abordado').length,s:'sem contato ainda',t:'#BA7517',up:null},
+      {l:'Receita em risco',v:'R$ 12.600',s:'se perdidos',t:'#A32D2D',up:false}
+    ]);
+    document.getElementById('risco-lista').innerHTML=riscos.map(a=>{
+      const rc=a.risco==='alto'?{c:'#A32D2D',bg:'#FCEBEB',tc:'#791F1F'}:{c:'#BA7517',bg:'#FAEEDA',tc:'#633806'};
+      const flags=[];
+      if(a.freq<75)flags.push(`Frequência: ${a.freq}%`);
+      if(a.status==='nao_abordado')flags.push('Não abordado');
+      if(a.dias>=6)flags.push(`${a.dias} dias sem resposta`);
+      return `<div class="risk-card" style="background:${rc.bg}"><div class="risk-dot" style="background:${rc.c}"></div><div style="flex:1"><div style="font-size:13px;font-weight:500;margin-bottom:3px">${a.nome} <span style="font-weight:400;font-size:12px;color:var(--color-text-secondary)">— ${a.nivel} / ${a.prof}</span></div><div style="display:flex;flex-wrap:wrap;gap:6px">${flags.map(f=>`<span style="font-size:11px;background:rgba(0,0,0,0.06);border-radius:4px;padding:1px 7px;color:${rc.tc}">${f}</span>`).join('')}</div></div><div style="font-size:12px;font-weight:500;color:${rc.c};min-width:60px;text-align:right">Risco ${a.risco}</div></div>`;
+    }).join('');
+  } else if(tab==='historico'){
+    document.getElementById('kpi-hist').innerHTML=kpiHTML([
+      {l:'Conv. ciclo atual',v:'43,9%',s:'em andamento',t:'#1E3A5F',up:null},
+      {l:'Conv. ciclo anterior',v:'61,2%',s:'Jan/Fev 2026',t:'#1E3A5F',up:null},
+      {l:'Variação',v:'−17,3p.p.',s:'ciclo ainda em curso',t:'#BA7517',up:false},
+      {l:'Meta do ciclo',v:'65%',s:'de conversão final',t:'#0F6E56',up:null}
+    ]);
+    destroyChart('hist');
+    charts['hist']=new Chart(document.getElementById('histChart'),{type:'bar',data:{labels:['YL','Teenagers','Adults','Business'],datasets:[{label:'Atual (Jul/26)',data:[40.8,42.3,47.3,50.0],backgroundColor:'#1E3A5F',borderRadius:3},{label:'Anterior (Jan/26)',data:[58.5,64.9,61.8,67.4],backgroundColor:'#B5D4F4',borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.raw}%`}}},scales:{x:{ticks:{font:{size:10},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#888',callback:v=>v+'%'},grid:{color:'rgba(128,128,128,0.1)'},max:80}}}});
+    document.getElementById('melhoria-wrap').innerHTML=`<div class="stat-row"><span style="font-size:13px">Tempo médio de fechamento</span><span style="font-size:13px"><span class="badge bg">−1,4 dias</span></span></div><div class="stat-row"><span style="font-size:13px">% sem contato no ciclo</span><span style="font-size:13px"><span class="badge bg">−8,1p.p.</span></span></div><div class="stat-row"><span style="font-size:13px">Perda por inadimplência</span><span style="font-size:13px"><span class="badge bg">−2,3p.p.</span></span></div><div class="stat-row" style="border-bottom:none"><span style="font-size:13px">Conversão Business</span><span style="font-size:13px"><span class="badge ba">em queda</span></span></div>`;
+  }
+}
+
+renderTab('geral');
+</script>

@@ -1,0 +1,397 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Syne:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:var(--color-text-primary);font-size:14px}
+.db{background:var(--color-background-tertiary);padding-bottom:2rem}
+.topbar{background:#1E3A5F;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo-pill{background:rgba(255,255,255,0.15);border-radius:6px;padding:4px 10px;font-family:'Syne',sans-serif;font-size:12px;font-weight:600;color:#fff;letter-spacing:0.04em}
+.topbar-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:600;color:#fff;margin-left:12px}
+.period-btn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:5px 12px;font-size:12px;color:#fff;cursor:pointer;transition:background 0.15s}
+.period-btn.active{background:rgba(255,255,255,0.25);border-color:rgba(255,255,255,0.4)}
+.period-btn:hover{background:rgba(255,255,255,0.2)}
+.nav{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);display:flex;overflow-x:auto;padding:0 20px}
+.nav-item{padding:12px 16px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color 0.15s;user-select:none}
+.nav-item.active{color:#1E3A5F;border-bottom-color:#1E3A5F;font-weight:500}
+@media(prefers-color-scheme:dark){.nav-item.active{color:#5A9BF0;border-bottom-color:#5A9BF0}}
+.content{padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.tab-panel{display:none}.tab-panel.active{display:flex;flex-direction:column;gap:14px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;position:relative;overflow:hidden}
+.kpi-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em}
+.kpi-value{font-family:'Syne',sans-serif;font-size:28px;font-weight:600;line-height:1}
+.kpi-sub{font-size:11px;margin-top:5px;color:var(--color-text-secondary)}
+.kpi-sub .up{color:#0F6E56}.kpi-sub .dn{color:#A32D2D}
+.kpi-accent{position:absolute;top:0;right:0;width:4px;height:100%;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px}
+.card-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.card-title i{font-size:15px;color:var(--color-text-secondary)}
+.row2{display:grid;grid-template-columns:1fr 1.5fr;gap:14px}
+.row3{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+.funnel-wrap{display:flex;flex-direction:column;gap:7px}
+.funnel-stage{display:flex;align-items:center;gap:10px}
+.funnel-lbl{font-size:12px;color:var(--color-text-secondary);width:118px;flex-shrink:0}
+.funnel-bar-wrap{flex:1;background:var(--color-background-secondary);border-radius:4px;height:28px;overflow:hidden}
+.funnel-bar{height:100%;border-radius:4px;display:flex;align-items:center;padding:0 10px}
+.funnel-bar span{font-size:12px;font-weight:500;color:#fff;white-space:nowrap}
+.funnel-n{font-size:13px;font-weight:500;min-width:32px;text-align:right}
+.funnel-pct{font-size:11px;color:var(--color-text-secondary);min-width:38px;text-align:right}
+.at-table{width:100%;border-collapse:collapse}
+.at-table th{font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.04em;padding:0 8px 8px;text-align:left;border-bottom:0.5px solid var(--color-border-tertiary)}
+.at-table td{padding:9px 8px;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px;vertical-align:middle}
+.at-table tr:last-child td{border-bottom:none}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500}
+.bg{background:#E1F5EE;color:#085041}.ba{background:#FAEEDA;color:#633806}.br{background:#FCEBEB;color:#791F1F}
+@media(prefers-color-scheme:dark){.bg{background:#085041;color:#9FE1CB}.ba{background:#633806;color:#FAC775}.br{background:#791F1F;color:#F7C1C1}}
+.mini-bar-wrap{width:60px;height:6px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.mini-bar{height:100%;border-radius:3px}
+.avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.orig-row{display:flex;flex-direction:column;gap:10px}
+.orig-item{display:flex;align-items:center;gap:10px}
+.orig-lbl{font-size:12px;color:var(--color-text-secondary);width:82px;flex-shrink:0}
+.orig-bw{flex:1;background:var(--color-background-secondary);border-radius:3px;height:10px;overflow:hidden}
+.orig-b{height:100%;border-radius:3px}
+.mot-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mot-item{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.mot-n{font-family:'Syne',sans-serif;font-size:20px;font-weight:600}
+.mot-l{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.alert-wrap{display:flex;flex-direction:column;gap:6px}
+.alert-item{display:flex;align-items:center;gap:10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:9px 12px}
+.alert-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:#E24B4A}
+.alert-name{font-size:13px;font-weight:500;flex:1}
+.alert-days{font-size:11px;color:#993C1D}
+.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px}
+.stat-row:last-child{border-bottom:none}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Dashboard de Atendimentos e Conversão — Cultura Inglesa RP</h2>
+
+<div class="db">
+  <div class="topbar">
+    <div style="display:flex;align-items:center">
+      <span class="logo-pill">CI RP</span>
+      <span class="topbar-title">Atendimentos &amp; Conversão</span>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button class="period-btn" onclick="setPeriod('7d',this)">7 dias</button>
+      <button class="period-btn active" onclick="setPeriod('30d',this)">30 dias</button>
+      <button class="period-btn" onclick="setPeriod('90d',this)">3 meses</button>
+    </div>
+  </div>
+
+  <div class="nav">
+    <div class="nav-item active" onclick="setTab('geral',this)">Visão geral</div>
+    <div class="nav-item" onclick="setTab('funil',this)">Funil</div>
+    <div class="nav-item" onclick="setTab('atendentes',this)">Por atendente</div>
+    <div class="nav-item" onclick="setTab('origens',this)">Origens</div>
+    <div class="nav-item" onclick="setTab('alertas',this)">Alertas</div>
+  </div>
+
+  <div class="content">
+
+    <!-- TAB: VISÃO GERAL -->
+    <div class="tab-panel active" id="tab-geral">
+      <div class="kpi-row" id="kpi-row"></div>
+      <div class="row2">
+        <div class="card">
+          <div class="card-title"><i class="ti ti-filter" aria-hidden="true"></i>Funil resumido</div>
+          <div class="funnel-wrap" id="funnel-geral"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-chart-bar" aria-hidden="true"></i>Leads e matrículas</div>
+          <div style="position:relative;width:100%;height:160px"><canvas id="leadsChart" role="img" aria-label="Leads e matrículas por período">Variação de leads e matrículas ao longo do período.</canvas></div>
+          <div style="display:flex;gap:14px;margin-top:10px">
+            <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary)"><span style="width:10px;height:10px;border-radius:2px;background:#1D5FAD;display:inline-block"></span>Leads</span>
+            <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary)"><span style="width:10px;height:10px;border-radius:2px;background:#0F6E56;display:inline-block"></span>Matrículas</span>
+          </div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="card">
+          <div class="card-title"><i class="ti ti-users" aria-hidden="true"></i>Atendentes — resumo</div>
+          <table class="at-table" id="at-geral"></table>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <div class="card-title"><i class="ti ti-map-pin" aria-hidden="true"></i>Origem dos leads</div>
+            <div class="orig-row" id="orig-geral"></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><i class="ti ti-x" aria-hidden="true"></i>Motivos de perda</div>
+            <div class="mot-grid" id="mot-geral"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: FUNIL -->
+    <div class="tab-panel" id="tab-funil">
+      <div class="kpi-row" id="kpi-funil"></div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-filter" aria-hidden="true"></i>Funil completo — etapa por etapa</div>
+        <div class="funnel-wrap" id="funnel-full" style="gap:10px"></div>
+      </div>
+      <div class="row2">
+        <div class="card">
+          <div class="card-title"><i class="ti ti-trending-down" aria-hidden="true"></i>Taxa de queda entre etapas</div>
+          <div id="queda-list"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-x" aria-hidden="true"></i>Motivos de perda detalhados</div>
+          <div class="mot-grid" id="mot-funil"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: ATENDENTES -->
+    <div class="tab-panel" id="tab-atendentes">
+      <div class="kpi-row" id="kpi-at"></div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-users" aria-hidden="true"></i>Performance completa por atendente</div>
+        <table class="at-table" id="at-full"></table>
+      </div>
+      <div id="at-cards" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px"></div>
+    </div>
+
+    <!-- TAB: ORIGENS -->
+    <div class="tab-panel" id="tab-origens">
+      <div class="kpi-row" id="kpi-orig"></div>
+      <div class="row2">
+        <div class="card">
+          <div class="card-title"><i class="ti ti-map-pin" aria-hidden="true"></i>Leads por canal de origem</div>
+          <div class="orig-row" id="orig-full" style="gap:12px"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-chart-donut" aria-hidden="true"></i>Distribuição</div>
+          <div style="position:relative;width:100%;height:200px"><canvas id="origChart" role="img" aria-label="Distribuição de leads por canal">Distribuição de leads por canal de origem.</canvas></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-arrows-exchange" aria-hidden="true"></i>Conversão por canal</div>
+        <div id="conv-canal"></div>
+      </div>
+    </div>
+
+    <!-- TAB: ALERTAS -->
+    <div class="tab-panel" id="tab-alertas">
+      <div class="kpi-row" id="kpi-alerta"></div>
+      <div class="card">
+        <div class="card-title" style="color:#993C1D"><i class="ti ti-bell" style="color:#993C1D" aria-hidden="true"></i>Leads sem movimentação há mais de 5 dias</div>
+        <div class="alert-wrap" id="alerts-full"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-info-circle" aria-hidden="true"></i>Como usar este painel</div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--color-text-secondary);line-height:1.6">
+          <p>Leads aparecem aqui quando ficam parados em qualquer etapa do funil por mais de 5 dias sem interação registrada.</p>
+          <p>Ação recomendada: contato imediato pelo atendente responsável. Leads parados há mais de 10 dias entram em modo de recuperação — abordagem diferente da inicial.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const DATA={
+  '7d':{
+    kpis:[{l:'Leads recebidos',v:'38',s:'+12% vs semana ant.',t:'blue',up:true},{l:'Em atendimento',v:'14',s:'37% do total',t:'amber',up:null},{l:'Matrículas',v:'9',s:'+3 vs semana ant.',t:'green',up:true},{l:'Conversão geral',v:'23,7%',s:'Meta: 25%',t:'red',up:false}],
+    funnel:[{l:'Leads recebidos',n:38,pct:100,c:'#1D5FAD'},{l:'Primeiro contato',n:33,pct:87,c:'#378ADD'},{l:'Em negociação',n:19,pct:50,c:'#BA7517'},{l:'Matrícula',n:9,pct:24,c:'#0F6E56'},{l:'Perdido',n:16,pct:42,c:'#A32D2D'}],
+    leads:[3,5,4,7,6,8,5],mats:[1,2,1,2,1,1,1],
+    atendentes:[{nome:'Fernanda S.',ini:'FS',leads:14,mat:5,conv:35.7,meta:30,dias:4.1,status:'green'},{nome:'Rafael M.',ini:'RM',leads:13,mat:3,conv:23.1,meta:30,dias:5.8,status:'amber'},{nome:'Juliana C.',ini:'JC',leads:11,mat:1,conv:9.1,meta:30,dias:7.2,status:'red'}],
+    origens:[{l:'WhatsApp',v:18,pct:47,c:'#0F6E56',conv:31},{l:'Balcão',v:10,pct:26,c:'#1D5FAD',conv:28},{l:'Site',v:7,pct:18,c:'#BA7517',conv:18},{l:'Indicação',v:3,pct:9,c:'#993C1D',conv:44}],
+    motivos:[{l:'Preço',n:5},{l:'Sem retorno',n:4},{l:'Concorrente',n:3},{l:'Sem tempo',n:4}],
+    alerts:[{n:'Carlos Ribeiro',d:6,a:'Rafael M.',etapa:'Em negociação'},{n:'Patrícia Lima',d:5,a:'Juliana C.',etapa:'Primeiro contato'},{n:'Thiago Souza',d:7,a:'Juliana C.',etapa:'Em negociação'}]
+  },
+  '30d':{
+    kpis:[{l:'Leads recebidos',v:'142',s:'+18% vs mês ant.',t:'blue',up:true},{l:'Em atendimento',v:'31',s:'22% do total',t:'amber',up:null},{l:'Matrículas',v:'38',s:'+6 vs mês ant.',t:'green',up:true},{l:'Conversão geral',v:'26,8%',s:'Meta: 25% ✓',t:'green',up:true}],
+    funnel:[{l:'Leads recebidos',n:142,pct:100,c:'#1D5FAD'},{l:'Primeiro contato',n:128,pct:90,c:'#378ADD'},{l:'Em negociação',n:74,pct:52,c:'#BA7517'},{l:'Matrícula',n:38,pct:27,c:'#0F6E56'},{l:'Perdido',n:53,pct:37,c:'#A32D2D'}],
+    leads:[4,6,3,8,5,7,9,4,6,7,5,8,6,4,7,9,5,6,8,7,4,5,9,6,7,8,4,6,5,7],
+    mats:[1,2,1,2,1,2,3,1,2,2,1,3,2,1,2,3,1,2,2,2,1,1,3,2,2,2,1,2,1,2],
+    atendentes:[{nome:'Fernanda S.',ini:'FS',leads:54,mat:21,conv:38.9,meta:30,dias:3.8,status:'green'},{nome:'Rafael M.',ini:'RM',leads:49,mat:12,conv:24.5,meta:30,dias:5.2,status:'amber'},{nome:'Juliana C.',ini:'JC',leads:39,mat:5,conv:12.8,meta:30,dias:8.1,status:'red'}],
+    origens:[{l:'WhatsApp',v:62,pct:44,c:'#0F6E56',conv:34},{l:'Balcão',v:38,pct:27,c:'#1D5FAD',conv:29},{l:'Site',v:28,pct:20,c:'#BA7517',conv:19},{l:'Indicação',v:14,pct:9,c:'#993C1D',conv:47}],
+    motivos:[{l:'Preço',n:18},{l:'Sem retorno',n:14},{l:'Concorrente',n:11},{l:'Sem tempo',n:10}],
+    alerts:[{n:'Carlos Ribeiro',d:6,a:'Rafael M.',etapa:'Em negociação'},{n:'Patrícia Lima',d:5,a:'Juliana C.',etapa:'Primeiro contato'},{n:'Thiago Souza',d:7,a:'Juliana C.',etapa:'Em negociação'},{n:'Ana Beatriz F.',d:8,a:'Rafael M.',etapa:'Em negociação'},{n:'Marcos Vieira',d:9,a:'Juliana C.',etapa:'Primeiro contato'}]
+  },
+  '90d':{
+    kpis:[{l:'Leads recebidos',v:'389',s:'+9% vs trim. ant.',t:'blue',up:true},{l:'Em atendimento',v:'31',s:'8% do total',t:'amber',up:null},{l:'Matrículas',v:'104',s:'+14 vs trim. ant.',t:'green',up:true},{l:'Conversão geral',v:'26,7%',s:'Meta: 25% ✓',t:'green',up:true}],
+    funnel:[{l:'Leads recebidos',n:389,pct:100,c:'#1D5FAD'},{l:'Primeiro contato',n:346,pct:89,c:'#378ADD'},{l:'Em negociação',n:192,pct:49,c:'#BA7517'},{l:'Matrícula',n:104,pct:27,c:'#0F6E56'},{l:'Perdido',n:149,pct:38,c:'#A32D2D'}],
+    leads:[15,18,12,22,19,17,24,21,18,20,16,22],
+    mats:[4,5,3,7,5,5,8,6,5,7,4,7],
+    atendentes:[{nome:'Fernanda S.',ini:'FS',leads:148,mat:57,conv:38.5,meta:30,dias:3.5,status:'green'},{nome:'Rafael M.',ini:'RM',leads:134,mat:34,conv:25.4,meta:30,dias:5.0,status:'amber'},{nome:'Juliana C.',ini:'JC',leads:107,mat:13,conv:12.1,meta:30,dias:8.4,status:'red'}],
+    origens:[{l:'WhatsApp',v:171,pct:44,c:'#0F6E56',conv:36},{l:'Balcão',v:105,pct:27,c:'#1D5FAD',conv:28},{l:'Site',v:74,pct:19,c:'#BA7517',conv:17},{l:'Indicação',v:39,pct:10,c:'#993C1D',conv:48}],
+    motivos:[{l:'Preço',n:51},{l:'Sem retorno',n:39},{l:'Concorrente',n:31},{l:'Sem tempo',n:28}],
+    alerts:[{n:'Carlos Ribeiro',d:6,a:'Rafael M.',etapa:'Em negociação'},{n:'Patrícia Lima',d:5,a:'Juliana C.',etapa:'Primeiro contato'},{n:'Thiago Souza',d:7,a:'Juliana C.',etapa:'Em negociação'},{n:'Ana Beatriz F.',d:8,a:'Rafael M.',etapa:'Em negociação'},{n:'Marcos Vieira',d:9,a:'Juliana C.',etapa:'Primeiro contato'}]
+  }
+};
+
+const AV=[{bg:'#E6F1FB',tx:'#0C447C'},{bg:'#E1F5EE',tx:'#085041'},{bg:'#FAEEDA',tx:'#633806'}];
+let chartLeads=null,chartOrig=null;
+let currentPeriod='30d',currentTab='geral';
+
+function setTab(tab,el){
+  currentTab=tab;
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  renderTab(tab,DATA[currentPeriod]);
+}
+
+function setPeriod(p,btn){
+  currentPeriod=p;
+  document.querySelectorAll('.period-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTab(currentTab,DATA[p]);
+}
+
+function kpiHTML(kpis){
+  return kpis.map(k=>{
+    const cl=k.up===true?'up':k.up===false?'dn':'';
+    return `<div class="kpi"><div class="kpi-accent" style="background:${k.t==='blue'?'#1E3A5F':k.t==='green'?'#0F6E56':k.t==='amber'?'#BA7517':'#993C1D'}"></div><div class="kpi-label">${k.l}</div><div class="kpi-value">${k.v}</div><div class="kpi-sub"><span class="${cl}">${k.s}</span></div></div>`;
+  }).join('');
+}
+
+function funnelHTML(stages,large=false){
+  const max=stages[0].n;
+  return stages.map(f=>{
+    const w=Math.round((f.n/max)*100);
+    const h=large?'36px':'28px';
+    return `<div class="funnel-stage"><div class="funnel-lbl">${f.l}</div><div class="funnel-bar-wrap" style="height:${h}"><div class="funnel-bar" style="width:${w}%;background:${f.c};height:${h}"><span>${f.n}</span></div></div><div class="funnel-n">${f.n}</div><div class="funnel-pct">${f.pct}%</div></div>`;
+  }).join('');
+}
+
+function atTable(ats,full=false){
+  const extras=full?`<th style="text-align:right">Tempo médio</th>`:'';
+  const rows=ats.map((a,i)=>{
+    const pct=Math.min(100,Math.round((a.conv/a.meta)*100));
+    const bc=a.status==='green'?'#0F6E56':a.status==='amber'?'#BA7517':'#A32D2D';
+    const bdg='b'+(a.status==='green'?'g':a.status==='amber'?'a':'r');
+    const av=AV[i%AV.length];
+    const extra=full?`<td style="text-align:right;color:var(--color-text-secondary)">${a.dias.toFixed(1)}d</td>`:'';
+    return `<tr><td><div style="display:flex;align-items:center;gap:8px"><div class="avatar" style="background:${av.bg};color:${av.tx}">${a.ini}</div><span>${a.nome}</span></div></td><td style="text-align:right;font-weight:500">${a.leads}</td><td style="text-align:right;font-weight:500">${a.mat}</td><td style="text-align:right"><span class="badge ${bdg}">${a.conv.toFixed(1)}%</span></td><td><div style="display:flex;align-items:center;gap:5px"><div class="mini-bar-wrap"><div class="mini-bar" style="width:${pct}%;background:${bc}"></div></div><span style="font-size:11px;color:var(--color-text-secondary)">${a.meta}%</span></div></td>${extra}</tr>`;
+  }).join('');
+  return `<thead><tr><th>Atendente</th><th style="text-align:right">Leads</th><th style="text-align:right">Matr.</th><th style="text-align:right">Conv.%</th><th>vs meta</th>${extras}</tr></thead><tbody>${rows}</tbody>`;
+}
+
+function origHTML(origens,large=false){
+  return origens.map(o=>{
+    const h=large?'14px':'10px';
+    return `<div class="orig-item"><div class="orig-lbl">${o.l}</div><div class="orig-bw" style="height:${h}"><div class="orig-b" style="width:${o.pct}%;background:${o.c};height:${h}"></div></div><div style="font-size:12px;font-weight:500;min-width:28px;text-align:right">${o.v}</div><div style="font-size:11px;color:var(--color-text-secondary);min-width:34px;text-align:right">${o.pct}%</div></div>`;
+  }).join('');
+}
+
+function motHTML(motivos){
+  return motivos.map(m=>`<div class="mot-item"><div class="mot-n">${m.n}</div><div class="mot-l">${m.l}</div></div>`).join('');
+}
+
+function alertHTML(alerts){
+  return alerts.map(a=>{
+    const sev=a.d>=8?'#A32D2D':a.d>=6?'#BA7517':'#E24B4A';
+    return `<div class="alert-item"><div class="alert-dot" style="background:${sev}"></div><div><div style="font-size:13px;font-weight:500">${a.n}</div><div style="font-size:11px;color:var(--color-text-secondary)">Etapa: ${a.etapa}</div></div><div style="flex:1"></div><div style="text-align:right"><div style="font-size:11px;color:var(--color-text-secondary)">${a.a}</div><div style="font-size:12px;font-weight:500;color:${sev}">${a.d} dias parado</div></div></div>`;
+  }).join('');
+}
+
+function quedaHTML(funnel){
+  let html='';
+  for(let i=1;i<funnel.length-1;i++){
+    const prev=funnel[i-1];const cur=funnel[i];
+    const queda=100-Math.round((cur.n/prev.n)*100);
+    const cor=queda>30?'#A32D2D':queda>15?'#BA7517':'#0F6E56';
+    html+=`<div class="stat-row"><span>${prev.l} → ${cur.l}</span><span style="font-weight:500;color:${cor}">−${queda}% (${prev.n-cur.n} leads)</span></div>`;
+  }
+  return html;
+}
+
+function renderTab(tab,d){
+  if(tab==='geral'){
+    document.getElementById('kpi-row').innerHTML=kpiHTML(d.kpis);
+    document.getElementById('funnel-geral').innerHTML=funnelHTML(d.funnel);
+    document.getElementById('at-geral').innerHTML=atTable(d.atendentes,false);
+    document.getElementById('orig-geral').innerHTML=origHTML(d.origens);
+    document.getElementById('mot-geral').innerHTML=motHTML(d.motivos);
+    renderLeadsChart(d);
+  } else if(tab==='funil'){
+    document.getElementById('kpi-funil').innerHTML=kpiHTML(d.kpis);
+    document.getElementById('funnel-full').innerHTML=funnelHTML(d.funnel,true);
+    document.getElementById('queda-list').innerHTML=quedaHTML(d.funnel);
+    document.getElementById('mot-funil').innerHTML=motHTML(d.motivos);
+  } else if(tab==='atendentes'){
+    const melhor=d.atendentes.reduce((a,b)=>a.conv>b.conv?a:b);
+    const kpis=[
+      {l:'Melhor conversão',v:melhor.nome.split(' ')[0],s:melhor.conv.toFixed(1)+'%',t:'green',up:true},
+      {l:'Total convertido',v:''+d.atendentes.reduce((s,a)=>s+a.mat,0),s:'matrículas no período',t:'blue',up:null},
+      {l:'Tempo médio (melhor)',v:Math.min(...d.atendentes.map(a=>a.dias)).toFixed(1)+'d',s:'lead → matrícula',t:'amber',up:null},
+      {l:'Leads em aberto',v:''+d.atendentes.reduce((s,a)=>s+(a.leads-a.mat),0),s:'distribuídos entre atendentes',t:'amber',up:null}
+    ];
+    document.getElementById('kpi-at').innerHTML=kpiHTML(kpis);
+    document.getElementById('at-full').innerHTML=atTable(d.atendentes,true);
+    document.getElementById('at-cards').innerHTML=d.atendentes.map((a,i)=>{
+      const av=AV[i%AV.length];
+      const bdg='b'+(a.status==='green'?'g':a.status==='amber'?'a':'r');
+      const pct=Math.min(100,Math.round((a.conv/a.meta)*100));
+      const bc=a.status==='green'?'#0F6E56':a.status==='amber'?'#BA7517':'#A32D2D';
+      return `<div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><div class="avatar" style="background:${av.bg};color:${av.tx};width:36px;height:36px;font-size:13px">${a.ini}</div><div><div style="font-weight:500">${a.nome}</div><span class="badge ${bdg}">${a.conv.toFixed(1)}% conversão</span></div></div><div class="stat-row"><span style="color:var(--color-text-secondary)">Leads recebidos</span><span style="font-weight:500">${a.leads}</span></div><div class="stat-row"><span style="color:var(--color-text-secondary)">Matrículas</span><span style="font-weight:500">${a.mat}</span></div><div class="stat-row"><span style="color:var(--color-text-secondary)">Meta</span><span style="font-weight:500">${a.meta}%</span></div><div class="stat-row" style="border-bottom:none"><span style="color:var(--color-text-secondary)">Tempo médio</span><span style="font-weight:500">${a.dias.toFixed(1)} dias</span></div><div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--color-text-secondary);margin-bottom:4px"><span>vs meta (${a.meta}%)</span><span>${pct}%</span></div><div style="height:6px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden"><div style="height:100%;width:${pct}%;background:${bc};border-radius:3px"></div></div></div></div>`;
+    }).join('');
+  } else if(tab==='origens'){
+    const total=d.origens.reduce((s,o)=>s+o.v,0);
+    const kpis=[
+      {l:'Total de leads',v:''+total,s:'no período',t:'blue',up:null},
+      {l:'Principal canal',v:d.origens[0].l,s:d.origens[0].pct+'% do total',t:'green',up:null},
+      {l:'Melhor conversão',v:d.origens.reduce((a,b)=>a.conv>b.conv?a:b).l,s:d.origens.reduce((a,b)=>a.conv>b.conv?a:b).conv+'%',t:'green',up:true},
+      {l:'Canais ativos',v:''+d.origens.length,s:'fontes de captação',t:'amber',up:null}
+    ];
+    document.getElementById('kpi-orig').innerHTML=kpiHTML(kpis);
+    document.getElementById('orig-full').innerHTML=origHTML(d.origens,true);
+    document.getElementById('conv-canal').innerHTML=d.origens.map(o=>{
+      const w=Math.min(100,o.conv);
+      const cor=o.conv>=35?'#0F6E56':o.conv>=25?'#BA7517':'#A32D2D';
+      return `<div class="stat-row"><span>${o.l}</span><div style="display:flex;align-items:center;gap:8px;flex:1;justify-content:flex-end"><div style="width:100px;height:6px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden"><div style="width:${w}%;height:100%;background:${cor};border-radius:3px"></div></div><span style="font-weight:500;font-size:13px;min-width:36px;text-align:right">${o.conv}%</span></div></div>`;
+    }).join('');
+    renderOrigChart(d);
+  } else if(tab==='alertas'){
+    const total=d.alerts.length;
+    const criticos=d.alerts.filter(a=>a.d>=8).length;
+    const kpis=[
+      {l:'Leads parados',v:''+total,s:'acima de 5 dias sem contato',t:'red',up:false},
+      {l:'Críticos (8+ dias)',v:''+criticos,s:'requerem ação imediata',t:'red',up:false},
+      {l:'Responsável c/ mais',v:maisAlertas(d.alerts).nome,s:maisAlertas(d.alerts).n+' leads parados',t:'amber',up:null},
+      {l:'Mais longo',v:Math.max(...d.alerts.map(a=>a.d))+'d',s:'sem movimentação',t:'red',up:false}
+    ];
+    document.getElementById('kpi-alerta').innerHTML=kpiHTML(kpis);
+    document.getElementById('alerts-full').innerHTML=alertHTML(d.alerts);
+  }
+}
+
+function maisAlertas(alerts){
+  const cnt={};
+  alerts.forEach(a=>{cnt[a.a]=(cnt[a.a]||0)+1});
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+  return {nome:top[0].split(' ')[0],n:top[1]};
+}
+
+function renderLeadsChart(d){
+  const p=currentPeriod;
+  const labels=p==='90d'?['Out','Nov','Dez','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set'].slice(0,d.leads.length):p==='7d'?['Seg','Ter','Qua','Qui','Sex','Sáb','Dom']:Array.from({length:d.leads.length},(_,i)=>''+(i+1));
+  if(chartLeads)chartLeads.destroy();
+  chartLeads=new Chart(document.getElementById('leadsChart'),{
+    type:'bar',
+    data:{labels,datasets:[{label:'Leads',data:d.leads,backgroundColor:'#1D5FAD',borderRadius:3},{label:'Matrículas',data:d.mats,backgroundColor:'#0F6E56',borderRadius:3}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:10},color:'#888',autoSkip:p==='30d',maxTicksLimit:10},grid:{display:false}},y:{ticks:{font:{size:10},color:'#888'},grid:{color:'rgba(128,128,128,0.1)'}}}}
+  });
+}
+
+function renderOrigChart(d){
+  if(chartOrig)chartOrig.destroy();
+  const canvas=document.getElementById('origChart');
+  if(!canvas)return;
+  chartOrig=new Chart(canvas,{
+    type:'doughnut',
+    data:{labels:d.origens.map(o=>o.l),datasets:[{data:d.origens.map(o=>o.v),backgroundColor:d.origens.map(o=>o.c),borderWidth:2,borderColor:'var(--color-background-primary)'}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw} leads (${d.origens[ctx.dataIndex].pct}%)`}}},cutout:'60%'}
+  });
+}
+
+renderTab('geral',DATA['30d']);
+</script>

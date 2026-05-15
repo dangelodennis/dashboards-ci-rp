@@ -1,0 +1,358 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Syne:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:var(--color-text-primary);font-size:14px}
+.db{background:var(--color-background-tertiary);padding-bottom:2rem}
+.topbar{background:#1E3A5F;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo-pill{background:rgba(255,255,255,0.15);border-radius:6px;padding:4px 10px;font-family:'Syne',sans-serif;font-size:12px;font-weight:600;color:#fff;letter-spacing:0.04em}
+.topbar-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:600;color:#fff;margin-left:12px}
+.nav{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);display:flex;overflow-x:auto;padding:0 20px}
+.nav-item{padding:12px 16px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;user-select:none}
+.nav-item.active{color:#1E3A5F;border-bottom-color:#1E3A5F;font-weight:500}
+@media(prefers-color-scheme:dark){.nav-item.active{color:#5A9BF0;border-bottom-color:#5A9BF0}}
+.content{padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.tp{display:none}.tp.active{display:flex;flex-direction:column;gap:14px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;position:relative;overflow:hidden}
+.kpi-lbl{font-size:11px;color:var(--color-text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em}
+.kpi-val{font-family:'Syne',sans-serif;font-size:26px;font-weight:600;line-height:1}
+.kpi-sub{font-size:11px;margin-top:5px;color:var(--color-text-secondary)}
+.up{color:#0F6E56}.dn{color:#A32D2D}
+.kacc{position:absolute;top:0;right:0;width:4px;height:100%;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px}
+.ct{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.ct i{font-size:15px;color:var(--color-text-secondary)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500}
+.bg{background:#E1F5EE;color:#085041}.ba{background:#FAEEDA;color:#633806}.br{background:#FCEBEB;color:#791F1F}.bb{background:#E6F1FB;color:#0C447C}
+@media(prefers-color-scheme:dark){.bg{background:#085041;color:#9FE1CB}.ba{background:#633806;color:#FAC775}.br{background:#791F1F;color:#F7C1C1}.bb{background:#0C447C;color:#B5D4F4}}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.04em;padding:0 8px 8px;text-align:left;border-bottom:0.5px solid var(--color-border-tertiary)}
+.tbl td{padding:8px;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.sr{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px}
+.sr:last-child{border-bottom:none}
+.ti{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);margin-bottom:5px}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Dashboard Gestão Acadêmica — Cultura Inglesa RP</h2>
+
+<div class="db">
+  <div class="topbar">
+    <div style="display:flex;align-items:center">
+      <span class="logo-pill">CI RP</span>
+      <span class="topbar-title">Gestão Acadêmica</span>
+    </div>
+    <div style="font-size:12px;color:rgba(255,255,255,0.7)">Quinta-feira, 14 de maio de 2026</div>
+  </div>
+
+  <div class="nav">
+    <div class="nav-item active" onclick="goTab('hoje',this)">Hoje</div>
+    <div class="nav-item" onclick="goTab('turmas',this)">Turmas</div>
+    <div class="nav-item" onclick="goTab('professores',this)">Professores</div>
+    <div class="nav-item" onclick="goTab('capacidade',this)">Capacidade</div>
+    <div class="nav-item" onclick="goTab('projecoes',this)">Projeções</div>
+  </div>
+
+  <div class="content">
+
+    <div class="tp active" id="tp-hoje">
+      <div class="kpi-row">
+        <div class="kpi"><div class="kacc" style="background:#1E3A5F"></div><div class="kpi-lbl">Aulas hoje</div><div class="kpi-val">22</div><div class="kpi-sub">8 manhã · 8 tarde · 6 noite</div></div>
+        <div class="kpi"><div class="kacc" style="background:#0F6E56"></div><div class="kpi-lbl">Professores</div><div class="kpi-val">9</div><div class="kpi-sub">de 10 no quadro</div></div>
+        <div class="kpi"><div class="kacc" style="background:#A32D2D"></div><div class="kpi-lbl">Substituição</div><div class="kpi-val">1</div><div class="kpi-sub"><span class="dn">Erik — BUS-01 14h</span></div></div>
+        <div class="kpi"><div class="kacc" style="background:#BA7517"></div><div class="kpi-lbl">Novos esta semana</div><div class="kpi-val">6</div><div class="kpi-sub">primeira aula</div></div>
+      </div>
+      <div class="r2">
+        <div class="card">
+          <div class="ct"><i class="ti ti-calendar-event" aria-hidden="true"></i>Aulas de hoje</div>
+          <div class="ti"><span style="font-size:12px;font-weight:500;min-width:40px;color:var(--color-text-secondary)">08:00</span><span style="font-size:13px;font-weight:500;min-width:60px">YL-01</span><span style="font-size:12px;flex:1;color:var(--color-text-secondary)">Aline</span><span style="font-size:11px;color:var(--color-text-secondary)">9 alunos</span></div>
+          <div class="ti"><span style="font-size:12px;font-weight:500;min-width:40px;color:var(--color-text-secondary)">08:00</span><span style="font-size:13px;font-weight:500;min-width:60px">YL-02</span><span style="font-size:12px;flex:1;color:var(--color-text-secondary)">Beatriz</span><span style="font-size:11px;color:var(--color-text-secondary)">7 alunos</span></div>
+          <div class="ti"><span style="font-size:12px;font-weight:500;min-width:40px;color:var(--color-text-secondary)">09:30</span><span style="font-size:13px;font-weight:500;min-width:60px">TEN-01</span><span style="font-size:12px;flex:1;color:var(--color-text-secondary)">Marcelo</span><span style="font-size:11px;color:var(--color-text-secondary)">10 alunos</span></div>
+          <div class="ti"><span style="font-size:12px;font-weight:500;min-width:40px;color:var(--color-text-secondary)">10:00</span><span style="font-size:13px;font-weight:500;min-width:60px">ADU-01</span><span style="font-size:12px;flex:1;color:var(--color-text-secondary)">Christiane</span><span style="font-size:11px;color:var(--color-text-secondary)">8 alunos</span></div>
+          <div class="ti" style="background:#FCEBEB"><span style="font-size:12px;font-weight:500;min-width:40px;color:#791F1F">14:00</span><span style="font-size:13px;font-weight:500;min-width:60px;color:#791F1F">BUS-01</span><span style="font-size:12px;flex:1;color:#791F1F">Erik</span><span style="font-size:11px;color:#A32D2D;font-weight:500">⚠ Substituição</span></div>
+          <div class="ti"><span style="font-size:12px;font-weight:500;min-width:40px;color:var(--color-text-secondary)">14:00</span><span style="font-size:13px;font-weight:500;min-width:60px">TEN-04</span><span style="font-size:12px;flex:1;color:var(--color-text-secondary)">Andy</span><span style="font-size:11px;color:var(--color-text-secondary)">9 alunos</span></div>
+          <div class="ti"><span style="font-size:12px;font-weight:500;min-width:40px;color:var(--color-text-secondary)">15:30</span><span style="font-size:13px;font-weight:500;min-width:60px">ADU-03</span><span style="font-size:12px;flex:1;color:var(--color-text-secondary)">Monica</span><span style="font-size:11px;color:var(--color-text-secondary)">8 alunos</span></div>
+          <div class="ti"><span style="font-size:12px;font-weight:500;min-width:40px;color:var(--color-text-secondary)">19:00</span><span style="font-size:13px;font-weight:500;min-width:60px">ADU-06</span><span style="font-size:12px;flex:1;color:var(--color-text-secondary)">Fábio M.</span><span style="font-size:11px;color:var(--color-text-secondary)">7 alunos</span></div>
+          <div class="ti"><span style="font-size:12px;font-weight:500;min-width:40px;color:var(--color-text-secondary)">19:00</span><span style="font-size:13px;font-weight:500;min-width:60px">TEN-07</span><span style="font-size:12px;flex:1;color:var(--color-text-secondary)">Marcelo</span><span style="font-size:11px;color:var(--color-text-secondary)">9 alunos</span></div>
+        </div>
+        <div class="card">
+          <div class="ct"><i class="ti ti-users" aria-hidden="true"></i>Professores hoje</div>
+          <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><div style="width:8px;height:8px;border-radius:50%;background:#1D9E75"></div><span style="flex:1;font-size:13px">Aline</span><span style="font-size:12px;color:var(--color-text-secondary)">2 aulas</span><span class="badge bg">presente</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><div style="width:8px;height:8px;border-radius:50%;background:#1D9E75"></div><span style="flex:1;font-size:13px">Beatriz</span><span style="font-size:12px;color:var(--color-text-secondary)">1 aula</span><span class="badge bg">presente</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><div style="width:8px;height:8px;border-radius:50%;background:#1D9E75"></div><span style="flex:1;font-size:13px">Marcelo</span><span style="font-size:12px;color:var(--color-text-secondary)">2 aulas</span><span class="badge bg">presente</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><div style="width:8px;height:8px;border-radius:50%;background:#1D9E75"></div><span style="flex:1;font-size:13px">Christiane</span><span style="font-size:12px;color:var(--color-text-secondary)">1 aula</span><span class="badge bg">presente</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><div style="width:8px;height:8px;border-radius:50%;background:#E24B4A"></div><span style="flex:1;font-size:13px;color:#A32D2D;font-weight:500">Erik</span><span style="font-size:12px;color:var(--color-text-secondary)">2 aulas</span><span class="badge br">ausente</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><div style="width:8px;height:8px;border-radius:50%;background:#1D9E75"></div><span style="flex:1;font-size:13px">Andy</span><span style="font-size:12px;color:var(--color-text-secondary)">1 aula</span><span class="badge bg">presente</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><div style="width:8px;height:8px;border-radius:50%;background:#1D9E75"></div><span style="flex:1;font-size:13px">Monica</span><span style="font-size:12px;color:var(--color-text-secondary)">1 aula</span><span class="badge bg">presente</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><div style="width:8px;height:8px;border-radius:50%;background:#1D9E75"></div><span style="flex:1;font-size:13px">Fábio M.</span><span style="font-size:12px;color:var(--color-text-secondary)">1 aula</span><span class="badge bg">presente</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:7px 0"><div style="width:8px;height:8px;border-radius:50%;background:#1D9E75"></div><span style="flex:1;font-size:13px">Judelyn</span><span style="font-size:12px;color:var(--color-text-secondary)">1 aula</span><span class="badge bg">presente</span></div>
+          <div style="margin-top:14px;padding-top:12px;border-top:0.5px solid var(--color-border-tertiary)">
+            <div class="ct" style="margin-bottom:10px"><i class="ti ti-star" aria-hidden="true"></i>Novos alunos esta semana</div>
+            <div style="font-size:12px;color:var(--color-text-secondary);display:flex;flex-direction:column;gap:5px">
+              <span>Thiago Nascimento — YL-03 / Aline (Seg)</span>
+              <span>Isabela Couto — TEN-06 / Andy (Seg)</span>
+              <span>Rafael Borges — ADU-05 / Monica (Ter)</span>
+              <span>Mariana Luz — BUS-02 / Erik (Qua)</span>
+              <span>Felipe Duarte — YL-05 / Beatriz (Qui)</span>
+              <span>Carla Moreira — TEN-02 / Marcelo (Sex)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tp" id="tp-turmas">
+      <div class="kpi-row">
+        <div class="kpi"><div class="kacc" style="background:#1E3A5F"></div><div class="kpi-lbl">Turmas ativas</div><div class="kpi-val">58</div><div class="kpi-sub">Centro: 32 · Ribeirânia: 26</div></div>
+        <div class="kpi"><div class="kacc" style="background:#0F6E56"></div><div class="kpi-lbl">Média alunos/turma</div><div class="kpi-val">8,4</div><div class="kpi-sub">ideal: 8–10</div></div>
+        <div class="kpi"><div class="kacc" style="background:#BA7517"></div><div class="kpi-lbl">Turmas abaixo ideal</div><div class="kpi-val">7</div><div class="kpi-sub"><span class="dn">12% das turmas</span></div></div>
+        <div class="kpi"><div class="kacc" style="background:#A32D2D"></div><div class="kpi-lbl">Turmas acima cap.</div><div class="kpi-val">2</div><div class="kpi-sub">lista de espera aberta</div></div>
+      </div>
+      <div class="r2">
+        <div class="card">
+          <div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i>Ocupação média por nível</div>
+          <div style="position:relative;width:100%;height:180px"><canvas id="ocChart" role="img" aria-label="Ocupação por nível">Ocupação média das turmas por nível.</canvas></div>
+        </div>
+        <div class="card">
+          <div class="ct"><i class="ti ti-building" aria-hidden="true"></i>Turmas por unidade e turno</div>
+          <div class="sr"><span style="color:var(--color-text-secondary)">Centro — Manhã</span><span style="font-weight:500">12 turmas</span></div>
+          <div class="sr"><span style="color:var(--color-text-secondary)">Centro — Tarde</span><span style="font-weight:500">11 turmas</span></div>
+          <div class="sr"><span style="color:var(--color-text-secondary)">Centro — Noite</span><span style="font-weight:500">9 turmas</span></div>
+          <div class="sr"><span style="color:var(--color-text-secondary)">Ribeirânia — Manhã</span><span style="font-weight:500">8 turmas</span></div>
+          <div class="sr"><span style="color:var(--color-text-secondary)">Ribeirânia — Tarde</span><span style="font-weight:500">10 turmas</span></div>
+          <div class="sr"><span style="color:var(--color-text-secondary)">Ribeirânia — Noite</span><span style="font-weight:500">8 turmas</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ct"><i class="ti ti-alert-circle" aria-hidden="true"></i>Turmas com ocupação fora do ideal</div>
+        <table class="tbl">
+          <thead><tr><th>Turma</th><th>Nível</th><th style="text-align:right">Alunos</th><th style="text-align:right">Cap.</th><th style="text-align:right">Ocup.</th><th>Status</th><th>Ação recomendada</th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight:500">YL-06</td><td style="color:var(--color-text-secondary);font-size:12px">YL</td><td style="text-align:right">4</td><td style="text-align:right">10</td><td style="text-align:right"><span class="badge br">40%</span></td><td><span class="badge br">Abaixo ideal</span></td><td style="font-size:12px;color:var(--color-text-secondary)">Fusão com YL-07</td></tr>
+            <tr><td style="font-weight:500">BUS-01</td><td style="color:var(--color-text-secondary);font-size:12px">Business</td><td style="text-align:right">11</td><td style="text-align:right">8</td><td style="text-align:right"><span class="badge br">138%</span></td><td><span class="badge br">Acima da cap.</span></td><td style="font-size:12px;color:var(--color-text-secondary)">Abrir BUS-03</td></tr>
+            <tr><td style="font-weight:500">TEN-08</td><td style="color:var(--color-text-secondary);font-size:12px">Teenagers</td><td style="text-align:right">5</td><td style="text-align:right">10</td><td style="text-align:right"><span class="badge ba">50%</span></td><td><span class="badge ba">Monitorar</span></td><td style="font-size:12px;color:var(--color-text-secondary)">Monitorar rematrícula</td></tr>
+            <tr><td style="font-weight:500">ADU-07</td><td style="color:var(--color-text-secondary);font-size:12px">Adults</td><td style="text-align:right">4</td><td style="text-align:right">10</td><td style="text-align:right"><span class="badge br">40%</span></td><td><span class="badge br">Abaixo ideal</span></td><td style="font-size:12px;color:var(--color-text-secondary)">Fusão com ADU-08</td></tr>
+            <tr><td style="font-weight:500">YL-09</td><td style="color:var(--color-text-secondary);font-size:12px">YL</td><td style="text-align:right">6</td><td style="text-align:right">10</td><td style="text-align:right"><span class="badge ba">60%</span></td><td><span class="badge ba">Monitorar</span></td><td style="font-size:12px;color:var(--color-text-secondary)">Monitorar</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tp" id="tp-professores">
+      <div class="kpi-row">
+        <div class="kpi"><div class="kacc" style="background:#1E3A5F"></div><div class="kpi-lbl">Professores ativos</div><div class="kpi-val">10</div><div class="kpi-sub">3 em desenvolvimento</div></div>
+        <div class="kpi"><div class="kacc" style="background:#0F6E56"></div><div class="kpi-lbl">Carga média</div><div class="kpi-val">11,9</div><div class="kpi-sub">aulas/semana</div></div>
+        <div class="kpi"><div class="kacc" style="background:#BA7517"></div><div class="kpi-lbl">Maior carga</div><div class="kpi-val">Christiane</div><div class="kpi-sub">18 aulas/semana</div></div>
+        <div class="kpi"><div class="kacc" style="background:#0F6E56"></div><div class="kpi-lbl">Incompatibilidades</div><div class="kpi-val">0</div><div class="kpi-sub"><span class="up">todos habilitados</span></div></div>
+      </div>
+      <div class="card">
+        <div class="ct"><i class="ti ti-users" aria-hidden="true"></i>Carga horária e alunos por professor</div>
+        <div style="position:relative;width:100%;height:220px"><canvas id="cargaChart" role="img" aria-label="Aulas por semana por professor">Quantidade de aulas semanais por professor.</canvas></div>
+      </div>
+      <div class="r2">
+        <div class="card">
+          <div class="ct"><i class="ti ti-certificate" aria-hidden="true"></i>Compatibilidade nível × habilitação</div>
+          <div class="sr"><span>Sem incompatibilidade</span><span class="badge bg">0 casos</span></div>
+          <div class="sr"><span>Professoras só YL (desenvolvimento)</span><span class="badge ba">Beatriz, Judelyn, M. Laura</span></div>
+          <div class="sr"><span>Ampliação prevista</span><span style="font-size:12px;color:var(--color-text-secondary)">Beatriz → Adults (dez/26)</span></div>
+        </div>
+        <div class="card">
+          <div class="ct"><i class="ti ti-alert-triangle" aria-hidden="true"></i>Alertas de carga</div>
+          <div style="padding:8px 10px;background:#FAEEDA;border-radius:var(--border-radius-md);color:#633806;margin-bottom:6px;font-size:13px"><strong>Christiane</strong> — 18 aulas, próximo do limite (20)</div>
+          <div style="padding:8px 10px;background:#E6F1FB;border-radius:var(--border-radius-md);color:#0C447C;margin-bottom:6px;font-size:13px"><strong>Maria Laura</strong> — 6 aulas, pode receber mais no próximo ciclo</div>
+          <div style="padding:8px 10px;background:#E1F5EE;border-radius:var(--border-radius-md);color:#085041;font-size:13px">Demais dentro da faixa ideal (10–16 aulas)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tp" id="tp-capacidade">
+      <div class="kpi-row">
+        <div class="kpi"><div class="kacc" style="background:#1E3A5F"></div><div class="kpi-lbl">Capacidade instalada</div><div class="kpi-val">580</div><div class="kpi-sub">58 turmas × 10 alunos</div></div>
+        <div class="kpi"><div class="kacc" style="background:#0F6E56"></div><div class="kpi-lbl">Alunos ativos</div><div class="kpi-val">487</div><div class="kpi-sub">83,9% de ocupação</div></div>
+        <div class="kpi"><div class="kacc" style="background:#BA7517"></div><div class="kpi-lbl">Vagas disponíveis</div><div class="kpi-val">93</div><div class="kpi-sub">distribuídas por nível</div></div>
+        <div class="kpi"><div class="kacc" style="background:#A32D2D"></div><div class="kpi-lbl">Lista de espera</div><div class="kpi-val">17</div><div class="kpi-sub">aguardando vaga</div></div>
+      </div>
+      <div class="card">
+        <div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i>Capacidade vs alunos ativos vs lista de espera</div>
+        <div style="position:relative;width:100%;height:220px"><canvas id="capChart" role="img" aria-label="Capacidade, alunos ativos e lista de espera por nível">Comparativo de capacidade instalada, alunos ativos e lista de espera por nível.</canvas></div>
+        <div style="display:flex;gap:14px;margin-top:10px">
+          <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary)"><span style="width:10px;height:10px;border-radius:2px;background:rgba(29,95,173,0.35);display:inline-block"></span>Capacidade</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary)"><span style="width:10px;height:10px;border-radius:2px;background:#0F6E56;display:inline-block"></span>Ativos</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary)"><span style="width:10px;height:10px;border-radius:2px;background:#C31C21;display:inline-block"></span>Lista de espera</span>
+        </div>
+      </div>
+      <div class="r2">
+        <div class="card">
+          <div class="ct"><i class="ti ti-list" aria-hidden="true"></i>Lista de espera por nível e horário</div>
+          <div class="sr"><span>Adults — Noite</span><span style="font-weight:500;color:#A32D2D">5 em espera</span></div>
+          <div class="sr"><span>Teenagers — Tarde</span><span style="font-weight:500;color:#A32D2D">4 em espera</span></div>
+          <div class="sr"><span>Business — Tarde</span><span style="font-weight:500;color:#A32D2D">4 em espera</span></div>
+          <div class="sr"><span>Adults — Tarde</span><span style="font-weight:500;color:#A32D2D">3 em espera</span></div>
+          <div class="sr"><span>Teenagers — Noite</span><span style="font-weight:500;color:#BA7517">1 em espera</span></div>
+        </div>
+        <div class="card">
+          <div class="ct"><i class="ti ti-info-circle" aria-hidden="true"></i>Critério de ocupação ideal</div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
+            <div style="padding:7px 10px;background:#E1F5EE;border-radius:var(--border-radius-md);color:#085041"><strong>Verde:</strong> 70–100% da capacidade ideal</div>
+            <div style="padding:7px 10px;background:#FAEEDA;border-radius:var(--border-radius-md);color:#633806"><strong>Amarelo:</strong> 50–69% — avaliar fusão</div>
+            <div style="padding:7px 10px;background:#FCEBEB;border-radius:var(--border-radius-md);color:#791F1F"><strong>Vermelho:</strong> abaixo de 50% — risco de inviabilidade</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tp" id="tp-projecoes">
+      <div class="kpi-row">
+        <div class="kpi"><div class="kacc" style="background:#0F6E56"></div><div class="kpi-lbl">Projeção próx. sem.</div><div class="kpi-val">524</div><div class="kpi-sub"><span class="up">+37 alunos (+7,6%)</span></div></div>
+        <div class="kpi"><div class="kacc" style="background:#BA7517"></div><div class="kpi-lbl">Novas turmas</div><div class="kpi-val">4</div><div class="kpi-sub">para absorver o crescimento</div></div>
+        <div class="kpi"><div class="kacc" style="background:#BA7517"></div><div class="kpi-lbl">Contratação</div><div class="kpi-val">+1</div><div class="kpi-sub">professor recomendado</div></div>
+        <div class="kpi"><div class="kacc" style="background:#1E3A5F"></div><div class="kpi-lbl">Treinamentos</div><div class="kpi-val">3</div><div class="kpi-sub">pendentes para o ciclo</div></div>
+      </div>
+      <div class="r2">
+        <div class="card">
+          <div class="ct"><i class="ti ti-trending-up" aria-hidden="true"></i>Projeção de alunos — próximo semestre</div>
+          <div style="position:relative;width:100%;height:200px"><canvas id="projChart" role="img" aria-label="Projeção de alunos próximo semestre">Projeção de crescimento de alunos para o próximo semestre.</canvas></div>
+          <div style="display:flex;gap:14px;margin-top:10px">
+            <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary)"><span style="width:10px;height:10px;border-radius:2px;background:#1E3A5F;display:inline-block"></span>Projeção base</span>
+            <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary)"><span style="width:10px;height:10px;border-radius:2px;background:#0F6E56;border-style:dashed;display:inline-block"></span>Projeção otimista</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ct"><i class="ti ti-plus" aria-hidden="true"></i>Abertura de turmas recomendada</div>
+          <div class="sr"><div><div style="font-size:13px;font-weight:500">Adults — Noite</div><div style="font-size:11px;color:var(--color-text-secondary)">Lista de espera: 5</div></div><span class="badge br">Urgência alta</span></div>
+          <div class="sr"><div><div style="font-size:13px;font-weight:500">Teenagers — Tarde</div><div style="font-size:11px;color:var(--color-text-secondary)">Lista de espera: 4</div></div><span class="badge br">Urgência alta</span></div>
+          <div class="sr"><div><div style="font-size:13px;font-weight:500">Business — Tarde</div><div style="font-size:11px;color:var(--color-text-secondary)">Lista de espera: 4</div></div><span class="badge ba">Urgência média</span></div>
+          <div class="sr"><div><div style="font-size:13px;font-weight:500">Adults — Tarde</div><div style="font-size:11px;color:var(--color-text-secondary)">Lista de espera: 3</div></div><span class="badge ba">Urgência média</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ct"><i class="ti ti-certificate" aria-hidden="true"></i>Necessidades de treinamento — próximo ciclo</div>
+        <div class="sr"><div><div style="font-size:13px;font-weight:500">Beatriz — Ampliação para Adults</div><div style="font-size:11px;color:var(--color-text-secondary)">Prazo: Dez/2026</div></div><span class="badge bg">programado</span></div>
+        <div class="sr"><div><div style="font-size:13px;font-weight:500">Maria Laura — Expansão para Teenagers</div><div style="font-size:11px;color:var(--color-text-secondary)">Prazo: Mar/2027</div></div><span class="badge bb">planejado</span></div>
+        <div class="sr"><div><div style="font-size:13px;font-weight:500">Judelyn — Certificação Cambridge TKT</div><div style="font-size:11px;color:var(--color-text-secondary)">Prazo: Out/2026</div></div><span class="badge bg">programado</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+var charts = {};
+
+function destroyChart(id) {
+  if (charts[id]) { charts[id].destroy(); delete charts[id]; }
+}
+
+function goTab(tab, el) {
+  document.querySelectorAll('.nav-item').forEach(function(n){ n.classList.remove('active'); });
+  el.classList.add('active');
+  document.querySelectorAll('.tp').forEach(function(p){ p.classList.remove('active'); });
+  document.getElementById('tp-' + tab).classList.add('active');
+  renderCharts(tab);
+}
+
+function renderCharts(tab) {
+  if (tab === 'turmas') {
+    destroyChart('oc');
+    var ctx = document.getElementById('ocChart');
+    if (ctx) {
+      charts['oc'] = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Young Learners','Teenagers','Adults','Business'],
+          datasets: [{
+            label: 'Ocupação %',
+            data: [78, 84, 88, 92],
+            backgroundColor: ['#378ADD','#0F6E56','#BA7517','#993C1D'],
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { font: { size: 10 }, color: '#888' }, grid: { display: false } },
+            y: { ticks: { font: { size: 10 }, color: '#888', callback: function(v){ return v+'%'; } }, grid: { color: 'rgba(128,128,128,0.1)' }, max: 100 }
+          }
+        }
+      });
+    }
+  } else if (tab === 'professores') {
+    destroyChart('carga');
+    var ctx2 = document.getElementById('cargaChart');
+    if (ctx2) {
+      charts['carga'] = new Chart(ctx2, {
+        type: 'bar',
+        indexAxis: 'y',
+        data: {
+          labels: ['Christiane','Marcelo','Andy','Aline','Erik','Monica','Fábio M.','Beatriz','Judelyn','M. Laura'],
+          datasets: [{
+            label: 'Aulas/semana',
+            data: [18, 16, 15, 14, 13, 12, 10, 8, 7, 6],
+            backgroundColor: ['#BA7517','#0F6E56','#0F6E56','#0F6E56','#0F6E56','#0F6E56','#0F6E56','#1D5FAD','#1D5FAD','#1D5FAD'],
+            borderRadius: 3
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { font: { size: 10 }, color: '#888' }, grid: { color: 'rgba(128,128,128,0.1)' } },
+            y: { ticks: { font: { size: 11 }, color: '#888' }, grid: { display: false } }
+          }
+        }
+      });
+    }
+  } else if (tab === 'capacidade') {
+    destroyChart('cap');
+    var ctx3 = document.getElementById('capChart');
+    if (ctx3) {
+      charts['cap'] = new Chart(ctx3, {
+        type: 'bar',
+        data: {
+          labels: ['Young Learners','Teenagers','Adults','Business'],
+          datasets: [
+            { label: 'Capacidade', data: [160,180,160,80], backgroundColor: 'rgba(29,95,173,0.3)', borderRadius: 3 },
+            { label: 'Ativos', data: [142,168,131,46], backgroundColor: '#0F6E56', borderRadius: 3 },
+            { label: 'Espera', data: [0,4,8,5], backgroundColor: '#C31C21', borderRadius: 3 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false } },
+          scales: {
+            x: { ticks: { font: { size: 10 }, color: '#888' }, grid: { display: false } },
+            y: { ticks: { font: { size: 10 }, color: '#888' }, grid: { color: 'rgba(128,128,128,0.1)' } }
+          }
+        }
+      });
+    }
+  } else if (tab === 'projecoes') {
+    destroyChart('proj');
+    var ctx4 = document.getElementById('projChart');
+    if (ctx4) {
+      charts['proj'] = new Chart(ctx4, {
+        type: 'line',
+        data: {
+          labels: ['Mai','Jun','Jul','Ago','Set','Out'],
+          datasets: [
+            { label: 'Base', data: [487,495,504,512,518,524], borderColor: '#1E3A5F', backgroundColor: 'rgba(30,58,95,0.06)', fill: true, tension: 0.3, pointRadius: 3, borderWidth: 2 },
+            { label: 'Otimista', data: [487,501,510,518,521,531], borderColor: '#0F6E56', borderDash: [5,3], borderWidth: 2, pointRadius: 3, fill: false, tension: 0.3 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false } },
+          scales: {
+            x: { ticks: { font: { size: 10 }, color: '#888' }, grid: { display: false } },
+            y: { ticks: { font: { size: 10 }, color: '#888' }, grid: { color: 'rgba(128,128,128,0.1)' }, min: 470 }
+          }
+        }
+      });
+    }
+  }
+}
+</script>
