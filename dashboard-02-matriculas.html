@@ -1,337 +1,307 @@
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Syne:wght@400;600&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;color:var(--color-text-primary);font-size:14px}
-.db{background:var(--color-background-tertiary);padding-bottom:2rem}
-.topbar{background:#1E3A5F;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
-.logo-pill{background:rgba(255,255,255,0.15);border-radius:6px;padding:4px 10px;font-family:'Syne',sans-serif;font-size:12px;font-weight:600;color:#fff;letter-spacing:0.04em}
-.topbar-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:600;color:#fff;margin-left:12px}
-.period-btn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:5px 12px;font-size:12px;color:#fff;cursor:pointer;transition:background 0.15s}
-.period-btn.active,.period-btn:hover{background:rgba(255,255,255,0.25);border-color:rgba(255,255,255,0.4)}
-.nav{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);display:flex;overflow-x:auto;padding:0 20px}
-.nav-item{padding:12px 16px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;user-select:none}
-.nav-item.active{color:#1E3A5F;border-bottom-color:#1E3A5F;font-weight:500}
-@media(prefers-color-scheme:dark){.nav-item.active{color:#5A9BF0;border-bottom-color:#5A9BF0}}
-.content{padding:16px 20px;display:flex;flex-direction:column;gap:14px}
-.tab-panel{display:none}.tab-panel.active{display:flex;flex-direction:column;gap:14px}
-.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.kpi{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;position:relative;overflow:hidden}
-.kpi-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em}
-.kpi-value{font-family:'Syne',sans-serif;font-size:28px;font-weight:600;line-height:1}
-.kpi-sub{font-size:11px;margin-top:5px;color:var(--color-text-secondary)}
+body{font-family:var(--font-sans);font-size:14px;color:var(--text-primary);background:var(--surface-0)}
+.topbar{background:#1E3A5F;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.logo{background:rgba(255,255,255,0.15);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:600;color:#fff;letter-spacing:.05em}
+.topbar-title{font-size:14px;font-weight:500;color:#fff;margin-left:10px}
+.period-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pb{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:4px 10px;font-size:11px;color:#fff;cursor:pointer}
+.pb.active,.pb:hover{background:rgba(255,255,255,0.25);border-color:rgba(255,255,255,0.4)}
+.cr{display:none;align-items:center;gap:5px;background:rgba(255,255,255,0.1);border-radius:6px;padding:3px 8px}
+.cr.show{display:flex}
+.cr input{background:transparent;border:none;color:#fff;font-size:11px;outline:none;width:88px;cursor:pointer}
+.cr input::-webkit-calendar-picker-indicator{filter:invert(1);cursor:pointer;opacity:.7}
+.cr span{color:rgba(255,255,255,.5);font-size:11px}
+.nav{background:var(--surface-2);border-bottom:.5px solid var(--border);display:flex;overflow-x:auto;padding:0 18px}
+.ni{padding:11px 14px;font-size:12px;color:var(--text-secondary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;user-select:none}
+.ni.active{color:#1E3A5F;border-bottom-color:#1E3A5F;font-weight:500}
+.content{padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+.tp{display:none}.tp.active{display:flex;flex-direction:column;gap:12px}
+.krow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kc{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:12px 14px;position:relative;overflow:hidden}
+.kc-acc{position:absolute;top:0;right:0;width:4px;height:100%;border-radius:0 12px 12px 0}
+.kl{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.kv{font-size:22px;font-weight:500;line-height:1}
+.ks{font-size:10px;margin-top:4px;color:var(--text-secondary)}
 .up{color:#0F6E56}.dn{color:#A32D2D}
-.kpi-accent{position:absolute;top:0;right:0;width:4px;height:100%;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
-.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px}
-.card-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:6px}
-.card-title i{font-size:15px;color:var(--color-text-secondary)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-.row23{display:grid;grid-template-columns:2fr 1fr;gap:14px}
-.stat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px}
-.stat-row:last-child{border-bottom:none}
-.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500}
+.card{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:14px}
+.ct{font-size:12px;font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;padding:0 8px 7px;text-align:left;border-bottom:.5px solid var(--border)}
+.tbl td{padding:7px 8px;border-bottom:.5px solid var(--border);font-size:12px;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.badge{display:inline-block;padding:1px 7px;border-radius:4px;font-size:10px;font-weight:600}
 .bg{background:#E1F5EE;color:#085041}.ba{background:#FAEEDA;color:#633806}.br{background:#FCEBEB;color:#791F1F}.bb{background:#E6F1FB;color:#0C447C}
 @media(prefers-color-scheme:dark){.bg{background:#085041;color:#9FE1CB}.ba{background:#633806;color:#FAC775}.br{background:#791F1F;color:#F7C1C1}.bb{background:#0C447C;color:#B5D4F4}}
-.prog-bar-wrap{flex:1;background:var(--color-background-secondary);border-radius:3px;height:8px;overflow:hidden;margin:0 10px}
-.prog-bar{height:100%;border-radius:3px}
-.nivel-item{display:flex;align-items:center;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
-.nivel-item:last-child{border-bottom:none}
-.nivel-label{font-size:12px;color:var(--color-text-secondary);width:90px;flex-shrink:0}
-.aging-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.aging-card{border-radius:var(--border-radius-md);padding:12px;text-align:center}
-.aging-n{font-family:'Syne',sans-serif;font-size:22px;font-weight:600}
-.aging-l{font-size:11px;margin-top:3px}
-.aging-v{font-size:13px;font-weight:500;margin-top:4px}
+.sr{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:.5px solid var(--border);font-size:12px}
+.sr:last-child{border-bottom:none}
+.pbar{flex:1;background:var(--surface-0);border-radius:3px;overflow:hidden;margin:0 8px}
+.pbi{border-radius:3px}
+.aging-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.aging-c{border-radius:8px;padding:10px 12px;text-align:center}
+.aging-n{font-size:20px;font-weight:500}
+.aging-l{font-size:10px;margin-top:3px}
+.aging-v{font-size:12px;font-weight:500;margin-top:3px}
+.comp-bar{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:.5px solid var(--border);font-size:12px}
+.comp-bar:last-child{border-bottom:none}
+.comp-lbl{width:100px;flex-shrink:0;color:var(--text-secondary)}
+.comp-bars{flex:1;display:flex;flex-direction:column;gap:3px}
+.comp-row{display:flex;align-items:center;gap:6px;font-size:10px}
+.comp-tag{width:40px;color:var(--text-muted);text-align:right;flex-shrink:0}
+.comp-b{flex:1;background:var(--surface-0);border-radius:2px;height:8px;overflow:hidden}
+.comp-bi{height:100%;border-radius:2px}
+.comp-pct{min-width:32px;font-size:10px;font-weight:500}
 </style>
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Dashboard 02 — Matrículas e Retenção v3 — Cultura Inglesa RP</h2>
 
-<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Dashboard de Matrículas e Retenção — Cultura Inglesa RP</h2>
-
-<div class="db">
-  <div class="topbar">
-    <div style="display:flex;align-items:center">
-      <span class="logo-pill">CI RP</span>
-      <span class="topbar-title">Matrículas &amp; Retenção</span>
-    </div>
-    <div style="display:flex;gap:6px">
-      <button class="period-btn" onclick="setPeriod('mes',this)">Este mês</button>
-      <button class="period-btn active" onclick="setPeriod('sem',this)">Este semestre</button>
-      <button class="period-btn" onclick="setPeriod('ano',this)">Este ano</button>
+<div class="topbar">
+  <div style="display:flex;align-items:center"><span class="logo">CI RP</span><span class="topbar-title">Matrículas &amp; Retenção</span></div>
+  <div class="period-row">
+    <button class="pb" onclick="setPer('mes',this)">Este mês</button>
+    <button class="pb active" onclick="setPer('sem',this)">Este semestre</button>
+    <button class="pb" onclick="setPer('ano',this)">Este ano</button>
+    <button class="pb" id="btn-custom" onclick="setPer('custom',this)">Personalizado</button>
+    <div class="cr" id="cr">
+      <input type="date" id="d1" value="2026-01-01">
+      <span>→</span>
+      <input type="date" id="d2" value="2026-06-30">
+      <button class="pb active" onclick="applyC()" style="padding:2px 8px;font-size:10px">Ok</button>
     </div>
   </div>
+</div>
 
-  <div class="nav">
-    <div class="nav-item active" onclick="setTab('geral',this)">Visão geral</div>
-    <div class="nav-item" onclick="setTab('retencao',this)">Retenção e evasão</div>
-    <div class="nav-item" onclick="setTab('inadimplencia',this)">Inadimplência</div>
-    <div class="nav-item" onclick="setTab('demografico',this)">Perfil dos alunos</div>
-    <div class="nav-item" onclick="setTab('metas',this)">Metas</div>
+<div class="nav">
+  <div class="ni active" onclick="goTab('geral',this)">Visão geral</div>
+  <div class="ni" onclick="goTab('retencao',this)">Retenção e evasão</div>
+  <div class="ni" onclick="goTab('desistentes',this)">Desistentes</div>
+  <div class="ni" onclick="goTab('inadimplencia',this)">Inadimplência</div>
+  <div class="ni" onclick="goTab('rematricula',this)">Rematrícula</div>
+  <div class="ni" onclick="goTab('semestral',this)">Comparativo semestral</div>
+  <div class="ni" onclick="goTab('metas',this)">Metas</div>
+</div>
+
+<div class="content">
+
+<div class="tp active" id="tp-geral">
+  <div class="krow" id="k-geral"></div>
+  <div class="r2">
+    <div class="card"><div class="ct"><i class="ti ti-trending-up" aria-hidden="true"></i>Novas matrículas e cancelamentos</div><div style="position:relative;width:100%;height:160px"><canvas id="mov-c" role="img" aria-label="Matrículas e cancelamentos"></canvas></div><div style="display:flex;gap:12px;margin-top:8px"><span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#0F6E56;display:inline-block"></span>Novas matrículas</span><span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#A32D2D;display:inline-block"></span>Cancelamentos</span></div></div>
+    <div class="card"><div class="ct"><i class="ti ti-chart-donut" aria-hidden="true"></i>Alunos por nível</div><div style="position:relative;width:100%;height:160px"><canvas id="nivel-c" role="img" aria-label="Alunos por nível"></canvas></div></div>
   </div>
-
-  <div class="content">
-
-    <!-- GERAL -->
-    <div class="tab-panel active" id="tab-geral">
-      <div class="kpi-row" id="kpi-geral"></div>
-      <div class="row2">
-        <div class="card">
-          <div class="card-title"><i class="ti ti-trending-up" aria-hidden="true"></i>Novas matrículas e cancelamentos</div>
-          <div style="position:relative;width:100%;height:180px"><canvas id="movChart" role="img" aria-label="Matrículas e cancelamentos mensais">Matrículas novas e cancelamentos ao longo dos meses.</canvas></div>
-          <div style="display:flex;gap:14px;margin-top:10px">
-            <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary)"><span style="width:10px;height:10px;border-radius:2px;background:#0F6E56;display:inline-block"></span>Novas matrículas</span>
-            <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary)"><span style="width:10px;height:10px;border-radius:2px;background:#A32D2D;display:inline-block"></span>Cancelamentos</span>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-title"><i class="ti ti-chart-donut" aria-hidden="true"></i>Alunos por nível</div>
-          <div style="position:relative;width:100%;height:180px"><canvas id="nivelChart" role="img" aria-label="Distribuição de alunos por nível">Distribuição dos alunos ativos por nível.</canvas></div>
-        </div>
-      </div>
-      <div class="row2">
-        <div class="card">
-          <div class="card-title"><i class="ti ti-building" aria-hidden="true"></i>Por unidade</div>
-          <div id="unidade-wrap"></div>
-        </div>
-        <div class="card">
-          <div class="card-title"><i class="ti ti-clock" aria-hidden="true"></i>Por turno</div>
-          <div id="turno-wrap"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- RETENÇÃO -->
-    <div class="tab-panel" id="tab-retencao">
-      <div class="kpi-row" id="kpi-ret"></div>
-      <div class="row23">
-        <div class="card">
-          <div class="card-title"><i class="ti ti-trending-down" aria-hidden="true"></i>Evasão por nível e professor</div>
-          <table style="width:100%;border-collapse:collapse" id="evasao-table"></table>
-        </div>
-        <div class="card">
-          <div class="card-title"><i class="ti ti-chart-bar" aria-hidden="true"></i>Motivos de cancelamento</div>
-          <div style="position:relative;width:100%;height:200px"><canvas id="cancelChart" role="img" aria-label="Motivos de cancelamento">Motivos de cancelamento dos alunos.</canvas></div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-title"><i class="ti ti-calendar" aria-hidden="true"></i>Evolução mensal — alunos ativos</div>
-        <div style="position:relative;width:100%;height:160px"><canvas id="evolChart" role="img" aria-label="Evolução de alunos ativos">Evolução do total de alunos ativos ao longo dos meses.</canvas></div>
-      </div>
-    </div>
-
-    <!-- INADIMPLÊNCIA -->
-    <div class="tab-panel" id="tab-inadimplencia">
-      <div class="kpi-row" id="kpi-inad"></div>
-      <div class="card">
-        <div class="card-title"><i class="ti ti-clock" aria-hidden="true"></i>Aging de inadimplência</div>
-        <div class="aging-grid" id="aging-grid"></div>
-      </div>
-      <div class="row2">
-        <div class="card">
-          <div class="card-title"><i class="ti ti-users" aria-hidden="true"></i>Inadimplentes por nível</div>
-          <div id="inad-nivel"></div>
-        </div>
-        <div class="card">
-          <div class="card-title"><i class="ti ti-alert-circle" aria-hidden="true"></i>Ação recomendada por faixa</div>
-          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.6" id="acao-aging"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- DEMOGRÁFICO -->
-    <div class="tab-panel" id="tab-demografico">
-      <div class="kpi-row" id="kpi-demo"></div>
-      <div class="row2">
-        <div class="card">
-          <div class="card-title"><i class="ti ti-users" aria-hidden="true"></i>Distribuição por faixa etária</div>
-          <div style="position:relative;width:100%;height:200px"><canvas id="etariaChart" role="img" aria-label="Alunos por faixa etária">Distribuição de alunos por faixa etária.</canvas></div>
-        </div>
-        <div class="card">
-          <div class="card-title"><i class="ti ti-school" aria-hidden="true"></i>Alunos por professor</div>
-          <div id="prof-wrap"></div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-title"><i class="ti ti-calendar-week" aria-hidden="true"></i>Alunos por dia da semana</div>
-        <div style="position:relative;width:100%;height:140px"><canvas id="diaChart" role="img" aria-label="Alunos por dia da semana">Distribuição de alunos por dia da semana.</canvas></div>
-      </div>
-    </div>
-
-    <!-- METAS -->
-    <div class="tab-panel" id="tab-metas">
-      <div class="kpi-row" id="kpi-meta"></div>
-      <div class="row2">
-        <div class="card">
-          <div class="card-title"><i class="ti ti-target" aria-hidden="true"></i>Matrículas: realizado vs meta</div>
-          <div style="position:relative;width:100%;height:200px"><canvas id="metaChart" role="img" aria-label="Matrículas realizadas vs meta mensal">Comparativo de matrículas realizadas e meta por mês.</canvas></div>
-          <div style="display:flex;gap:14px;margin-top:10px">
-            <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary)"><span style="width:10px;height:10px;border-radius:2px;background:#1D5FAD;display:inline-block"></span>Realizado</span>
-            <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary)"><span style="width:10px;height:10px;border-radius:2px;background:#C31C21;display:inline-block"></span>Meta</span>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-title"><i class="ti ti-arrows-diff" aria-hidden="true"></i>Comparativo ano anterior</div>
-          <div style="position:relative;width:100%;height:200px"><canvas id="yoyChart" role="img" aria-label="Comparativo com ano anterior">Matrículas mês a mês comparando ano atual e anterior.</canvas></div>
-          <div style="display:flex;gap:14px;margin-top:10px">
-            <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary)"><span style="width:10px;height:10px;border-radius:2px;background:#1E3A5F;display:inline-block"></span>2026</span>
-            <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-text-secondary)"><span style="width:10px;height:10px;border-radius:2px;background:#B5D4F4;display:inline-block"></span>2025</span>
-          </div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-title"><i class="ti ti-list-check" aria-hidden="true"></i>Resumo por meta</div>
-        <div id="meta-lista"></div>
-      </div>
-    </div>
-
+  <div class="r2">
+    <div class="card"><div class="ct"><i class="ti ti-building" aria-hidden="true"></i>Por unidade</div><div id="unid"></div></div>
+    <div class="card"><div class="ct"><i class="ti ti-clock" aria-hidden="true"></i>Por turno</div><div id="turno"></div></div>
   </div>
+</div>
+
+<div class="tp" id="tp-retencao">
+  <div class="krow" id="k-ret"></div>
+  <div class="r2">
+    <div class="card"><div class="ct"><i class="ti ti-trending-down" aria-hidden="true"></i>Evasão por nível</div><table class="tbl" id="ev-nivel"></table></div>
+    <div class="card"><div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i>Motivos de cancelamento</div><div style="position:relative;width:100%;height:180px"><canvas id="cancel-c" role="img" aria-label="Motivos de cancelamento"></canvas></div></div>
+  </div>
+  <div class="card"><div class="ct"><i class="ti ti-chart-line" aria-hidden="true"></i>Evolução de alunos ativos</div><div style="position:relative;width:100%;height:130px"><canvas id="evol-c" role="img" aria-label="Evolução de alunos ativos"></canvas></div></div>
+</div>
+
+<div class="tp" id="tp-desistentes">
+  <div class="krow" id="k-des"></div>
+  <div class="r2">
+    <div class="card"><div class="ct"><i class="ti ti-users" aria-hidden="true"></i>Desistentes por professor</div><table class="tbl" id="des-prof"></table></div>
+    <div class="card"><div class="ct"><i class="ti ti-school" aria-hidden="true"></i>Desistentes por nível</div><table class="tbl" id="des-nivel"></table></div>
+  </div>
+  <div class="card"><div class="ct"><i class="ti ti-arrows-diff" aria-hidden="true"></i>Desistentes por nível — comparativo semestral equivalente</div><div id="des-comp"></div></div>
+</div>
+
+<div class="tp" id="tp-inadimplencia">
+  <div class="krow" id="k-inad"></div>
+  <div class="card"><div class="ct"><i class="ti ti-clock" aria-hidden="true"></i>Aging de inadimplência</div><div class="aging-g" id="aging"></div></div>
+  <div class="r2">
+    <div class="card"><div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i>Inadimplentes por nível</div><div id="inad-nivel"></div></div>
+    <div class="card"><div class="ct"><i class="ti ti-alert-circle" aria-hidden="true"></i>Ação recomendada por faixa</div><div id="aging-acao"></div></div>
+  </div>
+</div>
+
+<div class="tp" id="tp-rematricula">
+  <div class="krow" id="k-rem"></div>
+  <div class="card"><div class="ct"><i class="ti ti-refresh" aria-hidden="true"></i>Taxa de rematrícula por nível — com histórico comparativo</div><div id="rem-nivel"></div></div>
+  <div class="r2">
+    <div class="card"><div class="ct"><i class="ti ti-chart-line" aria-hidden="true"></i>Retenção geral — histórico semestral</div><div style="position:relative;width:100%;height:160px"><canvas id="ret-hist-c" role="img" aria-label="Retenção geral histórica"></canvas></div></div>
+    <div class="card"><div class="ct"><i class="ti ti-target" aria-hidden="true"></i>Retenção vs meta</div><div id="ret-meta"></div></div>
+  </div>
+</div>
+
+<div class="tp" id="tp-semestral">
+  <div class="krow" id="k-sem"></div>
+  <div class="card"><div class="ct"><i class="ti ti-calendar" aria-hidden="true"></i>Desistências — comparativo 1º semestre vs 1º semestre anterior</div><div id="sem-des1"></div></div>
+  <div class="card"><div class="ct"><i class="ti ti-calendar" aria-hidden="true"></i>Rematrícula por nível — comparativo semestral equivalente</div><div id="sem-rem"></div></div>
+  <div class="card"><div class="ct"><i class="ti ti-chart-line" aria-hidden="true"></i>Retenção geral — evolução semestral</div><div style="position:relative;width:100%;height:130px"><canvas id="sem-ret-c" role="img" aria-label="Retenção semestral"></canvas></div></div>
+</div>
+
+<div class="tp" id="tp-metas">
+  <div class="krow" id="k-meta"></div>
+  <div class="r2">
+    <div class="card"><div class="ct"><i class="ti ti-target" aria-hidden="true"></i>Matrículas: realizado vs meta</div><div style="position:relative;width:100%;height:180px"><canvas id="meta-c" role="img" aria-label="Realizado vs meta"></canvas></div></div>
+    <div class="card"><div class="ct"><i class="ti ti-arrows-diff" aria-hidden="true"></i>Comparativo ano anterior</div><div style="position:relative;width:100%;height:180px"><canvas id="yoy-c" role="img" aria-label="Comparativo ano anterior"></canvas></div></div>
+  </div>
+  <div class="card"><div class="ct"><i class="ti ti-list-check" aria-hidden="true"></i>Resumo por meta</div><div id="meta-lista"></div></div>
+</div>
+
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
+const NIVEIS=['YL','Teenagers','Adults','Business'];
 const MESES6=['Out','Nov','Dez','Jan','Fev','Mar'];
 const MESES12=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 
 const DATA={
   mes:{
-    kpis:[{l:'Alunos ativos',v:'487',s:'+12 vs mês ant.',t:'#1E3A5F',up:true},{l:'Novas matrículas',v:'38',s:'meta: 40 (95%)',t:'#BA7517',up:null},{l:'Cancelamentos',v:'14',s:'2,9% da base',t:'#A32D2D',up:false},{l:'Taxa de retenção',v:'97,1%',s:'+0,4p.p. vs mês ant.',t:'#0F6E56',up:true}],
-    mov:{n:[38,0,0,0,0,0],c:[14,0,0,0,0,0]},
-    nivel:{labels:['YL','Teens','Adults','Business'],data:[142,168,131,46],colors:['#1D5FAD','#0F6E56','#BA7517','#993C1D']},
-    unidades:[{l:'Centro',v:281,pct:58},{l:'Ribeirânia',v:206,pct:42}],
-    turnos:[{l:'Manhã',v:134,pct:27},{l:'Tarde',v:189,pct:39},{l:'Noite',v:164,pct:34}],
-    retKpis:[{l:'Desistências',v:'8',s:'1,6% da base',t:'#A32D2D',up:false},{l:'Cancelamentos',v:'14',s:'2,9% da base',t:'#A32D2D',up:false},{l:'Devedores',v:'23',s:'4,7% da base',t:'#BA7517',up:null},{l:'Taxa retenção',v:'97,1%',s:'meta: 96%',t:'#0F6E56',up:true}],
-    evasao:[{nivel:'Young Learners',alunos:142,evasao:3,pct:2.1,prof:'Vários'},{nivel:'Teenagers',alunos:168,evasao:5,pct:3.0,prof:'Marcelo / Andy'},{nivel:'Adults',alunos:131,evasao:4,pct:3.1,prof:'Christiane'},{nivel:'Business',alunos:46,evasao:2,pct:4.3,prof:'Erik'}],
-    cancelMotivos:{labels:['Financeiro','Mudança de cidade','Sem tempo','Insatisfação','Outro'],data:[5,2,4,1,2]},
+    kpis:[{l:'Alunos ativos',v:'487',s:'+12 vs mês ant.',t:'#1E3A5F',up:true},{l:'Novas matrículas',v:'38',s:'meta: 40 (95%)',t:'#BA7517',up:null},{l:'Cancelamentos',v:'14',s:'2,9% da base',t:'#A32D2D',up:false},{l:'Taxa de retenção',v:'97,1%',s:'+0,4p.p.',t:'#0F6E56',up:true}],
+    mov:{n:[38,0,0,0,0,0],c:[14,0,0,0,0,0],m:MESES6},
+    nivel:{d:[142,168,131,46],c:['#1D5FAD','#0F6E56','#BA7517','#993C1D']},
+    unid:[{l:'Centro',v:281,p:58},{l:'Ribeirânia',v:206,p:42}],
+    turnos:[{l:'Manhã',v:134,p:27},{l:'Tarde',v:189,p:39},{l:'Noite',v:164,p:34}],
+    retKpis:[{l:'Desistências',v:'8',s:'1,6% da base',t:'#A32D2D',up:false},{l:'Cancelamentos',v:'14',s:'2,9% da base',t:'#A32D2D',up:false},{l:'Devedores',v:'23',s:'4,7% da base',t:'#BA7517',up:null},{l:'Taxa retenção',v:'97,1%',s:'meta: 96% ✓',t:'#0F6E56',up:true}],
+    evNivel:[{n:'YL',al:142,ev:3,p:2.1},{n:'Teenagers',al:168,ev:5,p:3.0},{n:'Adults',al:131,ev:4,p:3.1},{n:'Business',al:46,ev:2,p:4.3}],
+    cancelMot:{l:['Financeiro','Mudança','Sem tempo','Insatisfação','Outro'],d:[5,2,4,1,2]},
     evol:[475,478,480,482,485,487],
-    aging:[{faixa:'0–30 dias',n:11,v:'R$ 4.620',c:'#BA7517',bg:'#FAEEDA',tc:'#633806'},{faixa:'31–60 dias',n:7,v:'R$ 2.940',c:'#E24B4A',bg:'#FCEBEB',tc:'#791F1F'},{faixa:'61–90 dias',n:3,v:'R$ 1.260',c:'#A32D2D',bg:'#FCEBEB',tc:'#791F1F'},{faixa:'90+ dias',n:2,v:'R$ 840',c:'#791F1F',bg:'#F7C1C1',tc:'#501313'}],
-    inadNivel:[{l:'Young Learners',n:6},{l:'Teenagers',n:9},{l:'Adults',n:6},{l:'Business',n:2}],
-    demoKpis:[{l:'Alunos ativos',v:'487',s:'base atual',t:'#1E3A5F',up:null},{l:'Média por turma',v:'8,4',s:'turmas abertas: 58',t:'#0F6E56',up:null},{l:'Faixa dominante',v:'15–25',s:'31% da base',t:'#BA7517',up:null},{l:'% adultos (18+)',v:'36%',s:'175 alunos',t:'#1D5FAD',up:null}],
-    etaria:{labels:['< 10','10–14','15–17','18–25','26–35','36+'],data:[68,124,92,151,34,18]},
-    profs:[{n:'Christiane',v:52},{n:'Marcelo',v:48},{n:'Andy',v:45},{n:'Aline',v:43},{n:'Erik',v:41},{n:'Monica',v:38},{n:'Outros',v:220}],
-    dias:{labels:['Seg','Ter','Qua','Qui','Sex'],data:[187,142,198,156,164]},
-    metaKpis:[{l:'Meta do mês',v:'40',s:'matrículas',t:'#1E3A5F',up:null},{l:'Realizado',v:'38',s:'95% da meta',t:'#BA7517',up:null},{l:'Saldo',v:'−2',s:'faltam 2 para bater',t:'#A32D2D',up:false},{l:'Projeção mês',v:'38',s:'baseado no ritmo atual',t:'#BA7517',up:null}],
-    metaMensal:{real:[28,31,35,38,0,0],meta:[35,35,38,40,40,40],meses:MESES6},
-    yoy:{atual:[28,31,35,38,0,0],anterior:[22,27,30,34,33,36],meses:MESES6},
-    metaLista:[{m:'Matrículas mensais',real:38,alvo:40,pct:95},{m:'Taxa de retenção',real:97.1,alvo:96,pct:101,ok:true},{m:'Inadimplência < 5%',real:4.7,alvo:5,pct:94,inv:true},{m:'Média alunos/turma',real:8.4,alvo:8,pct:105,ok:true}]
+    desProf:[{n:'Aline',al:43,des:1,p:2.3},{n:'Marcelo',al:48,des:2,p:4.2},{n:'Christiane',al:52,des:2,p:3.8},{n:'Andy',al:45,des:2,p:4.4},{n:'Erik',al:41,des:1,p:2.4}],
+    desNivel:[{n:'YL',al:142,des:3,p:2.1,ant:2.8},{n:'Teenagers',al:168,des:5,p:3.0,ant:3.5},{n:'Adults',al:131,des:4,p:3.1,ant:4.1},{n:'Business',al:46,des:2,p:4.3,ant:5.1}],
+    aging:[{f:'0–30 dias',n:11,v:'R$ 4.620',c:'#BA7517',bg:'#FAEEDA',tc:'#633806'},{f:'31–60 dias',n:7,v:'R$ 2.940',c:'#E24B4A',bg:'#FCEBEB',tc:'#791F1F'},{f:'61–90 dias',n:3,v:'R$ 1.260',c:'#A32D2D',bg:'#FCEBEB',tc:'#791F1F'},{f:'90+ dias',n:2,v:'R$ 840',c:'#791F1F',bg:'#F7C1C1',tc:'#501313'}],
+    inadNivel:[{l:'YL',n:6},{l:'Teenagers',n:9},{l:'Adults',n:6},{l:'Business',n:2}],
+    remNivel:[{n:'YL',cur:55.4,ant:48.2},{n:'Teenagers',cur:62.1,ant:59.3},{n:'Adults',cur:70.3,ant:67.8},{n:'Business',cur:42.9,ant:51.0}],
+    retHist:{l:['1ºs/24','2ºs/24','1ºs/25','2ºs/25','1ºs/26'],d:[61.2,63.4,64.8,66.1,67.3],meta:65},
+    retMeta:[{m:'Retenção geral',r:67.3,a:65,ok:true},{m:'Rematrícula YL',r:55.4,a:60,ok:false},{m:'Rematrícula Teens',r:62.1,a:60,ok:true},{m:'Rematrícula Adults',r:70.3,a:65,ok:true}],
+    semDes1:[{n:'YL',cur:2.1,ant:2.8},{n:'Teenagers',cur:3.0,ant:3.5},{n:'Adults',cur:3.1,ant:4.1},{n:'Business',cur:4.3,ant:5.1}],
+    semRem:[{n:'YL',cur:55.4,ant:48.2},{n:'Teenagers',cur:62.1,ant:59.3},{n:'Adults',cur:70.3,ant:67.8},{n:'Business',cur:42.9,ant:51.0}],
+    metaKpis:[{l:'Meta do mês',v:'40',s:'matrículas',t:'#1E3A5F',up:null},{l:'Realizado',v:'38',s:'95% da meta',t:'#BA7517',up:null},{l:'Saldo',v:'−2',s:'faltam 2',t:'#A32D2D',up:false},{l:'Retenção',v:'97,1%',s:'meta: 96% ✓',t:'#0F6E56',up:true}],
+    metaM:{r:[38,0,0,0,0,0],m:[40,40,40,40,40,40],l:MESES6},
+    yoy:{c:[38,0,0,0,0,0],a:[34,33,36,37,33,31],l:MESES6},
+    metaL:[{m:'Matrículas mensais',r:38,a:40,p:95},{m:'Taxa de retenção',r:97.1,a:96,p:101,ok:true},{m:'Inadimplência < 5%',r:4.7,a:5,p:94,inv:true},{m:'Média alunos/turma',r:8.4,a:8,p:105,ok:true}]
   },
   sem:{
     kpis:[{l:'Alunos ativos',v:'487',s:'+29 vs início sem.',t:'#1E3A5F',up:true},{l:'Novas matrículas',v:'198',s:'meta: 210 (94%)',t:'#BA7517',up:null},{l:'Cancelamentos',v:'71',s:'média 11,8/mês',t:'#A32D2D',up:false},{l:'Taxa de retenção',v:'96,4%',s:'+1,1p.p. vs sem. ant.',t:'#0F6E56',up:true}],
-    mov:{n:[28,31,35,38,34,32],c:[9,11,14,12,13,12]},
-    nivel:{labels:['YL','Teens','Adults','Business'],data:[142,168,131,46],colors:['#1D5FAD','#0F6E56','#BA7517','#993C1D']},
-    unidades:[{l:'Centro',v:281,pct:58},{l:'Ribeirânia',v:206,pct:42}],
-    turnos:[{l:'Manhã',v:134,pct:27},{l:'Tarde',v:189,pct:39},{l:'Noite',v:164,pct:34}],
-    retKpis:[{l:'Desistências',v:'41',s:'6,8/mês em média',t:'#A32D2D',up:false},{l:'Cancelamentos',v:'71',s:'11,8/mês em média',t:'#A32D2D',up:false},{l:'Devedores (atual)',v:'23',s:'4,7% da base',t:'#BA7517',up:null},{l:'Taxa retenção',v:'96,4%',s:'meta: 96% ✓',t:'#0F6E56',up:true}],
-    evasao:[{nivel:'Young Learners',alunos:142,evasao:18,pct:12.7,prof:'Vários'},{nivel:'Teenagers',alunos:168,evasao:26,pct:15.5,prof:'Marcelo / Andy'},{nivel:'Adults',alunos:131,evasao:19,pct:14.5,prof:'Christiane'},{nivel:'Business',alunos:46,evasao:8,pct:17.4,prof:'Erik'}],
-    cancelMotivos:{labels:['Financeiro','Mudança de cidade','Sem tempo','Insatisfação','Outro'],data:[24,9,21,8,9]},
+    mov:{n:[28,31,35,38,34,32],c:[9,11,14,12,13,12],m:MESES6},
+    nivel:{d:[142,168,131,46],c:['#1D5FAD','#0F6E56','#BA7517','#993C1D']},
+    unid:[{l:'Centro',v:281,p:58},{l:'Ribeirânia',v:206,p:42}],
+    turnos:[{l:'Manhã',v:134,p:27},{l:'Tarde',v:189,p:39},{l:'Noite',v:164,p:34}],
+    retKpis:[{l:'Desistências',v:'41',s:'6,8/mês',t:'#A32D2D',up:false},{l:'Cancelamentos',v:'71',s:'11,8/mês',t:'#A32D2D',up:false},{l:'Devedores',v:'23',s:'4,7% da base',t:'#BA7517',up:null},{l:'Taxa retenção',v:'96,4%',s:'meta: 96% ✓',t:'#0F6E56',up:true}],
+    evNivel:[{n:'YL',al:142,ev:18,p:12.7},{n:'Teenagers',al:168,ev:26,p:15.5},{n:'Adults',al:131,ev:19,p:14.5},{n:'Business',al:46,ev:8,p:17.4}],
+    cancelMot:{l:['Financeiro','Mudança','Sem tempo','Insatisfação','Outro'],d:[24,9,21,8,9]},
     evol:[458,462,469,475,480,487],
-    aging:[{faixa:'0–30 dias',n:11,v:'R$ 4.620',c:'#BA7517',bg:'#FAEEDA',tc:'#633806'},{faixa:'31–60 dias',n:7,v:'R$ 2.940',c:'#E24B4A',bg:'#FCEBEB',tc:'#791F1F'},{faixa:'61–90 dias',n:3,v:'R$ 1.260',c:'#A32D2D',bg:'#FCEBEB',tc:'#791F1F'},{faixa:'90+ dias',n:2,v:'R$ 840',c:'#791F1F',bg:'#F7C1C1',tc:'#501313'}],
-    inadNivel:[{l:'Young Learners',n:6},{l:'Teenagers',n:9},{l:'Adults',n:6},{l:'Business',n:2}],
-    demoKpis:[{l:'Alunos ativos',v:'487',s:'base atual',t:'#1E3A5F',up:null},{l:'Média por turma',v:'8,4',s:'turmas abertas: 58',t:'#0F6E56',up:null},{l:'Faixa dominante',v:'15–25',s:'31% da base',t:'#BA7517',up:null},{l:'% adultos (18+)',v:'36%',s:'175 alunos',t:'#1D5FAD',up:null}],
-    etaria:{labels:['< 10','10–14','15–17','18–25','26–35','36+'],data:[68,124,92,151,34,18]},
-    profs:[{n:'Christiane',v:52},{n:'Marcelo',v:48},{n:'Andy',v:45},{n:'Aline',v:43},{n:'Erik',v:41},{n:'Monica',v:38},{n:'Outros',v:220}],
-    dias:{labels:['Seg','Ter','Qua','Qui','Sex'],data:[187,142,198,156,164]},
-    metaKpis:[{l:'Meta semestral',v:'210',s:'matrículas',t:'#1E3A5F',up:null},{l:'Realizado',v:'198',s:'94% da meta',t:'#BA7517',up:null},{l:'Saldo',v:'−12',s:'faltam 12 para bater',t:'#A32D2D',up:false},{l:'Melhor mês',v:'38',s:'abril/2026',t:'#0F6E56',up:true}],
-    metaMensal:{real:[28,31,35,38,34,32],meta:[35,35,38,40,40,40],meses:MESES6},
-    yoy:{atual:[28,31,35,38,34,32],anterior:[22,27,30,34,33,36],meses:MESES6},
-    metaLista:[{m:'Matrículas semestrais',real:198,alvo:210,pct:94},{m:'Taxa de retenção',real:96.4,alvo:96,pct:100.4,ok:true},{m:'Inadimplência < 5%',real:4.7,alvo:5,pct:94,inv:true},{m:'Média alunos/turma',real:8.4,alvo:8,pct:105,ok:true}]
+    desProf:[{n:'Aline',al:43,des:6,p:14.0},{n:'Marcelo',al:48,des:9,p:18.8},{n:'Christiane',al:52,des:8,p:15.4},{n:'Andy',al:45,des:10,p:22.2},{n:'Erik',al:41,des:8,p:19.5}],
+    desNivel:[{n:'YL',al:142,des:18,p:12.7,ant:15.3},{n:'Teenagers',al:168,des:26,p:15.5,ant:18.1},{n:'Adults',al:131,des:19,p:14.5,ant:17.2},{n:'Business',al:46,des:8,p:17.4,ant:21.0}],
+    aging:[{f:'0–30 dias',n:11,v:'R$ 4.620',c:'#BA7517',bg:'#FAEEDA',tc:'#633806'},{f:'31–60 dias',n:7,v:'R$ 2.940',c:'#E24B4A',bg:'#FCEBEB',tc:'#791F1F'},{f:'61–90 dias',n:3,v:'R$ 1.260',c:'#A32D2D',bg:'#FCEBEB',tc:'#791F1F'},{f:'90+ dias',n:2,v:'R$ 840',c:'#791F1F',bg:'#F7C1C1',tc:'#501313'}],
+    inadNivel:[{l:'YL',n:6},{l:'Teenagers',n:9},{l:'Adults',n:6},{l:'Business',n:2}],
+    remNivel:[{n:'YL',cur:55.4,ant:48.2},{n:'Teenagers',cur:62.1,ant:59.3},{n:'Adults',cur:70.3,ant:67.8},{n:'Business',cur:42.9,ant:51.0}],
+    retHist:{l:['1ºs/24','2ºs/24','1ºs/25','2ºs/25','1ºs/26'],d:[61.2,63.4,64.8,66.1,67.3],meta:65},
+    retMeta:[{m:'Retenção geral',r:67.3,a:65,ok:true},{m:'Rematrícula YL',r:55.4,a:60,ok:false},{m:'Rematrícula Teens',r:62.1,a:60,ok:true},{m:'Rematrícula Adults',r:70.3,a:65,ok:true}],
+    semDes1:[{n:'YL',cur:12.7,ant:15.3},{n:'Teenagers',cur:15.5,ant:18.1},{n:'Adults',cur:14.5,ant:17.2},{n:'Business',cur:17.4,ant:21.0}],
+    semRem:[{n:'YL',cur:55.4,ant:48.2},{n:'Teenagers',cur:62.1,ant:59.3},{n:'Adults',cur:70.3,ant:67.8},{n:'Business',cur:42.9,ant:51.0}],
+    metaKpis:[{l:'Meta semestral',v:'210',s:'matrículas',t:'#1E3A5F',up:null},{l:'Realizado',v:'198',s:'94% da meta',t:'#BA7517',up:null},{l:'Saldo',v:'−12',s:'faltam 12',t:'#A32D2D',up:false},{l:'Retenção',v:'96,4%',s:'meta: 96% ✓',t:'#0F6E56',up:true}],
+    metaM:{r:[28,31,35,38,34,32],m:[35,35,38,40,40,40],l:MESES6},
+    yoy:{c:[28,31,35,38,34,32],a:[22,27,30,34,33,36],l:MESES6},
+    metaL:[{m:'Matrículas semestrais',r:198,a:210,p:94},{m:'Taxa de retenção',r:96.4,a:96,p:100.4,ok:true},{m:'Inadimplência < 5%',r:4.7,a:5,p:94,inv:true},{m:'Média alunos/turma',r:8.4,a:8,p:105,ok:true}]
   },
   ano:{
-    kpis:[{l:'Alunos ativos',v:'487',s:'+61 vs jan.',t:'#1E3A5F',up:true},{l:'Novas matrículas',v:'391',s:'meta: 420 (93%)',t:'#BA7517',up:null},{l:'Cancelamentos',v:'148',s:'média 12,3/mês',t:'#A32D2D',up:false},{l:'Taxa de retenção',v:'96,1%',s:'+2,3p.p. vs 2025',t:'#0F6E56',up:true}],
-    mov:{n:[28,31,35,38,34,32,29,33,37,38,36,34],c:[9,11,14,12,13,12,10,11,13,14,12,13]},
-    nivel:{labels:['YL','Teens','Adults','Business'],data:[142,168,131,46],colors:['#1D5FAD','#0F6E56','#BA7517','#993C1D']},
-    unidades:[{l:'Centro',v:281,pct:58},{l:'Ribeirânia',v:206,pct:42}],
-    turnos:[{l:'Manhã',v:134,pct:27},{l:'Tarde',v:189,pct:39},{l:'Noite',v:164,pct:34}],
-    retKpis:[{l:'Desistências',v:'82',s:'6,8/mês em média',t:'#A32D2D',up:false},{l:'Cancelamentos',v:'148',s:'12,3/mês em média',t:'#A32D2D',up:false},{l:'Devedores (atual)',v:'23',s:'4,7% da base',t:'#BA7517',up:null},{l:'Taxa retenção',v:'96,1%',s:'meta: 95% ✓',t:'#0F6E56',up:true}],
-    evasao:[{nivel:'Young Learners',alunos:142,evasao:34,pct:23.9,prof:'Vários'},{nivel:'Teenagers',alunos:168,evasao:52,pct:31.0,prof:'Marcelo / Andy'},{nivel:'Adults',alunos:131,evasao:38,pct:29.0,prof:'Christiane'},{nivel:'Business',alunos:46,evasao:16,pct:34.8,prof:'Erik'}],
-    cancelMotivos:{labels:['Financeiro','Mudança de cidade','Sem tempo','Insatisfação','Outro'],data:[48,18,42,16,24]},
+    kpis:[{l:'Alunos ativos',v:'487',s:'+61 vs jan.',t:'#1E3A5F',up:true},{l:'Novas matrículas',v:'391',s:'meta: 420 (93%)',t:'#BA7517',up:null},{l:'Cancelamentos',v:'148',s:'12,3/mês',t:'#A32D2D',up:false},{l:'Taxa de retenção',v:'96,1%',s:'+2,3p.p. vs 2025',t:'#0F6E56',up:true}],
+    mov:{n:[28,31,35,38,34,32,29,33,37,38,36,34],c:[9,11,14,12,13,12,10,11,13,14,12,13],m:MESES12},
+    nivel:{d:[142,168,131,46],c:['#1D5FAD','#0F6E56','#BA7517','#993C1D']},
+    unid:[{l:'Centro',v:281,p:58},{l:'Ribeirânia',v:206,p:42}],
+    turnos:[{l:'Manhã',v:134,p:27},{l:'Tarde',v:189,p:39},{l:'Noite',v:164,p:34}],
+    retKpis:[{l:'Desistências',v:'82',s:'6,8/mês',t:'#A32D2D',up:false},{l:'Cancelamentos',v:'148',s:'12,3/mês',t:'#A32D2D',up:false},{l:'Devedores',v:'23',s:'4,7% da base',t:'#BA7517',up:null},{l:'Taxa retenção',v:'96,1%',s:'meta: 95% ✓',t:'#0F6E56',up:true}],
+    evNivel:[{n:'YL',al:142,ev:34,p:23.9},{n:'Teenagers',al:168,ev:52,p:31.0},{n:'Adults',al:131,ev:38,p:29.0},{n:'Business',al:46,ev:16,p:34.8}],
+    cancelMot:{l:['Financeiro','Mudança','Sem tempo','Insatisfação','Outro'],d:[48,18,42,16,24]},
     evol:[426,434,441,449,455,462,469,472,478,481,484,487],
-    aging:[{faixa:'0–30 dias',n:11,v:'R$ 4.620',c:'#BA7517',bg:'#FAEEDA',tc:'#633806'},{faixa:'31–60 dias',n:7,v:'R$ 2.940',c:'#E24B4A',bg:'#FCEBEB',tc:'#791F1F'},{faixa:'61–90 dias',n:3,v:'R$ 1.260',c:'#A32D2D',bg:'#FCEBEB',tc:'#791F1F'},{faixa:'90+ dias',n:2,v:'R$ 840',c:'#791F1F',bg:'#F7C1C1',tc:'#501313'}],
-    inadNivel:[{l:'Young Learners',n:6},{l:'Teenagers',n:9},{l:'Adults',n:6},{l:'Business',n:2}],
-    demoKpis:[{l:'Alunos ativos',v:'487',s:'base atual',t:'#1E3A5F',up:null},{l:'Média por turma',v:'8,4',s:'turmas abertas: 58',t:'#0F6E56',up:null},{l:'Faixa dominante',v:'15–25',s:'31% da base',t:'#BA7517',up:null},{l:'% adultos (18+)',v:'36%',s:'175 alunos',t:'#1D5FAD',up:null}],
-    etaria:{labels:['< 10','10–14','15–17','18–25','26–35','36+'],data:[68,124,92,151,34,18]},
-    profs:[{n:'Christiane',v:52},{n:'Marcelo',v:48},{n:'Andy',v:45},{n:'Aline',v:43},{n:'Erik',v:41},{n:'Monica',v:38},{n:'Outros',v:220}],
-    dias:{labels:['Seg','Ter','Qua','Qui','Sex'],data:[187,142,198,156,164]},
-    metaKpis:[{l:'Meta anual',v:'420',s:'matrículas',t:'#1E3A5F',up:null},{l:'Realizado',v:'391',s:'93% da meta',t:'#BA7517',up:null},{l:'Saldo',v:'−29',s:'faltam 29 para bater',t:'#A32D2D',up:false},{l:'Melhor mês',v:'38',s:'abril/2026',t:'#0F6E56',up:true}],
-    metaMensal:{real:[28,31,35,38,34,32,29,33,37,38,36,34],meta:[35,35,38,40,40,40,35,35,38,40,38,36],meses:MESES12},
-    yoy:{atual:[28,31,35,38,34,32,29,33,37,38,36,34],anterior:[22,27,30,34,33,36,28,31,34,35,33,31],meses:MESES12},
-    metaLista:[{m:'Matrículas anuais',real:391,alvo:420,pct:93},{m:'Taxa de retenção',real:96.1,alvo:95,pct:101,ok:true},{m:'Inadimplência < 5%',real:4.7,alvo:5,pct:94,inv:true},{m:'Média alunos/turma',real:8.4,alvo:8,pct:105,ok:true}]
+    desProf:[{n:'Aline',al:43,des:12,p:27.9},{n:'Marcelo',al:48,des:18,p:37.5},{n:'Christiane',al:52,des:15,p:28.8},{n:'Andy',al:45,des:20,p:44.4},{n:'Erik',al:41,des:17,p:41.5}],
+    desNivel:[{n:'YL',al:142,des:34,p:23.9,ant:28.1},{n:'Teenagers',al:168,des:52,p:31.0,ant:34.8},{n:'Adults',al:131,des:38,p:29.0,ant:33.4},{n:'Business',al:46,des:16,p:34.8,ant:39.2}],
+    aging:[{f:'0–30 dias',n:11,v:'R$ 4.620',c:'#BA7517',bg:'#FAEEDA',tc:'#633806'},{f:'31–60 dias',n:7,v:'R$ 2.940',c:'#E24B4A',bg:'#FCEBEB',tc:'#791F1F'},{f:'61–90 dias',n:3,v:'R$ 1.260',c:'#A32D2D',bg:'#FCEBEB',tc:'#791F1F'},{f:'90+ dias',n:2,v:'R$ 840',c:'#791F1F',bg:'#F7C1C1',tc:'#501313'}],
+    inadNivel:[{l:'YL',n:6},{l:'Teenagers',n:9},{l:'Adults',n:6},{l:'Business',n:2}],
+    remNivel:[{n:'YL',cur:55.4,ant:48.2},{n:'Teenagers',cur:62.1,ant:59.3},{n:'Adults',cur:70.3,ant:67.8},{n:'Business',cur:42.9,ant:51.0}],
+    retHist:{l:['1ºs/24','2ºs/24','1ºs/25','2ºs/25','1ºs/26'],d:[61.2,63.4,64.8,66.1,67.3],meta:65},
+    retMeta:[{m:'Retenção geral',r:67.3,a:65,ok:true},{m:'Rematrícula YL',r:55.4,a:60,ok:false},{m:'Rematrícula Teens',r:62.1,a:60,ok:true},{m:'Rematrícula Adults',r:70.3,a:65,ok:true}],
+    semDes1:[{n:'YL',cur:23.9,ant:28.1},{n:'Teenagers',cur:31.0,ant:34.8},{n:'Adults',cur:29.0,ant:33.4},{n:'Business',cur:34.8,ant:39.2}],
+    semRem:[{n:'YL',cur:55.4,ant:48.2},{n:'Teenagers',cur:62.1,ant:59.3},{n:'Adults',cur:70.3,ant:67.8},{n:'Business',cur:42.9,ant:51.0}],
+    metaKpis:[{l:'Meta anual',v:'420',s:'matrículas',t:'#1E3A5F',up:null},{l:'Realizado',v:'391',s:'93% da meta',t:'#BA7517',up:null},{l:'Saldo',v:'−29',s:'faltam 29',t:'#A32D2D',up:false},{l:'Retenção',v:'96,1%',s:'meta: 95% ✓',t:'#0F6E56',up:true}],
+    metaM:{r:[28,31,35,38,34,32,29,33,37,38,36,34],m:[35,35,38,40,40,40,35,35,38,40,38,36],l:MESES12},
+    yoy:{c:[28,31,35,38,34,32,29,33,37,38,36,34],a:[22,27,30,34,33,36,28,31,34,35,33,31],l:MESES12},
+    metaL:[{m:'Matrículas anuais',r:391,a:420,p:93},{m:'Taxa de retenção',r:96.1,a:95,p:101,ok:true},{m:'Inadimplência < 5%',r:4.7,a:5,p:94,inv:true},{m:'Média alunos/turma',r:8.4,a:8,p:105,ok:true}]
   }
 };
 
-let charts={};
-let curPer='sem',curTab='geral';
+let charts={},curPer='sem',curTab='geral';
 
 function destroyChart(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
+function kpiHTML(k){return k.map(i=>`<div class="kc"><div class="kc-acc" style="background:${i.t}"></div><div class="kl">${i.l}</div><div class="kv">${i.v}</div><div class="ks"><span class="${i.up===true?'up':i.up===false?'dn':''}">${i.s}</span></div></div>`).join('');}
 
-function kpiHTML(kpis){
-  return kpis.map(k=>{
-    const cl=k.up===true?'up':k.up===false?'dn':'';
-    return `<div class="kpi"><div class="kpi-accent" style="background:${k.t}"></div><div class="kpi-label">${k.l}</div><div class="kpi-value">${k.v}</div><div class="kpi-sub"><span class="${cl}">${k.s}</span></div></div>`;
-  }).join('');
-}
+function pBar(v,max,color,height=8){return `<div class="pbar" style="height:${height}px"><div class="pbi" style="width:${Math.round(v/max*100)}%;height:${height}px;background:${color}"></div></div>`;}
 
-function barRows(items){
-  const max=Math.max(...items.map(i=>i.v));
-  return items.map(i=>`<div class="nivel-item"><div class="nivel-label">${i.l||i.n}</div><div class="prog-bar-wrap"><div class="prog-bar" style="width:${Math.round(i.v/max*100)}%;background:#1D5FAD"></div></div><div style="font-size:13px;font-weight:500;min-width:32px;text-align:right">${i.v}</div>${i.pct!==undefined?`<div style="font-size:11px;color:var(--color-text-secondary);min-width:34px;text-align:right">${i.pct}%</div>`:''}</div>`).join('');
-}
-
-function setPeriod(p,btn){
+function setPer(p,btn){
+  if(p==='custom'){document.getElementById('cr').classList.toggle('show');document.querySelectorAll('.pb').forEach(b=>b.classList.remove('active'));btn.classList.add('active');return;}
+  document.getElementById('cr').classList.remove('show');
   curPer=p;
-  document.querySelectorAll('.period-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
+  document.querySelectorAll('.pb').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
   renderTab(curTab,DATA[p]);
 }
-
-function setTab(tab,el){
-  curTab=tab;
-  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-  el.classList.add('active');
-  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById('tab-'+tab).classList.add('active');
-  renderTab(tab,DATA[curPer]);
-}
+function applyC(){document.getElementById('cr').classList.remove('show');document.querySelectorAll('.pb').forEach(b=>b.classList.remove('active'));document.getElementById('btn-custom').classList.add('active');renderTab(curTab,DATA['sem']);}
+function goTab(tab,el){curTab=tab;document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));el.classList.add('active');document.querySelectorAll('.tp').forEach(p=>p.classList.remove('active'));document.getElementById('tp-'+tab).classList.add('active');renderTab(tab,DATA[curPer]);}
 
 function renderTab(tab,d){
   if(tab==='geral'){
-    document.getElementById('kpi-geral').innerHTML=kpiHTML(d.kpis);
-    document.getElementById('unidade-wrap').innerHTML=barRows(d.unidades);
-    document.getElementById('turno-wrap').innerHTML=barRows(d.turnos);
-    destroyChart('mov');destroyChart('nivel');
-    const meses=d.mov.n.length<=6?MESES6:MESES12;
-    charts['mov']=new Chart(document.getElementById('movChart'),{type:'bar',data:{labels:meses.slice(0,d.mov.n.length),datasets:[{label:'Novas',data:d.mov.n,backgroundColor:'#0F6E56',borderRadius:3},{label:'Cancelamentos',data:d.mov.c,backgroundColor:'#A32D2D',borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:10},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#888'},grid:{color:'rgba(128,128,128,0.1)'}}}}});
-    charts['nivel']=new Chart(document.getElementById('nivelChart'),{type:'doughnut',data:{labels:d.nivel.labels,datasets:[{data:d.nivel.data,backgroundColor:d.nivel.colors,borderWidth:2,borderColor:'var(--color-background-primary)'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:true,position:'bottom',labels:{font:{size:11},padding:10}}}}});
+    document.getElementById('k-geral').innerHTML=kpiHTML(d.kpis);
+    const mx=Math.max(...d.unid.map(u=>u.v));
+    document.getElementById('unid').innerHTML=d.unid.map(u=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:.5px solid var(--border)"><span style="font-size:11px;color:var(--text-secondary);width:80px">${u.l}</span>${pBar(u.v,mx,'#1D5FAD')}<span style="font-size:11px;font-weight:500;min-width:28px;text-align:right">${u.v}</span><span style="font-size:10px;color:var(--text-muted);min-width:28px;text-align:right">${u.p}%</span></div>`).join('');
+    const mt=Math.max(...d.turnos.map(t=>t.v));
+    document.getElementById('turno').innerHTML=d.turnos.map(t=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:.5px solid var(--border)"><span style="font-size:11px;color:var(--text-secondary);width:50px">${t.l}</span>${pBar(t.v,mt,'#0F6E56')}<span style="font-size:11px;font-weight:500;min-width:28px;text-align:right">${t.v}</span><span style="font-size:10px;color:var(--text-muted);min-width:28px;text-align:right">${t.p}%</span></div>`).join('');
+    destroyChart('mov-c');destroyChart('nivel-c');
+    charts['mov-c']=new Chart(document.getElementById('mov-c'),{type:'bar',data:{labels:d.mov.m,datasets:[{label:'Novas',data:d.mov.n,backgroundColor:'#0F6E56',borderRadius:3},{label:'Cancel.',data:d.mov.c,backgroundColor:'#A32D2D',borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:9},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:9},color:'#888'},grid:{color:'rgba(128,128,128,0.08)'}}}}});
+    charts['nivel-c']=new Chart(document.getElementById('nivel-c'),{type:'doughnut',data:{labels:NIVEIS,datasets:[{data:d.nivel.d,backgroundColor:d.nivel.c,borderWidth:2,borderColor:'var(--surface-2)'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{display:true,position:'bottom',labels:{font:{size:10},padding:8}}}}});
+
   } else if(tab==='retencao'){
-    document.getElementById('kpi-ret').innerHTML=kpiHTML(d.retKpis);
-    const tb=document.getElementById('evasao-table');
-    tb.innerHTML=`<thead><tr style="border-bottom:0.5px solid var(--color-border-tertiary)"><th style="font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.04em;padding:0 8px 8px;text-align:left">Nível</th><th style="font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.04em;padding:0 8px 8px;text-align:right">Alunos</th><th style="font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.04em;padding:0 8px 8px;text-align:right">Evasão</th><th style="font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.04em;padding:0 8px 8px;text-align:right">%</th><th style="font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.04em;padding:0 8px 8px">Professor(es)</th></tr></thead><tbody>${d.evasao.map(e=>{const cl=e.pct>20?'br':e.pct>10?'ba':'bg';return `<tr style="border-bottom:0.5px solid var(--color-border-tertiary)"><td style="padding:9px 8px;font-size:13px">${e.nivel}</td><td style="padding:9px 8px;font-size:13px;text-align:right">${e.alunos}</td><td style="padding:9px 8px;font-size:13px;text-align:right;font-weight:500">${e.evasao}</td><td style="padding:9px 8px;text-align:right"><span class="badge ${cl}">${e.pct.toFixed(1)}%</span></td><td style="padding:9px 8px;font-size:12px;color:var(--color-text-secondary)">${e.prof}</td></tr>`}).join('')}</tbody>`;
-    destroyChart('cancel');destroyChart('evol');
-    charts['cancel']=new Chart(document.getElementById('cancelChart'),{type:'bar',indexAxis:'y',data:{labels:d.cancelMotivos.labels,datasets:[{data:d.cancelMotivos.data,backgroundColor:'#A32D2D',borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10},color:'#888'},grid:{color:'rgba(128,128,128,0.1)'}},y:{ticks:{font:{size:11},color:'#888'},grid:{display:false}}}}});
-    const evolMeses=d.evol.length<=6?MESES6:MESES12;
-    charts['evol']=new Chart(document.getElementById('evolChart'),{type:'line',data:{labels:evolMeses.slice(0,d.evol.length),datasets:[{data:d.evol,borderColor:'#1E3A5F',backgroundColor:'rgba(30,58,95,0.06)',fill:true,tension:0.3,pointRadius:3,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#888'},grid:{color:'rgba(128,128,128,0.1)'},min:d.evol[0]-20}}}});
+    document.getElementById('k-ret').innerHTML=kpiHTML(d.retKpis);
+    document.getElementById('ev-nivel').innerHTML=`<thead><tr><th>Nível</th><th style="text-align:right">Alunos</th><th style="text-align:right">Evasão</th><th style="text-align:right">%</th></tr></thead><tbody>${d.evNivel.map(e=>{const cl=e.p>20?'br':e.p>10?'ba':'bg';return `<tr><td>${e.n}</td><td style="text-align:right">${e.al}</td><td style="text-align:right;font-weight:500">${e.ev}</td><td style="text-align:right"><span class="badge ${cl}">${e.p.toFixed(1)}%</span></td></tr>`;}).join('')}</tbody>`;
+    destroyChart('cancel-c');destroyChart('evol-c');
+    charts['cancel-c']=new Chart(document.getElementById('cancel-c'),{type:'bar',indexAxis:'y',data:{labels:d.cancelMot.l,datasets:[{data:d.cancelMot.d,backgroundColor:'#A32D2D',borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:9},color:'#888'},grid:{color:'rgba(128,128,128,0.08)'}},y:{ticks:{font:{size:9},color:'#888'},grid:{display:false}}}}});
+    charts['evol-c']=new Chart(document.getElementById('evol-c'),{type:'line',data:{labels:d.mov.m,datasets:[{data:d.evol,borderColor:'#1E3A5F',backgroundColor:'rgba(30,58,95,0.05)',fill:true,tension:0.3,pointRadius:3,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:9},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:9},color:'#888'},grid:{color:'rgba(128,128,128,0.08)'},min:d.evol[0]-20}}}});
+
+  } else if(tab==='desistentes'){
+    const totDes=d.desNivel.reduce((s,n)=>s+n.des,0);
+    document.getElementById('k-des').innerHTML=kpiHTML([{l:'Total desistências',v:''+totDes,s:'no período',t:'#A32D2D',up:false},{l:'Maior índice',v:d.desNivel.reduce((a,b)=>a.p>b.p?a:b).n,s:d.desNivel.reduce((a,b)=>a.p>b.p?a:b).p.toFixed(1)+'%',t:'#A32D2D',up:false},{l:'Prof. maior perda',v:d.desProf.reduce((a,b)=>a.p>b.p?a:b).n,s:d.desProf.reduce((a,b)=>a.p>b.p?a:b).p.toFixed(1)+'%',t:'#A32D2D',up:false},{l:'Melhor manutenção',v:d.desNivel.reduce((a,b)=>a.p<b.p?a:b).n,s:d.desNivel.reduce((a,b)=>a.p<b.p?a:b).p.toFixed(1)+'%',t:'#0F6E56',up:true}]);
+    const maxP=Math.max(...d.desProf.map(p=>p.p));
+    document.getElementById('des-prof').innerHTML=`<thead><tr><th>Professor</th><th style="text-align:right">Alunos</th><th style="text-align:right">Desist.</th><th style="text-align:right">%</th></tr></thead><tbody>${d.desProf.map(p=>{const cl=p.p>30?'br':p.p>15?'ba':'bg';return `<tr><td style="font-weight:500">${p.n}</td><td style="text-align:right">${p.al}</td><td style="text-align:right">${p.des}</td><td style="text-align:right"><span class="badge ${cl}">${p.p.toFixed(1)}%</span></td></tr>`;}).join('')}</tbody>`;
+    document.getElementById('des-nivel').innerHTML=`<thead><tr><th>Nível</th><th style="text-align:right">Alunos</th><th style="text-align:right">Desist.</th><th style="text-align:right">%</th><th style="text-align:right">Ant.</th></tr></thead><tbody>${d.desNivel.map(n=>{const cl=n.p>n.ant?'br':'bg';const diff=n.p-n.ant;return `<tr><td style="font-weight:500">${n.n}</td><td style="text-align:right">${n.al}</td><td style="text-align:right">${n.des}</td><td style="text-align:right"><span class="badge ${cl}">${n.p.toFixed(1)}%</span></td><td style="text-align:right;font-size:10px;color:${diff<0?'#0F6E56':'#A32D2D'}">${diff<0?'▲':'▼'} ${Math.abs(diff).toFixed(1)}p.p.</td></tr>`;}).join('')}</tbody>`;
+    document.getElementById('des-comp').innerHTML=d.desNivel.map(n=>{const mejor=n.cur<n.ant;return `<div class="comp-bar"><div class="comp-lbl">${n.n}</div><div class="comp-bars"><div class="comp-row"><div class="comp-tag">Atual</div><div class="comp-b"><div class="comp-bi" style="width:${n.cur}%;background:${mejor?'#0F6E56':'#A32D2D'}"></div></div><span class="comp-pct" style="color:${mejor?'#0F6E56':'#A32D2D'}">${n.cur.toFixed(1)}%</span></div><div class="comp-row"><div class="comp-tag">Anterior</div><div class="comp-b"><div class="comp-bi" style="width:${n.ant}%;background:#888"></div></div><span class="comp-pct" style="color:var(--text-muted)">${n.ant.toFixed(1)}%</span></div></div><span style="font-size:11px;font-weight:500;color:${mejor?'#0F6E56':'#A32D2D'};min-width:50px;text-align:right">${mejor?'▼':'▲'} ${Math.abs(n.cur-n.ant).toFixed(1)}p.p.</span></div>`;}).join('');
+
   } else if(tab==='inadimplencia'){
-    const total=d.aging.reduce((s,a)=>s+a.n,0);
-    const inadKpis=[{l:'Total inadimplentes',v:''+total,s:'4,7% da base',t:'#BA7517',up:false},{l:'Valor em aberto',v:'R$ 9.660',s:'total acumulado',t:'#A32D2D',up:null},{l:'Risco crítico (60d+)',v:''+d.aging.slice(2).reduce((s,a)=>s+a.n,0),s:'alunos > 60 dias',t:'#A32D2D',up:false},{l:'0–30 dias',v:''+d.aging[0].n,s:'mais provável recuperar',t:'#0F6E56',up:null}];
-    document.getElementById('kpi-inad').innerHTML=kpiHTML(inadKpis);
-    document.getElementById('aging-grid').innerHTML=d.aging.map(a=>`<div class="aging-card" style="background:${a.bg}"><div class="aging-n" style="color:${a.c}">${a.n}</div><div class="aging-l" style="color:${a.tc}">${a.faixa}</div><div class="aging-v" style="color:${a.tc}">${a.v}</div></div>`).join('');
-    const maxIn=Math.max(...d.inadNivel.map(i=>i.n));
-    document.getElementById('inad-nivel').innerHTML=d.inadNivel.map(i=>`<div class="nivel-item"><div class="nivel-label">${i.l}</div><div class="prog-bar-wrap"><div class="prog-bar" style="width:${Math.round(i.n/maxIn*100)}%;background:#E24B4A"></div></div><div style="font-size:13px;font-weight:500;min-width:24px;text-align:right">${i.n}</div></div>`).join('');
-    document.getElementById('acao-aging').innerHTML=`<div style="padding:8px 12px;background:#FAEEDA;border-radius:var(--border-radius-md);color:#633806"><strong>0–30 dias:</strong> lembrete amigável via WhatsApp</div><div style="padding:8px 12px;background:#FCEBEB;border-radius:var(--border-radius-md);color:#791F1F"><strong>31–60 dias:</strong> contato telefônico + negociação</div><div style="padding:8px 12px;background:#F7C1C1;border-radius:var(--border-radius-md);color:#501313"><strong>61–90 dias:</strong> aviso formal + suspensão de acesso</div><div style="padding:8px 12px;background:#F7C1C1;border-radius:var(--border-radius-md);color:#501313"><strong>90+ dias:</strong> encaminhar para cobrança</div>`;
-  } else if(tab==='demografico'){
-    document.getElementById('kpi-demo').innerHTML=kpiHTML(d.demoKpis);
-    destroyChart('etaria');destroyChart('dia');
-    charts['etaria']=new Chart(document.getElementById('etariaChart'),{type:'bar',data:{labels:d.etaria.labels,datasets:[{data:d.etaria.data,backgroundColor:'#1D5FAD',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#888'},grid:{color:'rgba(128,128,128,0.1)'}}}}});
-    const maxP=Math.max(...d.profs.map(p=>p.v));
-    document.getElementById('prof-wrap').innerHTML=d.profs.map(p=>`<div class="nivel-item"><div class="nivel-label">${p.n}</div><div class="prog-bar-wrap"><div class="prog-bar" style="width:${Math.round(p.v/maxP*100)}%;background:#0F6E56"></div></div><div style="font-size:13px;font-weight:500;min-width:32px;text-align:right">${p.v}</div></div>`).join('');
-    charts['dia']=new Chart(document.getElementById('diaChart'),{type:'bar',data:{labels:d.dias.labels,datasets:[{data:d.dias.data,backgroundColor:'#378ADD',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:11},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#888'},grid:{color:'rgba(128,128,128,0.1)'}}}}});
+    const tot=d.aging.reduce((s,a)=>s+a.n,0);
+    document.getElementById('k-inad').innerHTML=kpiHTML([{l:'Total inadimplentes',v:''+tot,s:'4,7% da base',t:'#BA7517',up:false},{l:'Valor em aberto',v:'R$ 9.660',s:'total',t:'#A32D2D',up:null},{l:'Crítico (60d+)',v:''+d.aging.slice(2).reduce((s,a)=>s+a.n,0),s:'alunos > 60 dias',t:'#A32D2D',up:false},{l:'Recuperável (0–30d)',v:''+d.aging[0].n,s:'mais provável',t:'#0F6E56',up:null}]);
+    document.getElementById('aging').innerHTML=d.aging.map(a=>`<div class="aging-c" style="background:${a.bg}"><div class="aging-n" style="color:${a.c}">${a.n}</div><div class="aging-l" style="color:${a.tc}">${a.f}</div><div class="aging-v" style="color:${a.tc}">${a.v}</div></div>`).join('');
+    const mx=Math.max(...d.inadNivel.map(i=>i.n));
+    document.getElementById('inad-nivel').innerHTML=d.inadNivel.map(i=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:.5px solid var(--border)"><span style="font-size:11px;color:var(--text-secondary);width:80px">${i.l}</span>${pBar(i.n,mx,'#E24B4A')}<span style="font-size:11px;font-weight:500;min-width:20px;text-align:right">${i.n}</span></div>`).join('');
+    document.getElementById('aging-acao').innerHTML=`<div style="padding:7px 10px;background:#FAEEDA;border-radius:8px;color:#633806;margin-bottom:5px;font-size:12px"><strong>0–30 dias:</strong> lembrete amigável via WhatsApp</div><div style="padding:7px 10px;background:#FCEBEB;border-radius:8px;color:#791F1F;margin-bottom:5px;font-size:12px"><strong>31–60 dias:</strong> contato telefônico + negociação</div><div style="padding:7px 10px;background:#F7C1C1;border-radius:8px;color:#501313;margin-bottom:5px;font-size:12px"><strong>61–90 dias:</strong> aviso formal + suspensão</div><div style="padding:7px 10px;background:#F7C1C1;border-radius:8px;color:#501313;font-size:12px"><strong>90+ dias:</strong> encaminhar para cobrança</div>`;
+
+  } else if(tab==='rematricula'){
+    document.getElementById('k-rem').innerHTML=kpiHTML([{l:'Retenção geral atual',v:'67,3%',s:'1ºs/26 vs meta 65% ✓',t:'#0F6E56',up:true},{l:'Melhor nível',v:'Adults',s:'70,3% (+2,5p.p.)',t:'#0F6E56',up:true},{l:'Atenção',v:'YL',s:'55,4% (meta: 60%)',t:'#A32D2D',up:false},{l:'Melhora geral',v:'+6,1p.p.',s:'vs 1ºs/25 (64,8%)',t:'#0F6E56',up:true}]);
+    document.getElementById('rem-nivel').innerHTML=d.remNivel.map(r=>{const ok=r.cur>=r.ant;const diff=r.cur-r.ant;return `<div class="comp-bar"><div class="comp-lbl">${r.n}</div><div class="comp-bars"><div class="comp-row"><div class="comp-tag">1ºs/26</div><div class="comp-b"><div class="comp-bi" style="width:${r.cur}%;background:${ok?'#0F6E56':'#A32D2D'}"></div></div><span class="comp-pct" style="color:${ok?'#0F6E56':'#A32D2D'}">${r.cur.toFixed(1)}%</span></div><div class="comp-row"><div class="comp-tag">1ºs/25</div><div class="comp-b"><div class="comp-bi" style="width:${r.ant}%;background:#888"></div></div><span class="comp-pct" style="color:var(--text-muted)">${r.ant.toFixed(1)}%</span></div></div><span style="font-size:11px;font-weight:500;color:${ok?'#0F6E56':'#A32D2D'};min-width:50px;text-align:right">${ok?'▲':'▼'} ${Math.abs(diff).toFixed(1)}p.p.</span></div>`;}).join('');
+    destroyChart('ret-hist-c');
+    charts['ret-hist-c']=new Chart(document.getElementById('ret-hist-c'),{type:'line',data:{labels:d.retHist.l,datasets:[{data:d.retHist.d,borderColor:'#1E3A5F',backgroundColor:'rgba(30,58,95,0.06)',fill:true,tension:0.3,pointRadius:4,borderWidth:2},{data:Array(d.retHist.l.length).fill(d.retHist.meta),borderColor:'#C31C21',borderDash:[5,3],borderWidth:1.5,pointRadius:0,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:9},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:9},color:'#888',callback:v=>v+'%'},grid:{color:'rgba(128,128,128,0.08)'},min:55,max:75}}}});
+    document.getElementById('ret-meta').innerHTML=d.retMeta.map(r=>{const ok=r.ok;return `<div class="sr"><span style="color:var(--text-secondary);font-size:11px">${r.m}</span><div style="display:flex;align-items:center;gap:6px"><span style="font-size:10px;color:var(--text-muted)">Meta: ${r.a}%</span><span class="badge ${ok?'bg':'br'}">${r.r.toFixed(1)}%</span></div></div>`;}).join('');
+
+  } else if(tab==='semestral'){
+    document.getElementById('k-sem').innerHTML=kpiHTML([{l:'Desist. atual vs ant.',v:'−3,2p.p.',s:'melhora em todos os níveis',t:'#0F6E56',up:true},{l:'Melhor recuperação',v:'Business',s:'−5,4p.p. vs 1ºs/25',t:'#0F6E56',up:true},{l:'Rematrícula atual',v:'67,3%',s:'vs 64,8% no 1ºs/25',t:'#0F6E56',up:true},{l:'Melhor nível remats',v:'Adults',s:'70,3% vs 67,8% ant.',t:'#0F6E56',up:true}]);
+    document.getElementById('sem-des1').innerHTML=d.semDes1.map(n=>{const mejor=n.cur<n.ant;const diff=n.ant-n.cur;return `<div class="comp-bar"><div class="comp-lbl">${n.n}</div><div class="comp-bars"><div class="comp-row"><div class="comp-tag">1ºs/26</div><div class="comp-b"><div class="comp-bi" style="width:${Math.min(n.cur*2,100)}%;background:${mejor?'#0F6E56':'#A32D2D'}"></div></div><span class="comp-pct" style="color:${mejor?'#0F6E56':'#A32D2D'}">${n.cur.toFixed(1)}%</span></div><div class="comp-row"><div class="comp-tag">1ºs/25</div><div class="comp-b"><div class="comp-bi" style="width:${Math.min(n.ant*2,100)}%;background:#888"></div></div><span class="comp-pct" style="color:var(--text-muted)">${n.ant.toFixed(1)}%</span></div></div><span style="font-size:11px;font-weight:500;color:${mejor?'#0F6E56':'#A32D2D'};min-width:60px;text-align:right">${mejor?'▼ melhora':'▲ piora'} ${Math.abs(diff).toFixed(1)}p.p.</span></div>`;}).join('');
+    document.getElementById('sem-rem').innerHTML=d.semRem.map(r=>{const ok=r.cur>=r.ant;const diff=r.cur-r.ant;return `<div class="comp-bar"><div class="comp-lbl">${r.n}</div><div class="comp-bars"><div class="comp-row"><div class="comp-tag">1ºs/26</div><div class="comp-b"><div class="comp-bi" style="width:${r.cur}%;background:${ok?'#0F6E56':'#A32D2D'}"></div></div><span class="comp-pct" style="color:${ok?'#0F6E56':'#A32D2D'}">${r.cur.toFixed(1)}%</span></div><div class="comp-row"><div class="comp-tag">1ºs/25</div><div class="comp-b"><div class="comp-bi" style="width:${r.ant}%;background:#888"></div></div><span class="comp-pct" style="color:var(--text-muted)">${r.ant.toFixed(1)}%</span></div></div><span style="font-size:11px;font-weight:500;color:${ok?'#0F6E56':'#A32D2D'};min-width:50px;text-align:right">${ok?'▲':'▼'} ${Math.abs(diff).toFixed(1)}p.p.</span></div>`;}).join('');
+    destroyChart('sem-ret-c');
+    charts['sem-ret-c']=new Chart(document.getElementById('sem-ret-c'),{type:'line',data:{labels:d.retHist.l,datasets:[{label:'Retenção',data:d.retHist.d,borderColor:'#1E3A5F',backgroundColor:'rgba(30,58,95,0.06)',fill:true,tension:0.3,pointRadius:4,borderWidth:2},{label:'Meta',data:Array(d.retHist.l.length).fill(d.retHist.meta),borderColor:'#C31C21',borderDash:[5,3],borderWidth:1.5,pointRadius:0,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:9},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:9},color:'#888',callback:v=>v+'%'},grid:{color:'rgba(128,128,128,0.08)'},min:55,max:75}}}});
+
   } else if(tab==='metas'){
-    document.getElementById('kpi-meta').innerHTML=kpiHTML(d.metaKpis);
-    destroyChart('meta');destroyChart('yoy');
-    charts['meta']=new Chart(document.getElementById('metaChart'),{type:'bar',data:{labels:d.metaMensal.meses,datasets:[{label:'Realizado',data:d.metaMensal.real,backgroundColor:'#1D5FAD',borderRadius:3},{label:'Meta',data:d.metaMensal.meta,type:'line',borderColor:'#C31C21',borderDash:[5,3],borderWidth:2,pointRadius:3,fill:false,tension:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:10},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#888'},grid:{color:'rgba(128,128,128,0.1)'}}}}});
-    charts['yoy']=new Chart(document.getElementById('yoyChart'),{type:'line',data:{labels:d.yoy.meses,datasets:[{label:'2026',data:d.yoy.atual,borderColor:'#1E3A5F',backgroundColor:'rgba(30,58,95,0.06)',fill:true,tension:0.3,pointRadius:3,borderWidth:2},{label:'2025',data:d.yoy.anterior,borderColor:'#B5D4F4',borderDash:[4,3],borderWidth:2,pointRadius:2,fill:false,tension:0.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:10},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#888'},grid:{color:'rgba(128,128,128,0.1)'}}}}});
-    document.getElementById('meta-lista').innerHTML=d.metaLista.map(m=>{
-      const ok=m.ok||(m.inv?m.real<=m.alvo:m.pct>=100);
-      const cl=ok?'bg':m.pct>=90?'ba':'br';
-      return `<div class="stat-row"><span style="font-size:13px">${m.m}</span><div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;color:var(--color-text-secondary)">Real: <strong>${m.real}</strong> / Meta: ${m.alvo}</span><span class="badge ${cl}">${m.pct.toFixed(0)}%</span></div></div>`;
-    }).join('');
+    document.getElementById('k-meta').innerHTML=kpiHTML(d.metaKpis);
+    destroyChart('meta-c');destroyChart('yoy-c');
+    charts['meta-c']=new Chart(document.getElementById('meta-c'),{type:'bar',data:{labels:d.metaM.l,datasets:[{label:'Realizado',data:d.metaM.r,backgroundColor:'#1D5FAD',borderRadius:3},{label:'Meta',data:d.metaM.m,type:'line',borderColor:'#C31C21',borderDash:[5,3],borderWidth:1.5,pointRadius:0,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:9},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:9},color:'#888'},grid:{color:'rgba(128,128,128,0.08)'}}}}});
+    charts['yoy-c']=new Chart(document.getElementById('yoy-c'),{type:'line',data:{labels:d.yoy.l,datasets:[{label:'2026',data:d.yoy.c,borderColor:'#1E3A5F',backgroundColor:'rgba(30,58,95,0.06)',fill:true,tension:0.3,pointRadius:3,borderWidth:2},{label:'2025',data:d.yoy.a,borderColor:'#B5D4F4',borderDash:[4,3],borderWidth:1.5,pointRadius:2,fill:false,tension:0.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:9},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:9},color:'#888'},grid:{color:'rgba(128,128,128,0.08)'}}}}});
+    document.getElementById('meta-lista').innerHTML=d.metaL.map(m=>{const ok=m.ok||(m.inv?m.r<=m.a:m.p>=100);const cl=ok?'bg':m.p>=90?'ba':'br';return `<div class="sr"><span style="font-size:11px">${m.m}</span><div style="display:flex;align-items:center;gap:8px"><span style="font-size:10px;color:var(--text-muted)">Real: ${m.r} / Meta: ${m.a}</span><span class="badge ${cl}">${m.p.toFixed(0)}%</span></div></div>`;}).join('');
   }
 }
 

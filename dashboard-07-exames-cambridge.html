@@ -1,0 +1,325 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);font-size:14px;color:var(--text-primary);background:var(--surface-0)}
+.topbar{background:#5B3EA8;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.logo{background:rgba(255,255,255,0.2);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:600;color:#fff;letter-spacing:.05em}
+.topbar-title{font-size:14px;font-weight:500;color:#fff;margin-left:10px}
+.topbar-sub{font-size:11px;color:rgba(255,255,255,.65)}
+.sel-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sel{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:6px;padding:4px 8px;font-size:11px;color:#fff;cursor:pointer;outline:none}
+.sel option{color:#111;background:#fff}
+.pb{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:4px 10px;font-size:11px;color:#fff;cursor:pointer}
+.pb.active,.pb:hover{background:rgba(255,255,255,0.28);border-color:rgba(255,255,255,0.5)}
+.nav{background:var(--surface-2);border-bottom:.5px solid var(--border);display:flex;overflow-x:auto;padding:0 18px}
+.ni{padding:11px 14px;font-size:12px;color:var(--text-secondary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;user-select:none}
+.ni.active{color:#5B3EA8;border-bottom-color:#5B3EA8;font-weight:500}
+.content{padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+.tp{display:none}.tp.active{display:flex;flex-direction:column;gap:12px}
+.krow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.krow3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kc{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:12px 14px;position:relative;overflow:hidden}
+.kc-acc{position:absolute;top:0;right:0;width:4px;height:100%;border-radius:0 12px 12px 0}
+.kl{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.kv{font-size:20px;font-weight:500;line-height:1}
+.ks{font-size:10px;margin-top:4px;color:var(--text-secondary)}
+.up{color:#0F6E56}.dn{color:#A32D2D}
+.card{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:14px}
+.ct{font-size:12px;font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.badge{display:inline-block;padding:1px 7px;border-radius:4px;font-size:10px;font-weight:600}
+.bg{background:#E1F5EE;color:#085041}.ba{background:#FAEEDA;color:#633806}.br{background:#FCEBEB;color:#791F1F}.bb{background:#E6F1FB;color:#0C447C}.bp{background:#EEEDFE;color:#3C3489}
+@media(prefers-color-scheme:dark){.bg{background:#085041;color:#9FE1CB}.ba{background:#633806;color:#FAC775}.br{background:#791F1F;color:#F7C1C1}.bb{background:#0C447C;color:#B5D4F4}.bp{background:#3C3489;color:#CCC BF6}}
+.sr{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:.5px solid var(--border);font-size:12px}
+.sr:last-child{border-bottom:none}
+.bar-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:.5px solid var(--border)}
+.bar-row:last-child{border-bottom:none}
+.bar-lbl{font-size:11px;color:var(--text-secondary);width:110px;flex-shrink:0}
+.bar-wrap{flex:1;background:var(--surface-0);border-radius:3px;height:9px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px}
+.bar-val{font-size:11px;font-weight:500;min-width:24px;text-align:right}
+.bar-pct{font-size:10px;color:var(--text-muted);min-width:30px;text-align:right}
+.ori-card{border-radius:10px;padding:12px 14px;margin-bottom:6px}
+.ori-card:last-child{margin-bottom:0}
+.nivel-pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;margin:2px}
+</style>
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Dashboard 07 — Exames Cambridge — Cultura Inglesa RP</h2>
+
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:8px">
+    <span class="logo">CI RP</span>
+    <span class="topbar-title">Exames Cambridge</span>
+    <span class="topbar-sub">Centro Autorizado</span>
+  </div>
+  <div class="sel-row">
+    <select class="sel" id="sel-periodo" onchange="renderGeral()">
+      <option value="1s26">1º sem/2026</option>
+      <option value="2s25">2º sem/2025</option>
+      <option value="1s25">1º sem/2025</option>
+      <option value="2024">Ano 2024</option>
+    </select>
+    <select class="sel" id="sel-origem" onchange="renderGeral()">
+      <option value="todas">Todas as origens</option>
+      <option value="interno">Alunos internos</option>
+      <option value="colegio">Colégios parceiros</option>
+      <option value="externo">Centros preparadores</option>
+    </select>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="ni active" onclick="goTab('geral',this)">Visão geral</div>
+  <div class="ni" onclick="goTab('origem',this)">Por origem</div>
+  <div class="ni" onclick="goTab('nivel',this)">Por nível</div>
+  <div class="ni" onclick="goTab('comparativo',this)">Comparativo</div>
+  <div class="ni" onclick="goTab('historico',this)">Histórico</div>
+</div>
+
+<div class="content">
+  <div class="tp active" id="tp-geral">
+    <div class="krow" id="k-geral"></div>
+    <div class="r2">
+      <div class="card"><div class="ct"><i class="ti ti-chart-donut" aria-hidden="true"></i>Candidatos por origem</div><div style="position:relative;height:180px"><canvas id="ori-c" role="img" aria-label="Candidatos por origem"></canvas></div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px" id="ori-leg"></div></div>
+      <div class="card"><div class="ct"><i class="ti ti-chart-donut" aria-hidden="true"></i>Candidatos por nível</div><div style="position:relative;height:180px"><canvas id="niv-c" role="img" aria-label="Candidatos por nível"></canvas></div></div>
+    </div>
+    <div class="card"><div class="ct"><i class="ti ti-table" aria-hidden="true"></i>Nível × origem</div><div id="cross-table"></div></div>
+  </div>
+
+  <div class="tp" id="tp-origem">
+    <div class="krow3" id="ori-cards"></div>
+    <div class="r2">
+      <div class="card"><div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i>Distribuição por nível — comparação entre origens</div><div style="position:relative;height:220px"><canvas id="ori-nivel-c" role="img" aria-label="Distribuição por nível e origem"></canvas></div><div style="display:flex;gap:10px;margin-top:8px"><span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#1D5FAD;display:inline-block"></span>Internos</span><span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#0F6E56;display:inline-block"></span>Colégios</span><span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#5B3EA8;display:inline-block"></span>Externos</span></div></div>
+      <div class="card"><div class="ct"><i class="ti ti-trending-up" aria-hidden="true"></i>Evolução por origem</div><div style="position:relative;height:220px"><canvas id="ori-evol-c" role="img" aria-label="Evolução por origem"></canvas></div></div>
+    </div>
+  </div>
+
+  <div class="tp" id="tp-nivel">
+    <div class="krow" id="k-nivel"></div>
+    <div class="card"><div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i>Candidatos por nível — com breakdown por origem</div><div id="nivel-bars"></div></div>
+    <div class="r2">
+      <div class="card"><div class="ct"><i class="ti ti-chart-donut" aria-hidden="true"></i>Young Learners — breakdown</div><div style="position:relative;height:160px"><canvas id="yl-c" role="img" aria-label="Young Learners por origem"></canvas></div></div>
+      <div class="card"><div class="ct"><i class="ti ti-chart-donut" aria-hidden="true"></i>General English — breakdown</div><div style="position:relative;height:160px"><canvas id="ge-c" role="img" aria-label="General English por origem"></canvas></div></div>
+    </div>
+  </div>
+
+  <div class="tp" id="tp-comparativo">
+    <div class="krow" id="k-comp"></div>
+    <div class="r2">
+      <div class="card"><div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i>Comparativo por semestre — total de candidatos</div><div style="position:relative;height:200px"><canvas id="comp-sem-c" role="img" aria-label="Comparativo semestral"></canvas></div><div style="display:flex;gap:10px;margin-top:8px"><span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#5B3EA8;display:inline-block"></span>1º sem/2026</span><span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#9085e9;display:inline-block"></span>1º sem/2025</span></div></div>
+      <div class="card"><div class="ct"><i class="ti ti-arrows-diff" aria-hidden="true"></i>Variação vs semestre equivalente</div><div id="comp-var"></div></div>
+    </div>
+  </div>
+
+  <div class="tp" id="tp-historico">
+    <div class="krow" id="k-hist"></div>
+    <div class="card"><div class="ct"><i class="ti ti-chart-line" aria-hidden="true"></i>Evolução histórica de candidatos por nível</div><div style="position:relative;height:220px"><canvas id="hist-niv-c" role="img" aria-label="Histórico por nível"></canvas></div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px"><span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#5B3EA8;display:inline-block"></span>YL (Starters+Movers+Flyers)</span><span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#1D5FAD;display:inline-block"></span>A2 Key + B1 Prelim</span><span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#0F6E56;display:inline-block"></span>B2 First + C1 Advanced</span></div></div>
+    <div class="card"><div class="ct"><i class="ti ti-trending-up" aria-hidden="true"></i>Participação por origem — evolução semestral</div><div style="position:relative;height:160px"><canvas id="hist-ori-c" role="img" aria-label="Evolução de participação por origem"></canvas></div></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+var charts={};
+function dc(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
+
+var NIVEIS_EX = ['Pre A1','A1 Movers','A2 Flyers','A2 Key','B1 Prelim','B2 First','C1 Advanced'];
+var ORI_COLORS = {interno:'#1D5FAD',colegio:'#0F6E56',externo:'#5B3EA8'};
+var ORI_LABELS = {interno:'Alunos internos',colegio:'Colégios parceiros',externo:'Centros externos'};
+
+var DATA = {
+  '1s26':{total:218,interno:134,colegio:51,externo:33,
+    niveis:[{n:'Pre A1',tot:28,int:18,col:8,ext:2},{n:'A1 Movers',tot:24,int:14,col:7,ext:3},{n:'A2 Flyers',tot:19,int:11,col:6,ext:2},{n:'A2 Key',tot:38,int:24,col:9,ext:5},{n:'B1 Prelim',tot:52,int:32,col:12,ext:8},{n:'B2 First',tot:41,int:26,col:7,ext:8},{n:'C1 Adv',tot:16,int:9,col:2,ext:5}]},
+  '2s25':{total:192,interno:118,colegio:46,externo:28,
+    niveis:[{n:'Pre A1',tot:24,int:15,col:7,ext:2},{n:'A1 Movers',tot:22,int:13,col:6,ext:3},{n:'A2 Flyers',tot:17,int:10,col:5,ext:2},{n:'A2 Key',tot:34,int:21,col:9,ext:4},{n:'B1 Prelim',tot:46,int:28,col:11,ext:7},{n:'B2 First',tot:36,int:23,col:7,ext:6},{n:'C1 Adv',tot:13,int:8,col:1,ext:4}]},
+  '1s25':{total:181,interno:110,colegio:44,externo:27,
+    niveis:[{n:'Pre A1',tot:22,int:14,col:6,ext:2},{n:'A1 Movers',tot:20,int:12,col:5,ext:3},{n:'A2 Flyers',tot:15,int:9,col:4,ext:2},{n:'A2 Key',tot:32,int:20,col:8,ext:4},{n:'B1 Prelim',tot:43,int:26,col:10,ext:7},{n:'B2 First',tot:34,int:21,col:8,ext:5},{n:'C1 Adv',tot:15,int:8,col:3,ext:4}]},
+  '2024':{total:342,interno:208,colegio:84,externo:50,
+    niveis:[{n:'Pre A1',tot:44,int:28,col:12,ext:4},{n:'A1 Movers',tot:40,int:24,col:11,ext:5},{n:'A2 Flyers',tot:32,int:19,col:9,ext:4},{n:'A2 Key',tot:64,int:40,col:16,ext:8},{n:'B1 Prelim',tot:88,int:54,col:21,ext:13},{n:'B2 First',tot:56,int:34,col:12,ext:10},{n:'C1 Adv',tot:18,int:9,col:3,ext:6}]}
+};
+
+function pct(n,d){return d>0?Math.round(n/d*100):0;}
+
+function goTab(tab,el){
+  document.querySelectorAll('.ni').forEach(function(n){n.classList.remove('active');});el.classList.add('active');
+  document.querySelectorAll('.tp').forEach(function(p){p.classList.remove('active');});
+  document.getElementById('tp-'+tab).classList.add('active');
+  if(tab==='geral') renderGeral();
+  else if(tab==='origem') renderOrigem();
+  else if(tab==='nivel') renderNivel();
+  else if(tab==='comparativo') renderComparativo();
+  else if(tab==='historico') renderHistorico();
+}
+
+function renderGeral(){
+  var per = document.getElementById('sel-periodo').value;
+  var ori = document.getElementById('sel-origem').value;
+  var d = DATA[per];
+  var tot = ori==='todas'?d.total:ori==='interno'?d.interno:ori==='colegio'?d.colegio:d.externo;
+
+  document.getElementById('k-geral').innerHTML = [
+    {l:'Total de candidatos',v:''+d.total,s:'no período',t:'#5B3EA8',up:null},
+    {l:'Alunos internos',v:''+d.interno,s:pct(d.interno,d.total)+'% do total',t:'#1D5FAD',up:null},
+    {l:'Colégios parceiros',v:''+d.colegio,s:pct(d.colegio,d.total)+'% do total',t:'#0F6E56',up:null},
+    {l:'Centros externos',v:''+d.externo,s:pct(d.externo,d.total)+'% do total',t:'#5B3EA8',up:null},
+  ].map(function(k){
+    return '<div class="kc"><div class="kc-acc" style="background:'+k.t+'"></div><div class="kl">'+k.l+'</div><div class="kv">'+k.v+'</div><div class="ks">'+k.s+'</div></div>';
+  }).join('');
+
+  dc('ori-c');dc('niv-c');
+  charts['ori-c'] = new Chart(document.getElementById('ori-c'),{
+    type:'doughnut',
+    data:{labels:['Internos','Colégios','Externos'],datasets:[{data:[d.interno,d.colegio,d.externo],backgroundColor:['#1D5FAD','#0F6E56','#5B3EA8'],borderWidth:2,borderColor:'var(--surface-2)'}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{display:false}}}
+  });
+  document.getElementById('ori-leg').innerHTML = [
+    {l:'Internos '+pct(d.interno,d.total)+'%',c:'#1D5FAD'},
+    {l:'Colégios '+pct(d.colegio,d.total)+'%',c:'#0F6E56'},
+    {l:'Externos '+pct(d.externo,d.total)+'%',c:'#5B3EA8'},
+  ].map(function(x){return '<span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-secondary)"><span style="width:8px;height:8px;border-radius:50%;background:'+x.c+';display:inline-block"></span>'+x.l+'</span>';}).join('');
+  charts['niv-c'] = new Chart(document.getElementById('niv-c'),{
+    type:'doughnut',
+    data:{labels:d.niveis.map(function(n){return n.n;}),datasets:[{data:d.niveis.map(function(n){return n.tot;}),backgroundColor:['#E6F1FB','#B5D4F4','#85B7EB','#9085e9','#5B3EA8','#3C3489','#26215C'],borderWidth:2,borderColor:'var(--surface-2)'}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'52%',plugins:{legend:{display:true,position:'bottom',labels:{font:{size:9},padding:6,boxWidth:10}}}}
+  });
+
+  var cross = '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px"><thead><tr><th style="padding:4px 8px;border-bottom:.5px solid var(--border);text-align:left;color:var(--text-muted)">Nível</th><th style="padding:4px 8px;border-bottom:.5px solid var(--border);text-align:right;color:#1D5FAD">Internos</th><th style="padding:4px 8px;border-bottom:.5px solid var(--border);text-align:right;color:#0F6E56">Colégios</th><th style="padding:4px 8px;border-bottom:.5px solid var(--border);text-align:right;color:#5B3EA8">Externos</th><th style="padding:4px 8px;border-bottom:.5px solid var(--border);text-align:right">Total</th></tr></thead><tbody>';
+  d.niveis.forEach(function(n){
+    cross += '<tr><td style="padding:5px 8px;border-bottom:.5px solid var(--border);font-weight:500">'+n.n+'</td><td style="padding:5px 8px;border-bottom:.5px solid var(--border);text-align:right">'+n.int+' <span style="color:var(--text-muted);font-size:10px">('+pct(n.int,n.tot)+'%)</span></td><td style="padding:5px 8px;border-bottom:.5px solid var(--border);text-align:right">'+n.col+' <span style="color:var(--text-muted);font-size:10px">('+pct(n.col,n.tot)+'%)</span></td><td style="padding:5px 8px;border-bottom:.5px solid var(--border);text-align:right">'+n.ext+' <span style="color:var(--text-muted);font-size:10px">('+pct(n.ext,n.tot)+'%)</span></td><td style="padding:5px 8px;border-bottom:.5px solid var(--border);text-align:right;font-weight:500">'+n.tot+'</td></tr>';
+  });
+  cross += '</tbody></table></div>';
+  document.getElementById('cross-table').innerHTML = cross;
+}
+
+function renderOrigem(){
+  var d = DATA['1s26'];
+  var origens = [
+    {key:'interno',label:'Alunos internos',n:d.interno,pct:pct(d.interno,d.total),c:'#1D5FAD',bg:'#E6F1FB',tc:'#0C447C',desc:'Matriculados regularmente na Cultura Inglesa RP'},
+    {key:'colegio',label:'Colégios parceiros',n:d.colegio,pct:pct(d.colegio,d.total),c:'#0F6E56',bg:'#E1F5EE',tc:'#085041',desc:'Alunos de escolas parceiras inscritos pelo centro'},
+    {key:'externo',label:'Centros preparadores',n:d.externo,pct:pct(d.externo,d.total),c:'#5B3EA8',bg:'#EEEDFE',tc:'#3C3489',desc:'Candidatos externos de cursos preparatórios'},
+  ];
+  document.getElementById('ori-cards').innerHTML = origens.map(function(o){
+    return '<div class="kc" style="background:'+o.bg+'"><div class="kc-acc" style="background:'+o.c+'"></div><div class="kl" style="color:'+o.tc+'">'+o.label+'</div><div class="kv" style="color:'+o.c+'">'+o.n+'</div><div class="ks" style="color:'+o.tc+'">'+o.pct+'% do total</div><div style="font-size:10px;margin-top:4px;color:'+o.tc+'">'+o.desc+'</div></div>';
+  }).join('');
+
+  dc('ori-nivel-c');dc('ori-evol-c');
+  var d1s26=DATA['1s26'],d1s25=DATA['1s25'],d2s25=DATA['2s25'];
+  charts['ori-nivel-c'] = new Chart(document.getElementById('ori-nivel-c'),{
+    type:'bar',
+    data:{labels:d1s26.niveis.map(function(n){return n.n;}),datasets:[
+      {label:'Internos',data:d1s26.niveis.map(function(n){return n.int;}),backgroundColor:'#1D5FAD',borderRadius:3},
+      {label:'Colégios',data:d1s26.niveis.map(function(n){return n.col;}),backgroundColor:'#0F6E56',borderRadius:3},
+      {label:'Externos',data:d1s26.niveis.map(function(n){return n.ext;}),backgroundColor:'#5B3EA8',borderRadius:3},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:9},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:9},color:'#888'},grid:{color:'rgba(128,128,128,0.08)'}}}}
+  });
+  charts['ori-evol-c'] = new Chart(document.getElementById('ori-evol-c'),{
+    type:'line',
+    data:{labels:['1s/25','2s/25','1s/26'],datasets:[
+      {label:'Internos',data:[d1s25.interno,d2s25.interno,d1s26.interno],borderColor:'#1D5FAD',fill:false,tension:0.3,pointRadius:4,borderWidth:2},
+      {label:'Colégios',data:[d1s25.colegio,d2s25.colegio,d1s26.colegio],borderColor:'#0F6E56',fill:false,tension:0.3,pointRadius:4,borderWidth:2},
+      {label:'Externos',data:[d1s25.externo,d2s25.externo,d1s26.externo],borderColor:'#5B3EA8',fill:false,tension:0.3,pointRadius:4,borderWidth:2},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:10},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#888'},grid:{color:'rgba(128,128,128,0.08)'}}}}
+  });
+}
+
+function renderNivel(){
+  var d=DATA['1s26'];
+  var yl=d.niveis.slice(0,3).reduce(function(s,n){return s+n.tot;},0);
+  var ge=d.niveis.slice(3).reduce(function(s,n){return s+n.tot;},0);
+  document.getElementById('k-nivel').innerHTML = [
+    {l:'Young Learners (Pre A1–Flyers)',v:''+yl,s:pct(yl,d.total)+'% dos candidatos',t:'#1D5FAD',up:null},
+    {l:'General English (Key–Advanced)',v:''+ge,s:pct(ge,d.total)+'% dos candidatos',t:'#5B3EA8',up:null},
+    {l:'Nível mais buscado',v:'B1 Prelim',s:'52 candidatos no 1ºs/26',t:'#0F6E56',up:null},
+    {l:'Crescimento B2 First',v:'+20,6%',s:'vs 1ºs/25 (34 → 41)',t:'#0F6E56',up:true},
+  ].map(function(k){
+    return '<div class="kc"><div class="kc-acc" style="background:'+k.t+'"></div><div class="kl">'+k.l+'</div><div class="kv">'+k.v+'</div><div class="ks"><span class="'+(k.up===true?'up':k.up===false?'dn':'')+'">'+k.s+'</span></div></div>';
+  }).join('');
+
+  var maxTot=Math.max.apply(null,d.niveis.map(function(n){return n.tot;}));
+  document.getElementById('nivel-bars').innerHTML = d.niveis.map(function(n){
+    return '<div class="bar-row"><div class="bar-lbl">'+n.n+'</div><div style="flex:1;display:flex;flex-direction:column;gap:2px">'
+      + '<div style="display:flex;align-items:center;gap:6px"><div style="width:30px;font-size:9px;color:var(--text-muted);text-align:right">Int</div><div class="bar-wrap" style="height:6px"><div class="bar-fill" style="width:'+Math.round(n.int/maxTot*100)+'%;background:#1D5FAD"></div></div><span style="font-size:10px;min-width:20px">'+n.int+'</span></div>'
+      + '<div style="display:flex;align-items:center;gap:6px"><div style="width:30px;font-size:9px;color:var(--text-muted);text-align:right">Col</div><div class="bar-wrap" style="height:6px"><div class="bar-fill" style="width:'+Math.round(n.col/maxTot*100)+'%;background:#0F6E56"></div></div><span style="font-size:10px;min-width:20px">'+n.col+'</span></div>'
+      + '<div style="display:flex;align-items:center;gap:6px"><div style="width:30px;font-size:9px;color:var(--text-muted);text-align:right">Ext</div><div class="bar-wrap" style="height:6px"><div class="bar-fill" style="width:'+Math.round(n.ext/maxTot*100)+'%;background:#5B3EA8"></div></div><span style="font-size:10px;min-width:20px">'+n.ext+'</span></div>'
+      + '</div><div class="bar-val">'+n.tot+'</div><div class="bar-pct">'+pct(n.tot,d.total)+'%</div></div>';
+  }).join('');
+
+  dc('yl-c');dc('ge-c');
+  var ylNivs=DATA['1s26'].niveis.slice(0,3);
+  var geNivs=DATA['1s26'].niveis.slice(3);
+  charts['yl-c']=new Chart(document.getElementById('yl-c'),{type:'doughnut',data:{labels:ylNivs.map(function(n){return n.n;}),datasets:[{data:ylNivs.map(function(n){return n.tot;}),backgroundColor:['#E6F1FB','#85B7EB','#1D5FAD'],borderWidth:2,borderColor:'var(--surface-2)'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{display:true,position:'bottom',labels:{font:{size:9},padding:6,boxWidth:9}}}}});
+  charts['ge-c']=new Chart(document.getElementById('ge-c'),{type:'doughnut',data:{labels:geNivs.map(function(n){return n.n;}),datasets:[{data:geNivs.map(function(n){return n.tot;}),backgroundColor:['#EEEDFE','#9085e9','#5B3EA8','#3C3489'],borderWidth:2,borderColor:'var(--surface-2)'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{display:true,position:'bottom',labels:{font:{size:9},padding:6,boxWidth:9}}}}});
+}
+
+function renderComparativo(){
+  var d26=DATA['1s26'],d25=DATA['1s25'];
+  var diffTot=d26.total-d25.total;
+  var diffInt=d26.interno-d25.interno;
+  document.getElementById('k-comp').innerHTML = [
+    {l:'1ºs/26 vs 1ºs/25',v:'+'+diffTot,s:'+'+pct(diffTot,d25.total)+'% de crescimento',t:'#0F6E56',up:true},
+    {l:'Crescimento internos',v:'+'+diffInt,s:'+'+pct(diffInt,d25.interno)+'% vs 1ºs/25',t:'#1D5FAD',up:true},
+    {l:'Colégios parceiros',v:'+'+(d26.colegio-d25.colegio),s:'+'+pct(d26.colegio-d25.colegio,d25.colegio)+'% vs 1ºs/25',t:'#0F6E56',up:true},
+    {l:'Externos',v:'+'+(d26.externo-d25.externo),s:'+'+pct(d26.externo-d25.externo,d25.externo)+'% vs 1ºs/25',t:'#5B3EA8',up:true},
+  ].map(function(k){
+    return '<div class="kc"><div class="kc-acc" style="background:'+k.t+'"></div><div class="kl">'+k.l+'</div><div class="kv">'+k.v+'</div><div class="ks"><span class="'+(k.up===true?'up':'')+'">'+k.s+'</span></div></div>';
+  }).join('');
+
+  dc('comp-sem-c');
+  charts['comp-sem-c'] = new Chart(document.getElementById('comp-sem-c'),{
+    type:'bar',
+    data:{labels:d26.niveis.map(function(n){return n.n;}),datasets:[
+      {label:'1ºs/26',data:d26.niveis.map(function(n){return n.tot;}),backgroundColor:'#5B3EA8',borderRadius:3},
+      {label:'1ºs/25',data:d25.niveis.map(function(n){return n.tot;}),backgroundColor:'#9085e9',borderRadius:3},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:9},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:9},color:'#888'},grid:{color:'rgba(128,128,128,0.08)'}}}}
+  });
+
+  document.getElementById('comp-var').innerHTML = d26.niveis.map(function(n,i){
+    var ant=d25.niveis[i];
+    var diff=n.tot-ant.tot;
+    var p=pct(Math.abs(diff),ant.tot);
+    var c=diff>=0?'#0F6E56':'#A32D2D';
+    return '<div class="sr"><div><div style="font-size:12px;font-weight:500">'+n.n+'</div><div style="font-size:10px;color:var(--text-secondary)">'+ant.tot+' → '+n.tot+'</div></div><span style="font-size:12px;font-weight:500;color:'+c+'">'+(diff>=0?'▲ +':' ▼ ')+Math.abs(diff)+' ('+p+'%)</span></div>';
+  }).join('');
+}
+
+function renderHistorico(){
+  var d26=DATA['1s26'],d25=DATA['1s25'],d2s25=DATA['2s25'],d24=DATA['2024'];
+  document.getElementById('k-hist').innerHTML = [
+    {l:'Total acumulado (2024)',v:''+d24.total,s:'candidatos no ano',t:'#5B3EA8',up:null},
+    {l:'Crescimento 2 anos',v:'+'+pct(d26.total-d25.total,d25.total)+'%',s:'1ºs/25 → 1ºs/26',t:'#0F6E56',up:true},
+    {l:'Mais cresceu',v:'B2 First',s:'+20,6% vs 1ºs/25',t:'#0F6E56',up:true},
+    {l:'Internos — participação',v:pct(d26.interno,d26.total)+'%',s:pct(d25.interno,d25.total)+'% no 1ºs/25',t:'#1D5FAD',up:null},
+  ].map(function(k){
+    return '<div class="kc"><div class="kc-acc" style="background:'+k.t+'"></div><div class="kl">'+k.l+'</div><div class="kv">'+k.v+'</div><div class="ks"><span class="'+(k.up===true?'up':'')+'">'+k.s+'</span></div></div>';
+  }).join('');
+
+  dc('hist-niv-c');dc('hist-ori-c');
+  var lbls=['1ºs/25','2ºs/25','1ºs/26'];
+  var ylSer=[[d25,d2s25,d26].map(function(d){return d.niveis.slice(0,3).reduce(function(s,n){return s+n.tot;},0);})];
+  var geSer1=[d25,d2s25,d26].map(function(d){return d.niveis[3].tot+d.niveis[4].tot;});
+  var geSer2=[d25,d2s25,d26].map(function(d){return d.niveis[5].tot+(d.niveis[6]?d.niveis[6].tot:0);});
+  charts['hist-niv-c']=new Chart(document.getElementById('hist-niv-c'),{
+    type:'line',
+    data:{labels:lbls,datasets:[
+      {label:'YL',data:ylSer[0],borderColor:'#5B3EA8',fill:false,tension:0.3,pointRadius:4,borderWidth:2},
+      {label:'A2K+B1P',data:geSer1,borderColor:'#1D5FAD',fill:false,tension:0.3,pointRadius:4,borderWidth:2},
+      {label:'B2F+C1A',data:geSer2,borderColor:'#0F6E56',fill:false,tension:0.3,pointRadius:4,borderWidth:2},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:10},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#888'},grid:{color:'rgba(128,128,128,0.08)'}}}}
+  });
+  charts['hist-ori-c']=new Chart(document.getElementById('hist-ori-c'),{
+    type:'bar',
+    data:{labels:lbls,datasets:[
+      {label:'Internos',data:[d25.interno,d2s25.interno,d26.interno],backgroundColor:'#1D5FAD',borderRadius:3},
+      {label:'Colégios',data:[d25.colegio,d2s25.colegio,d26.colegio],backgroundColor:'#0F6E56',borderRadius:3},
+      {label:'Externos',data:[d25.externo,d2s25.externo,d26.externo],backgroundColor:'#5B3EA8',borderRadius:3},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{stacked:false,ticks:{font:{size:10},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#888'},grid:{color:'rgba(128,128,128,0.08)'}}}}
+  });
+}
+
+renderGeral();
+</script>

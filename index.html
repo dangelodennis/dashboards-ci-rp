@@ -2,47 +2,255 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboards — Cultura Inglesa RP</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #F2F4F7; padding: 40px; }
-    h1 { color: #1E3A5F; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
-    a.card { background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; padding: 20px; text-decoration: none; color: #111; display: block; }
-    a.card:hover { border-color: #1D5FAD; }
-    .num { font-size: 12px; font-weight: bold; color: #1D5FAD; margin-bottom: 6px; }
-    .name { font-size: 16px; font-weight: bold; color: #1E3A5F; }
-    .desc { font-size: 13px; color: #6B7280; margin-top: 4px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #F2F4F7; min-height: 100vh; }
+
+    .topbar {
+      background: #1E3A5F;
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-pill {
+      background: rgba(255,255,255,0.15);
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.05em;
+    }
+    .topbar h1 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .topbar-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      margin-left: auto;
+    }
+
+    .content { padding: 28px; max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1D5FAD;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      margin-top: 28px;
+    }
+    .section-label:first-child { margin-top: 0; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-bottom: 8px; }
+
+    .card {
+      background: #fff;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: #111;
+      display: block;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      border-radius: 10px 0 0 10px;
+    }
+    .card:hover {
+      border-color: #1D5FAD;
+      box-shadow: 0 4px 16px rgba(30,58,95,0.10);
+      transform: translateY(-1px);
+    }
+
+    .card-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    .card-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1E3A5F;
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+    .card-desc {
+      font-size: 12px;
+      color: #6B7280;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .tag {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #F2F4F7;
+      color: #4B5563;
+    }
+    .tag-new {
+      background: #E1F5EE;
+      color: #085041;
+    }
+    .tag-updated {
+      background: #E6F1FB;
+      color: #0C447C;
+    }
+
+    /* Card accent colors */
+    .c01::before { background: #1D5FAD; }
+    .c02::before { background: #1E3A5F; }
+    .c03::before { background: #0F6E56; }
+    .c04::before { background: #BA7517; }
+    .c05::before { background: #C31C21; }
+    .c06::before { background: #0D6E8A; }
+    .c07::before { background: #5B3EA8; }
+
+    .c01 .card-num { color: #1D5FAD; }
+    .c02 .card-num { color: #1E3A5F; }
+    .c03 .card-num { color: #0F6E56; }
+    .c04 .card-num { color: #BA7517; }
+    .c05 .card-num { color: #C31C21; }
+    .c06 .card-num { color: #0D6E8A; }
+    .c07 .card-num { color: #5B3EA8; }
+
+    .footer {
+      background: #1E3A5F;
+      padding: 18px 28px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .content { padding: 16px; }
+      .grid { grid-template-columns: 1fr; }
+      .topbar-sub { display: none; }
+    }
   </style>
 </head>
 <body>
-  <h1>Dashboards Operacionais</h1>
-  <p style="color:#6B7280">Cultura Inglesa Ribeirão Preto — Versão 2.0</p>
-  <div class="grid">
-    <a class="card" href="dashboard-01-atendimentos.html">
-      <div class="num">01</div>
-      <div class="name">Atendimentos e Conversão</div>
-      <div class="desc">Funil de vendas, conversão por atendente, alertas de leads parados.</div>
-    </a>
-    <a class="card" href="dashboard-02-matriculas.html">
-      <div class="num">02</div>
-      <div class="name">Matrículas e Retenção</div>
-      <div class="desc">Base de alunos, inadimplência com aging, metas.</div>
-    </a>
-    <a class="card" href="dashboard-03-rematricula.html">
-      <div class="num">03</div>
-      <div class="name">Rematrícula</div>
-      <div class="desc">Status do ciclo, lista de alunos, risco de perda.</div>
-    </a>
-    <a class="card" href="dashboard-04-risco-evasao.html">
-      <div class="num">04</div>
-      <div class="name">Risco de Evasão</div>
-      <div class="desc">Alunos com sinais de abandono antes de cancelar.</div>
-    </a>
-    <a class="card" href="dashboard-05-gestao-academica.html">
-      <div class="num">05</div>
-      <div class="name">Gestão Acadêmica</div>
-      <div class="desc">Painel do dia, turmas, professores, capacidade.</div>
-    </a>
+
+  <div class="topbar">
+    <span class="logo-pill">CI RP</span>
+    <h1>Dashboards Operacionais</h1>
+    <span class="topbar-sub">Cultura Inglesa Ribeirão Preto — Versão 3.0</span>
   </div>
+
+  <div class="content">
+
+    <div class="section-label">Dashboards de vendas e matrículas</div>
+    <div class="grid">
+
+      <a class="card c01" href="dashboard-01-atendimentos.html">
+        <div class="card-num">01 &nbsp;·&nbsp; ATENDIMENTOS E CONVERSÃO</div>
+        <div class="card-name">Atendimentos &amp; Conversão</div>
+        <div class="card-desc">Funil de vendas, taxa de conversão por atendente, motivos de perda e alertas de leads parados. Filtro por período, incluindo período personalizado.</div>
+        <div class="card-tags">
+          <span class="tag">Uso diário</span>
+          <span class="tag tag-updated">+ data picker</span>
+        </div>
+      </a>
+
+      <a class="card c02" href="dashboard-02-matriculas.html">
+        <div class="card-num">02 &nbsp;·&nbsp; MATRÍCULAS E RETENÇÃO</div>
+        <div class="card-name">Matrículas &amp; Retenção</div>
+        <div class="card-desc">Alunos ativos, desistentes por professor e nível com percentuais, inadimplência com aging, rematrícula por nível e retenção geral com histórico semestral comparativo.</div>
+        <div class="card-tags">
+          <span class="tag">Uso diário</span>
+          <span class="tag tag-updated">Ampliado v3.0</span>
+          <span class="tag tag-updated">+ data picker</span>
+        </div>
+      </a>
+
+      <a class="card c03" href="dashboard-03-rematricula.html">
+        <div class="card-num">03 &nbsp;·&nbsp; REMATRÍCULA</div>
+        <div class="card-name">Rematrícula</div>
+        <div class="card-desc">Status do ciclo, lista individual de alunos, conversão por professor, alunos em risco, rematrícula por nível com histórico e retenção geral comparativa.</div>
+        <div class="card-tags">
+          <span class="tag">Uso semanal / ciclo</span>
+          <span class="tag tag-updated">Ampliado v3.0</span>
+          <span class="tag tag-updated">+ data picker</span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="section-label">Dashboards acadêmicos e de risco</div>
+    <div class="grid">
+
+      <a class="card c04" href="dashboard-04-risco-evasao.html">
+        <div class="card-num">04 &nbsp;·&nbsp; RISCO DE EVASÃO</div>
+        <div class="card-name">Risco de Evasão</div>
+        <div class="card-desc">Alunos com frequência baixa, ausências consecutivas e score de risco individual. Histórico de conversão risco → cancelamento. Filtro por período personalizado.</div>
+        <div class="card-tags">
+          <span class="tag">Uso semanal</span>
+          <span class="tag tag-updated">+ data picker</span>
+        </div>
+      </a>
+
+      <a class="card c05" href="dashboard-05-gestao-academica.html">
+        <div class="card-num">05 &nbsp;·&nbsp; GESTÃO ACADÊMICA</div>
+        <div class="card-name">Gestão Acadêmica</div>
+        <div class="card-desc">Painel do dia (aulas, presenças, novos alunos), ocupação de turmas, carga dos professores, capacidade instalada e projeções para o próximo semestre.</div>
+        <div class="card-tags">
+          <span class="tag">Uso semanal</span>
+          <span class="tag tag-updated">+ data picker</span>
+        </div>
+      </a>
+
+      <a class="card c06" href="dashboard-06-timetable.html">
+        <div class="card-num">06 &nbsp;·&nbsp; TIMETABLE</div>
+        <div class="card-name">Timetable</div>
+        <div class="card-desc">Grade de alunos por nível, dia e horário com comparativo histórico semestral. Identifica turmas para abrir, fechar ou juntar com base na evolução de ocupação ao longo do tempo.</div>
+        <div class="card-tags">
+          <span class="tag">Uso semanal / semestral</span>
+          <span class="tag tag-new">Novo</span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="section-label">Dashboard de exames</div>
+    <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));">
+
+      <a class="card c07" href="dashboard-07-exames-cambridge.html">
+        <div class="card-num">07 &nbsp;·&nbsp; EXAMES CAMBRIDGE</div>
+        <div class="card-name">Exames Cambridge</div>
+        <div class="card-desc">Inscrições por origem (aluno interno, colégio parceiro, centro preparador externo) e por nível de exame, com percentuais e comparativos por ano e semestre. Visão geral e histórica configurável.</div>
+        <div class="card-tags">
+          <span class="tag">Uso mensal / semestral</span>
+          <span class="tag tag-new">Novo</span>
+        </div>
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Cultura Inglesa Ribeirão Preto &nbsp;·&nbsp; Dashboards Operacionais v3.0 &nbsp;·&nbsp; Maio de 2026 &nbsp;·&nbsp; Documento de uso interno
+  </div>
+
 </body>
 </html>
