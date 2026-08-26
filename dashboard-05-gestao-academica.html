@@ -1,59 +1,64 @@
 
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--font-sans);font-size:14px;color:var(--text-primary);background:var(--surface-0)}
-.topbar{background:#1E3A5F;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.logo{background:rgba(255,255,255,0.15);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:600;color:#fff;letter-spacing:.05em}
-.topbar-title{font-size:14px;font-weight:500;color:#fff;margin-left:10px}
-.period-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.pb{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:4px 10px;font-size:11px;color:#fff;cursor:pointer}
-.pb.active,.pb:hover{background:rgba(255,255,255,0.25);border-color:rgba(255,255,255,0.4)}
-.cr{display:none;align-items:center;gap:5px;background:rgba(255,255,255,0.1);border-radius:6px;padding:3px 8px}
-.cr.show{display:flex}
-.cr input{background:transparent;border:none;color:#fff;font-size:11px;outline:none;width:88px;cursor:pointer}
-.cr input::-webkit-calendar-picker-indicator{filter:invert(1);cursor:pointer;opacity:.7}
-.cr span{color:rgba(255,255,255,.5);font-size:11px}
-.nav{background:var(--surface-2);border-bottom:.5px solid var(--border);display:flex;overflow-x:auto;padding:0 18px}
-.ni{padding:11px 14px;font-size:12px;color:var(--text-secondary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;user-select:none}
+:root{--fscale:1}*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Lexend',sans-serif;color:var(--text-primary);background:var(--surface-0)}
+.topbar{background:#1E3A5F;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.logo{background:rgba(255,255,255,0.15);border-radius:6px;padding:3px 10px;font-size:calc(11px * var(--fscale));font-weight:600;color:#fff;letter-spacing:.05em}
+.topbar h1{font-size:calc(14px * var(--fscale));font-weight:500;color:#fff;margin-left:8px}
+.ctrl-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pb{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:4px 10px;font-size:calc(11px * var(--fscale));color:#fff;cursor:pointer;font-family:inherit}
+.pb.active,.pb:hover{background:rgba(255,255,255,0.28);border-color:rgba(255,255,255,0.5)}
+.subbar{background:#162e48;padding:7px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:.5px solid rgba(255,255,255,0.08)}
+.ctrl-g{display:flex;align-items:center;gap:5px}
+.ctrl-lbl{font-size:calc(10px * var(--fscale));color:rgba(255,255,255,.55);font-family:'Lexend',sans-serif}
+.sel{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:6px;padding:3px 8px;font-size:calc(11px * var(--fscale));color:#fff;cursor:pointer;outline:none;font-family:inherit}
+.sel option{color:#111;background:#fff}
+.sep{width:1px;height:18px;background:rgba(255,255,255,0.15)}
+.nav{background:var(--surface-2);border-bottom:.5px solid var(--border);display:flex;overflow-x:auto;padding:0 16px}
+.ni{padding:10px 14px;font-size:calc(12px * var(--fscale));color:var(--text-secondary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;user-select:none;font-family:'Lexend',sans-serif}
 .ni.active{color:#C31C21;border-bottom-color:#C31C21;font-weight:500}
-.content{padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+.content{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
 .tp{display:none}.tp.active{display:flex;flex-direction:column;gap:12px}
 .krow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .kc{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:12px 14px;position:relative;overflow:hidden}
 .kc-acc{position:absolute;top:0;right:0;width:4px;height:100%;border-radius:0 12px 12px 0}
-.kl{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
-.kv{font-size:22px;font-weight:500;line-height:1}
-.ks{font-size:10px;margin-top:4px;color:var(--text-secondary)}
+.kl{font-size:calc(10px * var(--fscale));color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.kv{font-size:calc(22px * var(--fscale));font-weight:500;line-height:1}
+.ks{font-size:calc(10px * var(--fscale));margin-top:4px;color:var(--text-secondary)}
 .up{color:#0F6E56}.dn{color:#A32D2D}
 .card{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:14px}
-.ct{font-size:12px;font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.ct{font-size:calc(12px * var(--fscale));font-weight:500;margin-bottom:10px;display:flex;align-items:center;gap:6px}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tbl{width:100%;border-collapse:collapse}
-.tbl th{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;padding:0 8px 7px;text-align:left;border-bottom:.5px solid var(--border)}
-.tbl td{padding:7px 8px;border-bottom:.5px solid var(--border);font-size:12px;vertical-align:middle}
+.tbl th{font-size:calc(10px * var(--fscale));color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;padding:0 8px 7px;text-align:left;border-bottom:.5px solid var(--border);font-family:'Lexend',sans-serif}
+.tbl td{padding:7px 8px;border-bottom:.5px solid var(--border);font-size:calc(12px * var(--fscale));vertical-align:middle}
 .tbl tr:last-child td{border-bottom:none}
-.badge{display:inline-block;padding:1px 7px;border-radius:4px;font-size:10px;font-weight:600}
+.badge{display:inline-block;padding:1px 7px;border-radius:4px;font-size:calc(10px * var(--fscale));font-weight:600}
 .bg{background:#E1F5EE;color:#085041}.ba{background:#FAEEDA;color:#633806}.br{background:#FCEBEB;color:#791F1F}.bb{background:#E6F1FB;color:#0C447C}
 @media(prefers-color-scheme:dark){.bg{background:#085041;color:#9FE1CB}.ba{background:#633806;color:#FAC775}.br{background:#791F1F;color:#F7C1C1}.bb{background:#0C447C;color:#B5D4F4}}
-.sr{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:.5px solid var(--border);font-size:12px}
+.sr{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:.5px solid var(--border);font-size:calc(12px * var(--fscale))}
 .sr:last-child{border-bottom:none}
-.aula-item{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--surface-1);border-radius:7px;margin-bottom:4px}
-.aula-item:last-child{margin-bottom:0}
+.ai{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--surface-1);border-radius:7px;margin-bottom:4px}
+.ai:last-child{margin-bottom:0}
 </style>
-<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Dashboard 05 — Gestão Acadêmica v3 — Cultura Inglesa RP</h2>
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Dashboard 05 — Gestão Acadêmica</h2>
 
 <div class="topbar">
-  <div style="display:flex;align-items:center"><span class="logo">CI RP</span><span class="topbar-title">Gestão Acadêmica</span></div>
-  <div class="period-row">
-    <span style="font-size:11px;color:rgba(255,255,255,.6)">Qui, 14 mai 2026</span>
-    <button class="pb" onclick="setPer('sem',this)">Este semestre</button>
-    <button class="pb" onclick="setPer('mes',this)">Este mês</button>
-    <button class="pb" id="btn-custom" onclick="setPer('custom',this)">Personalizado</button>
-    <div class="cr" id="cr">
-      <input type="date" id="d1" value="2026-02-01"><span>→</span>
-      <input type="date" id="d2" value="2026-06-30">
-      <button class="pb active" onclick="applyC()" style="padding:2px 8px;font-size:10px">Ok</button>
-    </div>
+  <div style="display:flex;align-items:center"><span class="logo">CI RP</span><h1>Gestão Acadêmica</h1></div>
+  <div class="ctrl-row"><span style="font-size:calc(11px * var(--fscale));color:rgba(255,255,255,.6)">Qui, 14 mai 2026</span></div>
+</div>
+<div class="subbar">
+  <div class="ctrl-g"><span class="ctrl-lbl">Unidade</span>
+    <select class="sel" id="sel-unid" onchange="setUnidade(this.value)">
+      <option value="todas">Ambas</option><option value="centro">Centro</option><option value="ribeirana">Ribeirânia</option>
+    </select>
+  </div>
+  <div class="sep"></div>
+  <div class="ctrl-g"><span class="ctrl-lbl">Tamanho</span>
+    <button class="pb sz active" onclick="setScale(1,this)">100%</button>
+    <button class="pb sz" onclick="setScale(1.25,this)">125%</button>
+    <button class="pb sz" onclick="setScale(1.5,this)">150%</button>
   </div>
 </div>
 
@@ -66,237 +71,141 @@ body{font-family:var(--font-sans);font-size:14px;color:var(--text-primary);backg
 </div>
 
 <div class="content">
-  <div class="tp active" id="tp-hoje">
-    <div class="krow">
-      <div class="kc"><div class="kc-acc" style="background:#1E3A5F"></div><div class="kl">Aulas hoje</div><div class="kv">22</div><div class="ks">8 manhã · 8 tarde · 6 noite</div></div>
-      <div class="kc"><div class="kc-acc" style="background:#0F6E56"></div><div class="kl">Professores ativos</div><div class="kv">9</div><div class="ks">de 10 no quadro</div></div>
-      <div class="kc"><div class="kc-acc" style="background:#A32D2D"></div><div class="kl">Substituição</div><div class="kv">1</div><div class="ks dn">Erik — BUS-01 14h</div></div>
-      <div class="kc"><div class="kc-acc" style="background:#BA7517"></div><div class="kl">Novos esta semana</div><div class="kv">6</div><div class="ks">primeira aula</div></div>
+<div class="tp active" id="tp-hoje">
+  <div class="krow" id="k-hoje"></div>
+  <div class="r2">
+    <div class="card"><div class="ct"><i class="ti ti-calendar-event" aria-hidden="true"></i>Aulas de hoje</div><div id="aulas-hoje"></div></div>
+    <div class="card"><div class="ct"><i class="ti ti-users" aria-hidden="true"></i>Professores</div><div id="profs-hoje"></div></div>
+  </div>
+</div>
+<div class="tp" id="tp-turmas">
+  <div class="krow" id="k-turmas"></div>
+  <div class="r2">
+    <div class="card"><div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i>Ocupação por nível</div><div style="position:relative;height:160px"><canvas id="oc-c" role="img" aria-label="Ocupação por nível"></canvas></div></div>
+    <div class="card"><div class="ct"><i class="ti ti-building" aria-hidden="true"></i>Por unidade e turno</div><div id="unid-turno"></div></div>
+  </div>
+  <div class="card"><div class="ct"><i class="ti ti-alert-circle" aria-hidden="true"></i>Turmas fora do ideal</div><table class="tbl"><thead><tr><th>Turma</th><th>Nível</th><th style="text-align:right">Alunos</th><th style="text-align:right">Cap.</th><th style="text-align:right">Ocup.</th><th>Status</th><th>Ação</th></tr></thead><tbody id="turmas-fora"></tbody></table></div>
+</div>
+<div class="tp" id="tp-professores">
+  <div class="krow" id="k-profs"></div>
+  <div class="card"><div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i>Aulas por semana por professor</div><div style="position:relative;height:230px"><canvas id="carga-c" role="img" aria-label="Carga por professor"></canvas></div></div>
+  <div class="r2">
+    <div class="card"><div class="ct"><i class="ti ti-certificate" aria-hidden="true"></i>Habilitações</div>
+      <div class="sr"><span>Sem incompatibilidade</span><span class="badge bg">0 casos</span></div>
+      <div class="sr"><span>Só YL (em desenvolvimento)</span><span style="font-size:calc(11px * var(--fscale));color:var(--text-secondary)">Beatriz, Judelyn, M. Laura</span></div>
+      <div class="sr"><span>Ampliação prevista</span><span style="font-size:calc(11px * var(--fscale));color:var(--text-secondary)">Beatriz → Adults (dez/26)</span></div>
     </div>
-    <div class="r2">
-      <div class="card"><div class="ct"><i class="ti ti-calendar-event" aria-hidden="true"></i>Aulas de hoje</div><div id="aulas-hoje"></div></div>
-      <div class="card"><div class="ct"><i class="ti ti-users" aria-hidden="true"></i>Professores hoje</div><div id="profs-hoje"></div></div>
+    <div class="card"><div class="ct"><i class="ti ti-alert-triangle" aria-hidden="true"></i>Alertas de carga</div>
+      <div style="padding:7px 10px;background:#FAEEDA;border-radius:8px;color:#633806;font-size:calc(12px * var(--fscale));margin-bottom:5px"><strong>Christiane</strong> — 18 aulas, próximo do limite</div>
+      <div style="padding:7px 10px;background:#E6F1FB;border-radius:8px;color:#0C447C;font-size:calc(12px * var(--fscale));margin-bottom:5px"><strong>Maria Laura</strong> — 6 aulas, pode absorver mais</div>
+      <div style="padding:7px 10px;background:#E1F5EE;border-radius:8px;color:#085041;font-size:calc(12px * var(--fscale))">Demais dentro da faixa ideal</div>
     </div>
   </div>
-
-  <div class="tp" id="tp-turmas">
-    <div class="krow">
-      <div class="kc"><div class="kc-acc" style="background:#1E3A5F"></div><div class="kl">Turmas ativas</div><div class="kv">58</div><div class="ks">Centro: 32 · Ribeirânia: 26</div></div>
-      <div class="kc"><div class="kc-acc" style="background:#0F6E56"></div><div class="kl">Média alunos/turma</div><div class="kv">8,4</div><div class="ks">ideal: 8–10</div></div>
-      <div class="kc"><div class="kc-acc" style="background:#BA7517"></div><div class="kl">Abaixo do ideal</div><div class="kv">7</div><div class="ks dn">12% das turmas</div></div>
-      <div class="kc"><div class="kc-acc" style="background:#A32D2D"></div><div class="kl">Acima da capacidade</div><div class="kv">2</div><div class="ks">lista de espera aberta</div></div>
-    </div>
-    <div class="r2">
-      <div class="card"><div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i>Ocupação média por nível</div><div style="position:relative;width:100%;height:160px"><canvas id="oc-c" role="img" aria-label="Ocupação por nível"></canvas></div></div>
-      <div class="card"><div class="ct"><i class="ti ti-building" aria-hidden="true"></i>Por unidade e turno</div><div id="unid-turno"></div></div>
-    </div>
-    <div class="card">
-      <div class="ct"><i class="ti ti-alert-circle" aria-hidden="true"></i>Turmas fora do ideal</div>
-      <table class="tbl"><thead><tr><th>Turma</th><th>Nível</th><th style="text-align:right">Alunos</th><th style="text-align:right">Cap.</th><th style="text-align:right">Ocup.</th><th>Status</th><th>Ação</th></tr></thead><tbody id="turmas-fora"></tbody></table>
-      <div style="display:flex;gap:8px;margin-top:10px;font-size:11px">
-        <span style="display:flex;align-items:center;gap:4px;color:var(--text-secondary)"><span style="width:10px;height:10px;border-radius:2px;background:#E1F5EE;display:inline-block"></span>Verde: 70–100%</span>
-        <span style="display:flex;align-items:center;gap:4px;color:var(--text-secondary)"><span style="width:10px;height:10px;border-radius:2px;background:#FAEEDA;display:inline-block"></span>Amarelo: 50–69%</span>
-        <span style="display:flex;align-items:center;gap:4px;color:var(--text-secondary)"><span style="width:10px;height:10px;border-radius:2px;background:#FCEBEB;display:inline-block"></span>Vermelho: abaixo de 50%</span>
+</div>
+<div class="tp" id="tp-capacidade">
+  <div class="krow" id="k-cap"></div>
+  <div class="card"><div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i>Capacidade vs alunos vs lista de espera</div><div style="position:relative;height:200px"><canvas id="cap-c" role="img" aria-label="Capacidade e ocupação por nível"></canvas></div><div style="display:flex;gap:12px;margin-top:8px"><span style="display:flex;align-items:center;gap:4px;font-size:calc(10px * var(--fscale));color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:rgba(29,95,173,0.35);display:inline-block"></span>Capacidade</span><span style="display:flex;align-items:center;gap:4px;font-size:calc(10px * var(--fscale));color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#0F6E56;display:inline-block"></span>Ativos</span><span style="display:flex;align-items:center;gap:4px;font-size:calc(10px * var(--fscale));color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#C31C21;display:inline-block"></span>Lista de espera</span></div></div>
+  <div class="r2">
+    <div class="card"><div class="ct"><i class="ti ti-list" aria-hidden="true"></i>Lista de espera por horário</div><div id="lista-espera"></div></div>
+    <div class="card"><div class="ct"><i class="ti ti-info-circle" aria-hidden="true"></i>Critério de ocupação ideal</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="padding:7px 10px;background:#E1F5EE;border-radius:8px;color:#085041;font-size:calc(12px * var(--fscale))"><strong>Verde:</strong> 70–100%</div>
+        <div style="padding:7px 10px;background:#FAEEDA;border-radius:8px;color:#633806;font-size:calc(12px * var(--fscale))"><strong>Amarelo:</strong> 50–69% — avaliar fusão</div>
+        <div style="padding:7px 10px;background:#FCEBEB;border-radius:8px;color:#791F1F;font-size:calc(12px * var(--fscale))"><strong>Vermelho:</strong> abaixo de 50% — risco</div>
       </div>
     </div>
   </div>
-
-  <div class="tp" id="tp-professores">
-    <div class="krow">
-      <div class="kc"><div class="kc-acc" style="background:#1E3A5F"></div><div class="kl">Professores ativos</div><div class="kv">10</div><div class="ks">3 em desenvolvimento</div></div>
-      <div class="kc"><div class="kc-acc" style="background:#0F6E56"></div><div class="kl">Carga média</div><div class="kv">11,9</div><div class="ks">aulas/semana</div></div>
-      <div class="kc"><div class="kc-acc" style="background:#BA7517"></div><div class="kl">Maior carga</div><div class="kv">Christiane</div><div class="ks">18 aulas/semana</div></div>
-      <div class="kc"><div class="kc-acc" style="background:#0F6E56"></div><div class="kl">Incompatibilidades</div><div class="kv">0</div><div class="ks up">todos habilitados</div></div>
-    </div>
-    <div class="card"><div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i>Aulas por semana por professor</div><div style="position:relative;height:230px"><canvas id="carga-c" role="img" aria-label="Aulas por professor"></canvas></div></div>
-    <div class="r2">
-      <div class="card"><div class="ct"><i class="ti ti-certificate" aria-hidden="true"></i>Habilitações</div>
-        <div class="sr"><span>Sem incompatibilidade</span><span class="badge bg">0 casos</span></div>
-        <div class="sr"><span>Só YL (em desenvolvimento)</span><span class="badge ba">Beatriz, Judelyn, M. Laura</span></div>
-        <div class="sr"><span>Ampliação prevista</span><span style="font-size:11px;color:var(--text-secondary)">Beatriz → Adults (dez/26)</span></div>
-      </div>
-      <div class="card"><div class="ct"><i class="ti ti-alert-triangle" aria-hidden="true"></i>Alertas de carga</div>
-        <div style="padding:7px 10px;background:#FAEEDA;border-radius:8px;color:#633806;font-size:12px;margin-bottom:5px"><strong>Christiane</strong> — 18 aulas, próximo do limite (20)</div>
-        <div style="padding:7px 10px;background:#E6F1FB;border-radius:8px;color:#0C447C;font-size:12px;margin-bottom:5px"><strong>Maria Laura</strong> — 6 aulas, pode absorver mais no próximo ciclo</div>
-        <div style="padding:7px 10px;background:#E1F5EE;border-radius:8px;color:#085041;font-size:12px">Demais dentro da faixa ideal (10–16 aulas)</div>
-      </div>
-    </div>
+</div>
+<div class="tp" id="tp-projecoes">
+  <div class="krow" id="k-proj"></div>
+  <div class="r2">
+    <div class="card"><div class="ct"><i class="ti ti-trending-up" aria-hidden="true"></i>Projeção — próximo semestre</div><div style="position:relative;height:180px"><canvas id="proj-c" role="img" aria-label="Projeção de crescimento"></canvas></div></div>
+    <div class="card"><div class="ct"><i class="ti ti-plus" aria-hidden="true"></i>Abertura recomendada</div><div id="abertura"></div></div>
   </div>
-
-  <div class="tp" id="tp-capacidade">
-    <div class="krow">
-      <div class="kc"><div class="kc-acc" style="background:#1E3A5F"></div><div class="kl">Capacidade instalada</div><div class="kv">580</div><div class="ks">58 turmas × 10 alunos</div></div>
-      <div class="kc"><div class="kc-acc" style="background:#0F6E56"></div><div class="kl">Alunos ativos</div><div class="kv">487</div><div class="ks">83,9% de ocupação</div></div>
-      <div class="kc"><div class="kc-acc" style="background:#BA7517"></div><div class="kl">Vagas disponíveis</div><div class="kv">93</div><div class="ks">distribuídas por nível</div></div>
-      <div class="kc"><div class="kc-acc" style="background:#A32D2D"></div><div class="kl">Lista de espera</div><div class="kv">17</div><div class="ks">aguardando vaga</div></div>
-    </div>
-    <div class="card"><div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i>Capacidade vs alunos vs lista de espera</div><div style="position:relative;height:200px"><canvas id="cap-c" role="img" aria-label="Capacidade e ocupação por nível"></canvas></div><div style="display:flex;gap:12px;margin-top:8px"><span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:rgba(29,95,173,0.35);display:inline-block"></span>Capacidade</span><span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#0F6E56;display:inline-block"></span>Ativos</span><span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#C31C21;display:inline-block"></span>Lista de espera</span></div></div>
-    <div class="r2">
-      <div class="card"><div class="ct"><i class="ti ti-list" aria-hidden="true"></i>Lista de espera por horário</div><div id="lista-espera"></div></div>
-      <div class="card"><div class="ct"><i class="ti ti-info-circle" aria-hidden="true"></i>Critério de ocupação ideal</div>
-        <div style="display:flex;flex-direction:column;gap:6px;font-size:12px">
-          <div style="padding:7px 10px;background:#E1F5EE;border-radius:8px;color:#085041"><strong>Verde:</strong> 70–100% da capacidade</div>
-          <div style="padding:7px 10px;background:#FAEEDA;border-radius:8px;color:#633806"><strong>Amarelo:</strong> 50–69% — avaliar fusão de turmas</div>
-          <div style="padding:7px 10px;background:#FCEBEB;border-radius:8px;color:#791F1F"><strong>Vermelho:</strong> abaixo de 50% — risco de inviabilidade</div>
-        </div>
-      </div>
-    </div>
+  <div class="card"><div class="ct"><i class="ti ti-certificate" aria-hidden="true"></i>Treinamentos pendentes</div>
+    <div class="sr"><div><div style="font-size:calc(12px * var(--fscale));font-weight:500">Beatriz — Ampliação para Adults</div><div style="font-size:calc(10px * var(--fscale));color:var(--text-secondary)">Prazo: Dez/2026</div></div><span class="badge bg">programado</span></div>
+    <div class="sr"><div><div style="font-size:calc(12px * var(--fscale));font-weight:500">Maria Laura — Expansão para Teenagers</div><div style="font-size:calc(10px * var(--fscale));color:var(--text-secondary)">Prazo: Mar/2027</div></div><span class="badge bb">planejado</span></div>
+    <div class="sr"><div><div style="font-size:calc(12px * var(--fscale));font-weight:500">Judelyn — Certificação Cambridge TKT</div><div style="font-size:calc(10px * var(--fscale));color:var(--text-secondary)">Prazo: Out/2026</div></div><span class="badge bg">programado</span></div>
   </div>
-
-  <div class="tp" id="tp-projecoes">
-    <div class="krow">
-      <div class="kc"><div class="kc-acc" style="background:#0F6E56"></div><div class="kl">Projeção próx. sem.</div><div class="kv">524</div><div class="ks up">+37 alunos (+7,6%)</div></div>
-      <div class="kc"><div class="kc-acc" style="background:#BA7517"></div><div class="kl">Novas turmas</div><div class="kv">4</div><div class="ks">para absorver crescimento</div></div>
-      <div class="kc"><div class="kc-acc" style="background:#BA7517"></div><div class="kl">Contratação</div><div class="kv">+1</div><div class="ks">professor recomendado</div></div>
-      <div class="kc"><div class="kc-acc" style="background:#1E3A5F"></div><div class="kl">Treinamentos</div><div class="kv">3</div><div class="ks">pendentes no ciclo</div></div>
-    </div>
-    <div class="r2">
-      <div class="card"><div class="ct"><i class="ti ti-trending-up" aria-hidden="true"></i>Projeção de alunos — próximo semestre</div><div style="position:relative;height:180px"><canvas id="proj-c" role="img" aria-label="Projeção de crescimento"></canvas></div><div style="display:flex;gap:12px;margin-top:8px"><span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#1E3A5F;display:inline-block"></span>Base</span><span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#0F6E56;display:inline-block"></span>Otimista</span></div></div>
-      <div class="card"><div class="ct"><i class="ti ti-plus" aria-hidden="true"></i>Abertura de turmas recomendada</div><div id="abertura-turmas"></div></div>
-    </div>
-    <div class="card"><div class="ct"><i class="ti ti-certificate" aria-hidden="true"></i>Treinamentos pendentes — próximo ciclo</div>
-      <div class="sr"><div><div style="font-size:12px;font-weight:500">Beatriz — Ampliação para Adults</div><div style="font-size:10px;color:var(--text-secondary)">Prazo: Dez/2026</div></div><span class="badge bg">programado</span></div>
-      <div class="sr"><div><div style="font-size:12px;font-weight:500">Maria Laura — Expansão para Teenagers</div><div style="font-size:10px;color:var(--text-secondary)">Prazo: Mar/2027</div></div><span class="badge bb">planejado</span></div>
-      <div class="sr"><div><div style="font-size:12px;font-weight:500">Judelyn — Certificação Cambridge TKT</div><div style="font-size:10px;color:var(--text-secondary)">Prazo: Out/2026</div></div><span class="badge bg">programado</span></div>
-    </div>
-  </div>
+</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-var charts = {};
+var UF={todas:1,centro:0.58,ribeirana:0.42};
+var curUnit='todas',curTab='hoje';
+var charts={};
 function dc(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
+function sc(n){return Math.round(n*UF[curUnit]);}
+function kH(k){return k.map(function(i){return '<div class="kc"><div class="kc-acc" style="background:'+i.t+'"></div><div class="kl">'+i.l+'</div><div class="kv">'+i.v+'</div><div class="ks"><span class="'+(i.up===true?'up':i.up===false?'dn':'')+'">'+(i.s||'')+'</span></div></div>';}).join('');}
 
-function setPer(p,btn){
-  if(p==='custom'){document.getElementById('cr').classList.toggle('show');document.querySelectorAll('.pb').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');return;}
-  document.getElementById('cr').classList.remove('show');
-  document.querySelectorAll('.pb').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');
-}
-function applyC(){
-  document.getElementById('cr').classList.remove('show');
-  document.querySelectorAll('.pb').forEach(function(b){b.classList.remove('active');});
-  document.getElementById('btn-custom').classList.add('active');
-}
-function goTab(tab,el){
-  document.querySelectorAll('.ni').forEach(function(n){n.classList.remove('active');});el.classList.add('active');
-  document.querySelectorAll('.tp').forEach(function(p){p.classList.remove('active');});
-  document.getElementById('tp-'+tab).classList.add('active');
-  if(tab==='turmas') renderTurmas();
-  else if(tab==='professores') renderProfessores();
-  else if(tab==='capacidade') renderCapacidade();
-  else if(tab==='projecoes') renderProjecoes();
-}
+function setScale(s,btn){document.documentElement.style.setProperty('--fscale',s);document.querySelectorAll('.sz').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');}
+function setUnidade(u){curUnit=u;if(curTab==='hoje')renderHoje();else if(curTab==='turmas')renderTurmas();else if(curTab==='capacidade')renderCapacidade();else if(curTab==='projecoes')renderProjecoes();}
+
+function goTab(tab,el){curTab=tab;document.querySelectorAll('.ni').forEach(function(n){n.classList.remove('active');});el.classList.add('active');document.querySelectorAll('.tp').forEach(function(p){p.classList.remove('active');});document.getElementById('tp-'+tab).classList.add('active');if(tab==='hoje')renderHoje();else if(tab==='turmas')renderTurmas();else if(tab==='professores')renderProfessores();else if(tab==='capacidade')renderCapacidade();else if(tab==='projecoes')renderProjecoes();}
+
+var AULAS_C=[
+  {hr:'08:00',t:'YL-01',p:'Aline',al:9,alert:false,unid:'centro'},
+  {hr:'09:30',t:'TEN-01',p:'Marcelo',al:10,alert:false,unid:'centro'},
+  {hr:'10:00',t:'ADU-01',p:'Christiane',al:8,alert:false,unid:'centro'},
+  {hr:'14:00',t:'BUS-01',p:'Erik',al:7,alert:true,unid:'centro'},
+  {hr:'14:00',t:'TEN-04',p:'Andy',al:9,alert:false,unid:'centro'},
+  {hr:'19:00',t:'ADU-06',p:'Fábio M.',al:7,alert:false,unid:'centro'},
+];
+var AULAS_R=[
+  {hr:'08:00',t:'YL-02',p:'Beatriz',al:7,alert:false,unid:'ribeirana'},
+  {hr:'09:30',t:'TEN-03',p:'Andy',al:8,alert:false,unid:'ribeirana'},
+  {hr:'14:00',t:'ADU-04',p:'Monica',al:8,alert:false,unid:'ribeirana'},
+  {hr:'15:30',t:'ADU-03',p:'Monica',al:8,alert:false,unid:'ribeirana'},
+  {hr:'19:00',t:'ADU-07',p:'Judelyn',al:6,alert:false,unid:'ribeirana'},
+];
 
 function renderHoje(){
-  var aulas = [
-    {hr:'08:00',turma:'YL-01',prof:'Aline',al:9,alert:false},
-    {hr:'08:00',turma:'YL-02',prof:'Beatriz',al:7,alert:false},
-    {hr:'09:30',turma:'TEN-01',prof:'Marcelo',al:10,alert:false},
-    {hr:'10:00',turma:'ADU-01',prof:'Christiane',al:8,alert:false},
-    {hr:'14:00',turma:'BUS-01',prof:'Erik',al:7,alert:true},
-    {hr:'14:00',turma:'TEN-04',prof:'Andy',al:9,alert:false},
-    {hr:'15:30',turma:'ADU-03',prof:'Monica',al:8,alert:false},
-    {hr:'19:00',turma:'ADU-06',prof:'Fábio M.',al:7,alert:false},
-  ];
-  document.getElementById('aulas-hoje').innerHTML = aulas.map(function(a){
-    var bg = a.alert ? 'background:#FCEBEB' : '';
-    var c  = a.alert ? 'color:#A32D2D' : 'color:var(--text-secondary)';
-    var note = a.alert ? '<span style="font-size:10px;font-weight:500;color:#A32D2D;margin-left:auto">⚠ Substituição</span>' : '<span style="font-size:10px;color:var(--text-muted);margin-left:auto">'+a.al+' alunos</span>';
-    return '<div class="aula-item" style="'+bg+'"><span style="font-size:11px;font-weight:500;min-width:38px;'+c+'">'+a.hr+'</span><span style="font-size:12px;font-weight:500;min-width:54px;'+c+'">'+a.turma+'</span><span style="font-size:11px;flex:1;'+c+'">'+a.prof+'</span>'+note+'</div>';
-  }).join('');
-
-  var profs = [
-    {n:'Aline',st:'presente',a:2},{n:'Beatriz',st:'presente',a:1},{n:'Marcelo',st:'presente',a:2},
-    {n:'Christiane',st:'presente',a:1},{n:'Erik',st:'ausente',a:2},{n:'Andy',st:'presente',a:1},
-    {n:'Monica',st:'presente',a:1},{n:'Fábio M.',st:'presente',a:1},{n:'Judelyn',st:'presente',a:1},
-  ];
-  var profHtml = profs.map(function(p){
-    var isAus = p.st==='ausente';
-    var dot = '<div style="width:7px;height:7px;border-radius:50%;background:'+(isAus?'#E24B4A':'#1D9E75')+'"></div>';
-    var name = '<span style="flex:1;font-size:12px;'+(isAus?'color:#A32D2D;font-weight:500':'')+'">'+p.n+'</span>';
-    var badge = '<span class="badge '+(isAus?'br':'bg')+'">'+p.st+'</span>';
-    return '<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:.5px solid var(--border)">'+dot+name+'<span style="font-size:10px;color:var(--text-muted)">'+p.a+' aula(s)</span>'+badge+'</div>';
-  }).join('');
-  var novos = '<div style="margin-top:12px;padding-top:10px;border-top:.5px solid var(--border)"><div style="font-size:11px;font-weight:500;margin-bottom:6px">Novos alunos esta semana</div>'
-    + '<div style="font-size:11px;color:var(--text-secondary);display:flex;flex-direction:column;gap:4px">'
-    + '<span>Thiago Nascimento — YL-03 / Aline (Seg)</span>'
-    + '<span>Isabela Couto — TEN-06 / Andy (Seg)</span>'
-    + '<span>Rafael Borges — ADU-05 / Monica (Ter)</span>'
-    + '<span>Mariana Luz — BUS-02 / Erik (Qua)</span>'
-    + '<span>Felipe Duarte — YL-05 / Beatriz (Qui)</span>'
-    + '<span>Carla Moreira — TEN-02 / Marcelo (Sex)</span>'
-    + '</div></div>';
-  document.getElementById('profs-hoje').innerHTML = profHtml + novos;
+  var unidFilter=curUnit;
+  var aulas=unidFilter==='todas'?AULAS_C.concat(AULAS_R):unidFilter==='centro'?AULAS_C:AULAS_R;
+  var subs=aulas.filter(function(a){return a.alert;}).length;
+  var novos=sc(6);
+  document.getElementById('k-hoje').innerHTML=kH([{l:'Aulas hoje',v:''+aulas.length,s:'nesta unidade',t:'#1E3A5F',up:null},{l:'Professores ativos',v:''+[...new Set(aulas.map(function(a){return a.p;}))].length,s:'em aula',t:'#0F6E56',up:null},{l:'Substituição',v:''+subs,s:subs>0?'BUS-01 14h':'nenhuma hoje',t:subs>0?'#A32D2D':'#0F6E56',up:subs===0},{l:'Novos esta semana',v:''+novos,s:'primeira aula',t:'#BA7517',up:null}]);
+  document.getElementById('aulas-hoje').innerHTML=aulas.map(function(a){var bg=a.alert?'background:#FCEBEB':'';var c=a.alert?'color:#A32D2D':'color:var(--text-secondary)';return '<div class="ai" style="'+bg+'"><span style="font-size:calc(11px * var(--fscale));font-weight:500;min-width:38px;'+c+'">'+a.hr+'</span><span style="font-size:calc(12px * var(--fscale));font-weight:500;min-width:54px;'+c+'">'+a.t+'</span><span style="font-size:calc(11px * var(--fscale));flex:1;'+c+'">'+a.p+'</span>'+(a.alert?'<span style="font-size:calc(10px * var(--fscale));font-weight:500;color:#A32D2D;margin-left:auto">⚠ Substituição</span>':'<span style="font-size:calc(10px * var(--fscale));color:var(--text-muted);margin-left:auto">'+a.al+' alunos</span>')+'</div>';}).join('');
+  var profs=[{n:'Aline',st:'p',a:2,unid:'centro'},{n:'Beatriz',st:'p',a:1,unid:'ribeirana'},{n:'Marcelo',st:'p',a:2,unid:'centro'},{n:'Christiane',st:'p',a:1,unid:'centro'},{n:'Erik',st:'a',a:2,unid:'centro'},{n:'Andy',st:'p',a:1,unid:'ambas'},{n:'Monica',st:'p',a:1,unid:'ribeirana'},{n:'Fábio M.',st:'p',a:1,unid:'centro'},{n:'Judelyn',st:'p',a:1,unid:'ribeirana'}];
+  var filtP=profs.filter(function(p){return unidFilter==='todas'||(p.unid==='ambas'||p.unid===unidFilter);});
+  document.getElementById('profs-hoje').innerHTML=filtP.map(function(p){var isA=p.st==='a';return '<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:.5px solid var(--border)"><div style="width:7px;height:7px;border-radius:50%;background:'+(isA?'#E24B4A':'#1D9E75')+'"></div><span style="flex:1;font-size:calc(12px * var(--fscale));'+(isA?'color:#A32D2D;font-weight:500':'')+'">'+p.n+'</span><span style="font-size:calc(10px * var(--fscale));color:var(--text-muted)">'+p.a+' aula(s)</span><span class="badge '+(isA?'br':'bg')+'">'+( isA?'ausente':'presente')+'</span></div>';}).join('');
 }
 
 function renderTurmas(){
+  var f=UF[curUnit];
+  var turm=curUnit==='todas'?58:curUnit==='centro'?32:26;
+  var abaixo=curUnit==='todas'?7:Math.round(7*f);
   dc('oc-c');
-  charts['oc-c'] = new Chart(document.getElementById('oc-c'),{
-    type:'bar',
-    data:{labels:['YL','Teenagers','Adults','Business'],datasets:[{data:[78,84,88,92],backgroundColor:['#378ADD','#0F6E56','#BA7517','#993C1D'],borderRadius:4}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#888',callback:function(v){return v+'%';}},grid:{color:'rgba(128,128,128,0.08)'},max:100}}}
-  });
-  var linhas = [['Centro','Manhã',12],['Centro','Tarde',11],['Centro','Noite',9],['Ribeirânia','Manhã',8],['Ribeirânia','Tarde',10],['Ribeirânia','Noite',8]];
-  document.getElementById('unid-turno').innerHTML = linhas.map(function(r){
-    return '<div class="sr"><span style="color:var(--text-secondary)">'+r[0]+' — '+r[1]+'</span><span style="font-weight:500">'+r[2]+' turmas</span></div>';
-  }).join('');
-  var tFora = [
-    {t:'YL-06',n:'YL',al:4,cap:10,p:40,cl:'br',st:'Abaixo ideal',ac:'Fusão com YL-07'},
-    {t:'BUS-01',n:'Business',al:11,cap:8,p:138,cl:'br',st:'Acima da cap.',ac:'Abrir BUS-03'},
-    {t:'TEN-08',n:'Teenagers',al:5,cap:10,p:50,cl:'ba',st:'Monitorar',ac:'Avaliar rematrícula'},
-    {t:'ADU-07',n:'Adults',al:4,cap:10,p:40,cl:'br',st:'Abaixo ideal',ac:'Fusão com ADU-08'},
-  ];
-  document.getElementById('turmas-fora').innerHTML = tFora.map(function(r){
-    return '<tr><td style="font-weight:500">'+r.t+'</td><td>'+r.n+'</td><td style="text-align:right">'+r.al+'</td><td style="text-align:right">'+r.cap+'</td><td style="text-align:right"><span class="badge '+r.cl+'">'+r.p+'%</span></td><td><span class="badge '+r.cl+'">'+r.st+'</span></td><td style="font-size:11px;color:var(--text-secondary)">'+r.ac+'</td></tr>';
-  }).join('');
+  charts['oc-c']=new Chart(document.getElementById('oc-c'),{type:'bar',data:{labels:['YL','Teenagers','Adults','Business'],datasets:[{data:[78,84,88,92],backgroundColor:['#378ADD','#0F6E56','#BA7517','#993C1D'],borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:9},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:9},color:'#888',callback:function(v){return v+'%';}},grid:{color:'rgba(128,128,128,0.08)'},max:100}}}});
+  document.getElementById('k-turmas').innerHTML=kH([{l:'Turmas ativas',v:''+turm,s:'nesta unidade',t:'#1E3A5F',up:null},{l:'Média alunos/turma',v:'8,4',s:'ideal: 8–10',t:'#0F6E56',up:null},{l:'Abaixo do ideal',v:''+abaixo,s:Math.round(abaixo/turm*100)+'% das turmas',t:'#BA7517',up:false},{l:'Acima da capacidade',v:''+sc(2),s:'lista de espera',t:'#A32D2D',up:null}]);
+  var linhas=curUnit==='todas'?[['Centro','Manhã',12],['Centro','Tarde',11],['Centro','Noite',9],['Ribeirânia','Manhã',8],['Ribeirânia','Tarde',10],['Ribeirânia','Noite',8]]:curUnit==='centro'?[['Centro','Manhã',12],['Centro','Tarde',11],['Centro','Noite',9]]:[['Ribeirânia','Manhã',8],['Ribeirânia','Tarde',10],['Ribeirânia','Noite',8]];
+  document.getElementById('unid-turno').innerHTML=linhas.map(function(r){return '<div class="sr"><span style="color:var(--text-secondary)">'+r[0]+' — '+r[1]+'</span><span style="font-weight:500">'+r[2]+' turmas</span></div>';}).join('');
+  var tFora=[{t:'YL-06',n:'YL',al:4,cap:10,p:40,cl:'br',st:'Abaixo ideal',ac:'Fusão com YL-07'},{t:'BUS-01',n:'Business',al:11,cap:8,p:138,cl:'br',st:'Acima da cap.',ac:'Abrir BUS-03'},{t:'TEN-08',n:'Teenagers',al:5,cap:10,p:50,cl:'ba',st:'Monitorar',ac:'Avaliar rematrícula'},{t:'ADU-07',n:'Adults',al:4,cap:10,p:40,cl:'br',st:'Abaixo ideal',ac:'Fusão com ADU-08'}];
+  var tfShow=curUnit==='todas'?tFora:tFora.filter(function(t){return curUnit==='centro'?['YL-06','BUS-01','TEN-08'].includes(t.t):['ADU-07'].includes(t.t);});
+  document.getElementById('turmas-fora').innerHTML=tfShow.map(function(r){return '<tr><td style="font-weight:500">'+r.t+'</td><td>'+r.n+'</td><td style="text-align:right">'+Math.round(r.al*UF[curUnit])+'</td><td style="text-align:right">'+r.cap+'</td><td style="text-align:right"><span class="badge '+r.cl+'">'+r.p+'%</span></td><td><span class="badge '+r.cl+'">'+r.st+'</span></td><td style="font-size:calc(11px * var(--fscale));color:var(--text-secondary)">'+r.ac+'</td></tr>';}).join('');
 }
 
 function renderProfessores(){
   dc('carga-c');
-  charts['carga-c'] = new Chart(document.getElementById('carga-c'),{
-    type:'bar',indexAxis:'y',
-    data:{labels:['Christiane','Marcelo','Andy','Aline','Erik','Monica','Fábio M.','Beatriz','Judelyn','M. Laura'],
-      datasets:[{data:[18,16,15,14,13,12,10,8,7,6],backgroundColor:['#BA7517','#0F6E56','#0F6E56','#0F6E56','#0F6E56','#0F6E56','#0F6E56','#1D5FAD','#1D5FAD','#1D5FAD'],borderRadius:3}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10},color:'#888'},grid:{color:'rgba(128,128,128,0.08)'}},y:{ticks:{font:{size:10},color:'#888'},grid:{display:false}}}}
-  });
+  charts['carga-c']=new Chart(document.getElementById('carga-c'),{type:'bar',indexAxis:'y',data:{labels:['Christiane','Marcelo','Andy','Aline','Erik','Monica','Fábio M.','Beatriz','Judelyn','M. Laura'],datasets:[{data:[18,16,15,14,13,12,10,8,7,6],backgroundColor:['#BA7517','#0F6E56','#0F6E56','#0F6E56','#0F6E56','#0F6E56','#0F6E56','#1D5FAD','#1D5FAD','#1D5FAD'],borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:9},color:'#888'},grid:{color:'rgba(128,128,128,0.08)'}},y:{ticks:{font:{size:9},color:'#888'},grid:{display:false}}}}});
+  document.getElementById('k-profs').innerHTML=kH([{l:'Professores ativos',v:'10',s:'no quadro geral',t:'#1E3A5F',up:null},{l:'Carga média',v:'11,9',s:'aulas/semana',t:'#0F6E56',up:null},{l:'Maior carga',v:'Christiane',s:'18 aulas/semana',t:'#BA7517',up:null},{l:'Incompatibilidades',v:'0',s:'todos habilitados',t:'#0F6E56',up:true}]);
 }
 
 function renderCapacidade(){
+  var f=UF[curUnit];
   dc('cap-c');
-  charts['cap-c'] = new Chart(document.getElementById('cap-c'),{
-    type:'bar',
-    data:{labels:['YL','Teenagers','Adults','Business'],datasets:[
-      {label:'Capacidade',data:[160,180,160,80],backgroundColor:'rgba(29,95,173,0.3)',borderRadius:3},
-      {label:'Ativos',data:[142,168,131,46],backgroundColor:'#0F6E56',borderRadius:3},
-      {label:'Espera',data:[0,4,8,5],backgroundColor:'#C31C21',borderRadius:3}
-    ]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:10},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#888'},grid:{color:'rgba(128,128,128,0.08)'}}}}
-  });
-  var esp = [['Adults — Noite',5],['Teenagers — Tarde',4],['Business — Tarde',4],['Adults — Tarde',3],['Teenagers — Noite',1]];
-  document.getElementById('lista-espera').innerHTML = esp.map(function(r){
-    return '<div class="sr"><span>'+r[0]+'</span><span style="font-weight:500;color:#A32D2D">'+r[1]+' em espera</span></div>';
-  }).join('');
+  charts['cap-c']=new Chart(document.getElementById('cap-c'),{type:'bar',data:{labels:['YL','Teenagers','Adults','Business'],datasets:[{label:'Capacidade',data:[160,180,160,80].map(function(v){return Math.round(v*f);}),backgroundColor:'rgba(29,95,173,0.3)',borderRadius:3},{label:'Ativos',data:[142,168,131,46].map(function(v){return Math.round(v*f);}),backgroundColor:'#0F6E56',borderRadius:3},{label:'Espera',data:[0,4,8,5].map(function(v){return Math.round(v*f);}),backgroundColor:'#C31C21',borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:9},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:9},color:'#888'},grid:{color:'rgba(128,128,128,0.08)'}}}}});
+  document.getElementById('k-cap').innerHTML=kH([{l:'Capacidade instalada',v:''+sc(580),s:sc(58)+' turmas × 10 alunos',t:'#1E3A5F',up:null},{l:'Alunos ativos',v:''+sc(487),s:'83,9% de ocupação',t:'#0F6E56',up:null},{l:'Vagas disponíveis',v:''+sc(93),s:'por nível',t:'#BA7517',up:null},{l:'Lista de espera',v:''+sc(17),s:'aguardando vaga',t:'#A32D2D',up:null}]);
+  document.getElementById('lista-espera').innerHTML=[['Adults — Noite',5],['Teenagers — Tarde',4],['Business — Tarde',4],['Adults — Tarde',3],['Teenagers — Noite',1]].map(function(r){return '<div class="sr"><span>'+r[0]+'</span><span style="font-weight:500;color:#A32D2D">'+sc(r[1])+' em espera</span></div>';}).join('');
 }
 
 function renderProjecoes(){
+  var f=UF[curUnit];
   dc('proj-c');
-  charts['proj-c'] = new Chart(document.getElementById('proj-c'),{
-    type:'line',
-    data:{labels:['Mai','Jun','Jul','Ago','Set','Out'],datasets:[
-      {label:'Base',data:[487,495,504,512,518,524],borderColor:'#1E3A5F',backgroundColor:'rgba(30,58,95,0.06)',fill:true,tension:0.3,pointRadius:3,borderWidth:2},
-      {label:'Otimista',data:[487,501,510,518,521,531],borderColor:'#0F6E56',borderDash:[5,3],borderWidth:1.5,pointRadius:3,fill:false,tension:0.3}
-    ]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:10},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:10},color:'#888'},grid:{color:'rgba(128,128,128,0.08)'},min:470}}}
-  });
-  var aberturas = [
-    {slot:'Adults — Noite',esp:'Espera: 5 alunos',pri:'br',label:'Alta prioridade'},
-    {slot:'Teenagers — Tarde',esp:'Espera: 4 alunos',pri:'br',label:'Alta prioridade'},
-    {slot:'Business — Tarde',esp:'Espera: 4 alunos',pri:'ba',label:'Média prioridade'},
-    {slot:'Adults — Tarde',esp:'Espera: 3 alunos',pri:'ba',label:'Média prioridade'},
-  ];
-  document.getElementById('abertura-turmas').innerHTML = aberturas.map(function(a){
-    return '<div class="sr"><div><div style="font-size:12px;font-weight:500">'+a.slot+'</div><div style="font-size:10px;color:var(--text-secondary)">'+a.esp+'</div></div><span class="badge '+a.pri+'">'+a.label+'</span></div>';
-  }).join('');
+  charts['proj-c']=new Chart(document.getElementById('proj-c'),{type:'line',data:{labels:['Mai','Jun','Jul','Ago','Set','Out'],datasets:[{label:'Base',data:[487,495,504,512,518,524].map(function(v){return Math.round(v*f);}),borderColor:'#1E3A5F',backgroundColor:'rgba(30,58,95,0.06)',fill:true,tension:0.3,pointRadius:3,borderWidth:2},{label:'Otimista',data:[487,501,510,518,521,531].map(function(v){return Math.round(v*f);}),borderColor:'#0F6E56',borderDash:[5,3],borderWidth:1.5,pointRadius:3,fill:false,tension:0.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:9},color:'#888'},grid:{display:false}},y:{ticks:{font:{size:9},color:'#888'},grid:{color:'rgba(128,128,128,0.08)'},min:Math.round(270*f)}}}});
+  document.getElementById('k-proj').innerHTML=kH([{l:'Projeção próx. sem.',v:''+sc(524),s:'+'+sc(37)+' alunos (+7,6%)',t:'#0F6E56',up:true},{l:'Novas turmas',v:''+sc(4),s:'para absorver crescimento',t:'#BA7517',up:null},{l:'Contratação',v:'+'+sc(1),s:'professor recomendado',t:'#BA7517',up:null},{l:'Treinamentos',v:'3',s:'pendentes no ciclo',t:'#1E3A5F',up:null}]);
+  document.getElementById('abertura').innerHTML=[{slot:'Adults — Noite',esp:8,p:'br'},{slot:'Teenagers — Tarde',esp:4,p:'br'},{slot:'Business — Tarde',esp:4,p:'ba'},{slot:'Adults — Tarde',esp:3,p:'ba'}].map(function(a){return '<div class="sr"><div><div style="font-size:calc(12px * var(--fscale));font-weight:500">'+a.slot+'</div><div style="font-size:calc(10px * var(--fscale));color:var(--text-secondary)">'+sc(a.esp)+' em lista de espera</div></div><span class="badge '+(a.p==='br'?'br':'ba')+'">'+( a.p==='br'?'Alta prioridade':'Média prioridade')+'</span></div>';}).join('');
 }
 
 renderHoje();
