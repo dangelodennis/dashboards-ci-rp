@@ -1,78 +1,98 @@
 
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap">
 <style>
+:root{--fscale:1}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--font-sans);font-size:14px;color:var(--text-primary);background:var(--surface-0)}
-.topbar{background:#1E3A5F;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.logo{background:rgba(255,255,255,0.15);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:600;color:#fff;letter-spacing:.05em}
-.topbar-title{font-size:14px;font-weight:500;color:#fff;margin-left:10px}
-.period-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.pb{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:4px 10px;font-size:11px;color:#fff;cursor:pointer;transition:background .15s}
-.pb.active,.pb:hover{background:rgba(255,255,255,0.25);border-color:rgba(255,255,255,0.4)}
-.custom-range{display:none;align-items:center;gap:5px;background:rgba(255,255,255,0.1);border-radius:6px;padding:3px 8px}
-.custom-range.show{display:flex}
-.custom-range input{background:transparent;border:none;color:#fff;font-size:11px;outline:none;width:88px;cursor:pointer}
-.custom-range input::-webkit-calendar-picker-indicator{filter:invert(1);cursor:pointer;opacity:.7}
-.custom-range span{color:rgba(255,255,255,.5);font-size:11px}
-.nav{background:var(--surface-2);border-bottom:.5px solid var(--border);display:flex;overflow-x:auto;padding:0 18px;gap:0}
-.ni{padding:11px 14px;font-size:12px;color:var(--text-secondary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;user-select:none}
+body{font-family:'Lexend',sans-serif;color:var(--text-primary);background:var(--surface-0)}
+.topbar{background:#1E3A5F;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.logo{background:rgba(255,255,255,0.15);border-radius:6px;padding:3px 10px;font-size:calc(11px * var(--fscale));font-weight:600;color:#fff;letter-spacing:.05em}
+.topbar h1{font-size:calc(14px * var(--fscale));font-weight:500;color:#fff;margin-left:8px}
+.ctrl-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pb{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:4px 10px;font-size:calc(11px * var(--fscale));color:#fff;cursor:pointer;font-family:inherit}
+.pb.active,.pb:hover{background:rgba(255,255,255,0.28);border-color:rgba(255,255,255,0.5)}
+.subbar{background:#162e48;padding:7px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:.5px solid rgba(255,255,255,0.08)}
+.ctrl-g{display:flex;align-items:center;gap:5px}
+.ctrl-lbl{font-size:calc(10px * var(--fscale));color:rgba(255,255,255,.55);font-family:'Lexend',sans-serif}
+.sel{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:6px;padding:3px 8px;font-size:calc(11px * var(--fscale));color:#fff;cursor:pointer;outline:none;font-family:inherit}
+.sel option{color:#111;background:#fff}
+.sep{width:1px;height:18px;background:rgba(255,255,255,0.15)}
+.cr{display:none;align-items:center;gap:5px;background:rgba(255,255,255,0.08);border-radius:6px;padding:3px 8px}
+.cr.show{display:flex}
+.cr input{background:transparent;border:none;color:#fff;font-size:calc(11px * var(--fscale));outline:none;width:88px;cursor:pointer;font-family:inherit}
+.cr input::-webkit-calendar-picker-indicator{filter:invert(1);cursor:pointer;opacity:.7}
+.cr span{color:rgba(255,255,255,.4);font-size:calc(11px * var(--fscale))}
+.nav{background:var(--surface-2);border-bottom:.5px solid var(--border);display:flex;overflow-x:auto;padding:0 16px}
+.ni{padding:10px 14px;font-size:calc(12px * var(--fscale));color:var(--text-secondary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;user-select:none;font-family:'Lexend',sans-serif}
 .ni.active{color:#1D5FAD;border-bottom-color:#1D5FAD;font-weight:500}
-.content{padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+.content{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
 .tp{display:none}.tp.active{display:flex;flex-direction:column;gap:12px}
 .krow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .kc{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:12px 14px;position:relative;overflow:hidden}
 .kc-acc{position:absolute;top:0;right:0;width:4px;height:100%;border-radius:0 12px 12px 0}
-.kl{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
-.kv{font-size:24px;font-weight:500;line-height:1}
-.ks{font-size:10px;margin-top:4px;color:var(--text-secondary)}
+.kl{font-size:calc(10px * var(--fscale));color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.kv{font-size:calc(22px * var(--fscale));font-weight:500;line-height:1}
+.ks{font-size:calc(10px * var(--fscale));margin-top:4px;color:var(--text-secondary)}
 .up{color:#0F6E56}.dn{color:#A32D2D}
 .card{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:14px}
-.ct{font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.ct{font-size:calc(12px * var(--fscale));font-weight:500;margin-bottom:10px;display:flex;align-items:center;gap:6px}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .r23{display:grid;grid-template-columns:2fr 1fr;gap:12px}
 .tbl{width:100%;border-collapse:collapse}
-.tbl th{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;padding:0 8px 7px;text-align:left;border-bottom:.5px solid var(--border)}
-.tbl td{padding:7px 8px;border-bottom:.5px solid var(--border);font-size:12px;vertical-align:middle}
+.tbl th{font-size:calc(10px * var(--fscale));color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;padding:0 8px 7px;text-align:left;border-bottom:.5px solid var(--border);font-family:'Lexend',sans-serif}
+.tbl td{padding:7px 8px;border-bottom:.5px solid var(--border);font-size:calc(12px * var(--fscale));vertical-align:middle}
 .tbl tr:last-child td{border-bottom:none}
-.badge{display:inline-block;padding:1px 7px;border-radius:4px;font-size:10px;font-weight:600}
+.badge{display:inline-block;padding:1px 7px;border-radius:4px;font-size:calc(10px * var(--fscale));font-weight:600}
 .bg{background:#E1F5EE;color:#085041}.ba{background:#FAEEDA;color:#633806}.br{background:#FCEBEB;color:#791F1F}
 @media(prefers-color-scheme:dark){.bg{background:#085041;color:#9FE1CB}.ba{background:#633806;color:#FAC775}.br{background:#791F1F;color:#F7C1C1}}
-.av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0}
 .fstage{display:flex;align-items:center;gap:8px;margin-bottom:5px}
-.flbl{font-size:11px;color:var(--text-secondary);width:110px;flex-shrink:0}
-.fbar{flex:1;background:var(--surface-1);border-radius:3px;height:22px;overflow:hidden}
+.flbl{font-size:calc(11px * var(--fscale));color:var(--text-secondary);width:110px;flex-shrink:0}
+.fbar{flex:1;background:var(--surface-1);border-radius:3px;height:calc(22px * var(--fscale));overflow:hidden}
 .fbi{height:100%;border-radius:3px;display:flex;align-items:center;padding:0 8px}
-.fbi span{font-size:11px;font-weight:500;color:#fff;white-space:nowrap}
-.fn{font-size:12px;font-weight:500;min-width:28px;text-align:right}
-.fp{font-size:10px;color:var(--text-muted);min-width:32px;text-align:right}
+.fbi span{font-size:calc(11px * var(--fscale));font-weight:500;color:#fff;white-space:nowrap}
+.fn{font-size:calc(12px * var(--fscale));font-weight:500;min-width:28px;text-align:right}
+.fp{font-size:calc(10px * var(--fscale));color:var(--text-muted);min-width:32px;text-align:right}
 .ob{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:.5px solid var(--border)}
 .ob:last-child{border-bottom:none}
-.ol{font-size:11px;color:var(--text-secondary);width:72px;flex-shrink:0}
+.ol{font-size:calc(11px * var(--fscale));color:var(--text-secondary);width:80px;flex-shrink:0}
 .obar{flex:1;background:var(--surface-1);border-radius:3px;height:8px;overflow:hidden}
 .obi{height:100%;border-radius:3px}
-.ov{font-size:11px;font-weight:500;min-width:24px;text-align:right}
+.ov{font-size:calc(11px * var(--fscale));font-weight:500;min-width:24px;text-align:right}
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .mi{background:var(--surface-1);border-radius:8px;padding:8px 10px}
-.mn{font-size:18px;font-weight:500}
-.ml{font-size:10px;color:var(--text-secondary);margin-top:2px}
+.mn{font-size:calc(18px * var(--fscale));font-weight:500}
+.ml{font-size:calc(10px * var(--fscale));color:var(--text-secondary);margin-top:2px}
 .alr{display:flex;align-items:flex-start;gap:8px;background:var(--surface-1);border-radius:8px;padding:8px 10px;margin-bottom:5px}
 .alr:last-child{margin-bottom:0}
 .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(10px * var(--fscale));font-weight:500;flex-shrink:0}
 </style>
-<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Dashboard 01 — Atendimentos e Conversão — Cultura Inglesa RP</h2>
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Dashboard 01 — Atendimentos e Conversão</h2>
 
 <div class="topbar">
-  <div style="display:flex;align-items:center"><span class="logo">CI RP</span><span class="topbar-title">Atendimentos &amp; Conversão</span></div>
-  <div class="period-row">
+  <div style="display:flex;align-items:center"><span class="logo">CI RP</span><h1>Atendimentos &amp; Conversão</h1></div>
+  <div class="ctrl-row">
     <button class="pb" onclick="setPer('7d',this)">7 dias</button>
     <button class="pb active" onclick="setPer('30d',this)">30 dias</button>
     <button class="pb" onclick="setPer('90d',this)">3 meses</button>
-    <button class="pb" onclick="setPer('custom',this)" id="btn-custom">Personalizado</button>
-    <div class="custom-range" id="custom-range">
-      <input type="date" id="d-start" value="2026-04-01">
-      <span>→</span>
-      <input type="date" id="d-end" value="2026-04-30">
-      <button class="pb active" onclick="applyCustom()" style="padding:2px 8px;font-size:10px">Aplicar</button>
-    </div>
+    <button class="pb" onclick="setPer('custom',this)" id="btn-c">Personalizado</button>
+    <div class="cr" id="cr"><input type="date" id="d1" value="2026-04-01"><span>→</span><input type="date" id="d2" value="2026-04-30"><button class="pb active" onclick="applyC()" style="padding:2px 8px">Ok</button></div>
+  </div>
+</div>
+<div class="subbar">
+  <div class="ctrl-g">
+    <span class="ctrl-lbl">Unidade</span>
+    <select class="sel" id="sel-unid" onchange="setUnidade(this.value)">
+      <option value="todas">Ambas</option>
+      <option value="centro">Centro</option>
+      <option value="ribeirana">Ribeirânia</option>
+    </select>
+  </div>
+  <div class="sep"></div>
+  <div class="ctrl-g">
+    <span class="ctrl-lbl">Tamanho</span>
+    <button class="pb sz active" onclick="setScale(1,this)">100%</button>
+    <button class="pb sz" onclick="setScale(1.25,this)">125%</button>
+    <button class="pb sz" onclick="setScale(1.5,this)">150%</button>
   </div>
 </div>
 
@@ -85,12 +105,11 @@ body{font-family:var(--font-sans);font-size:14px;color:var(--text-primary);backg
 </div>
 
 <div class="content">
-
 <div class="tp active" id="tp-geral">
   <div class="krow" id="k-geral"></div>
   <div class="r2">
     <div class="card"><div class="ct"><i class="ti ti-filter" aria-hidden="true"></i>Funil resumido</div><div id="f-geral"></div></div>
-    <div class="card"><div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i>Leads e matrículas</div><div style="position:relative;width:100%;height:160px"><canvas id="lc" role="img" aria-label="Leads e matrículas por período"></canvas></div><div style="display:flex;gap:12px;margin-top:8px"><span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#1D5FAD;display:inline-block"></span>Leads</span><span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#0F6E56;display:inline-block"></span>Matrículas</span></div></div>
+    <div class="card"><div class="ct"><i class="ti ti-chart-bar" aria-hidden="true"></i>Leads e matrículas</div><div style="position:relative;width:100%;height:160px"><canvas id="lc" role="img" aria-label="Leads e matrículas"></canvas></div><div style="display:flex;gap:12px;margin-top:8px"><span style="display:flex;align-items:center;gap:4px;font-size:calc(10px * var(--fscale));color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#1D5FAD;display:inline-block"></span>Leads</span><span style="display:flex;align-items:center;gap:4px;font-size:calc(10px * var(--fscale));color:var(--text-secondary)"><span style="width:9px;height:9px;border-radius:2px;background:#0F6E56;display:inline-block"></span>Matrículas</span></div></div>
   </div>
   <div class="r23">
     <div class="card"><div class="ct"><i class="ti ti-users" aria-hidden="true"></i>Atendentes — resumo</div><table class="tbl" id="at-geral"></table></div>
@@ -100,22 +119,19 @@ body{font-family:var(--font-sans);font-size:14px;color:var(--text-primary);backg
     </div>
   </div>
 </div>
-
 <div class="tp" id="tp-funil">
   <div class="krow" id="k-funil"></div>
-  <div class="card"><div class="ct"><i class="ti ti-filter" aria-hidden="true"></i>Funil completo — etapa por etapa</div><div id="f-full"></div></div>
+  <div class="card"><div class="ct"><i class="ti ti-filter" aria-hidden="true"></i>Funil completo</div><div id="f-full"></div></div>
   <div class="r2">
     <div class="card"><div class="ct"><i class="ti ti-trending-down" aria-hidden="true"></i>Taxa de queda entre etapas</div><div id="queda"></div></div>
     <div class="card"><div class="ct"><i class="ti ti-x" aria-hidden="true"></i>Motivos de perda</div><div class="mg" id="mot-funil"></div></div>
   </div>
 </div>
-
 <div class="tp" id="tp-atend">
   <div class="krow" id="k-atend"></div>
-  <div class="card"><div class="ct"><i class="ti ti-users" aria-hidden="true"></i>Performance completa por atendente</div><table class="tbl" id="at-full"></table></div>
+  <div class="card"><div class="ct"><i class="ti ti-users" aria-hidden="true"></i>Performance por atendente</div><table class="tbl" id="at-full"></table></div>
   <div id="at-cards" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px"></div>
 </div>
-
 <div class="tp" id="tp-origens">
   <div class="krow" id="k-orig"></div>
   <div class="r2">
@@ -124,123 +140,107 @@ body{font-family:var(--font-sans);font-size:14px;color:var(--text-primary);backg
   </div>
   <div class="card"><div class="ct"><i class="ti ti-arrows-exchange" aria-hidden="true"></i>Conversão por canal</div><div id="conv-canal"></div></div>
 </div>
-
 <div class="tp" id="tp-alertas">
   <div class="krow" id="k-alert"></div>
-  <div class="card"><div class="ct" style="color:#A32D2D"><i class="ti ti-bell" style="color:#A32D2D" aria-hidden="true"></i>Leads sem movimentação há mais de 5 dias</div><div id="alert-list"></div></div>
-  <div class="card"><div class="ct"><i class="ti ti-info-circle" aria-hidden="true"></i>Como usar este painel</div><p style="font-size:12px;color:var(--text-secondary);line-height:1.7">Leads aparecem aqui quando ficam parados em qualquer etapa do funil por mais de 5 dias sem interação registrada. Ação recomendada: contato imediato pelo atendente responsável. Leads parados há mais de 10 dias entram em modo de recuperação — abordagem diferente da inicial.</p></div>
+  <div class="card"><div class="ct" style="color:#A32D2D"><i class="ti ti-bell" style="color:#A32D2D" aria-hidden="true"></i>Leads parados há mais de 5 dias</div><div id="alert-list"></div></div>
+  <div class="card"><div class="ct"><i class="ti ti-info-circle" aria-hidden="true"></i>Como usar este painel</div><p style="font-size:calc(12px * var(--fscale));color:var(--text-secondary);line-height:1.7">Leads aparecem aqui quando ficam parados em qualquer etapa do funil por mais de 5 dias sem interação registrada. Leads parados há mais de 10 dias entram em modo de recuperação — abordagem diferente da inicial.</p></div>
 </div>
-
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-const D={
-  '7d':{kpis:[{l:'Leads recebidos',v:'38',s:'+12% vs sem. ant.',t:'#1D5FAD',up:true},{l:'Em atendimento',v:'14',s:'37% do total',t:'#BA7517',up:null},{l:'Matrículas',v:'9',s:'+3 vs sem. ant.',t:'#0F6E56',up:true},{l:'Conversão geral',v:'23,7%',s:'Meta: 25%',t:'#A32D2D',up:false}],
-    funnel:[{l:'Leads recebidos',n:38,p:100,c:'#1D5FAD'},{l:'Primeiro contato',n:33,p:87,c:'#378ADD'},{l:'Em negociação',n:19,p:50,c:'#BA7517'},{l:'Matrícula',n:9,p:24,c:'#0F6E56'},{l:'Perdido',n:16,p:42,c:'#A32D2D'}],
+var UNIT_F = {todas:1, centro:0.58, ribeirana:0.42};
+var curUnit = 'todas', curPer = '30d', curTab = 'geral';
+var charts = {};
+
+function dc(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
+function sc(n){return Math.round(n * UNIT_F[curUnit]);}
+function fmtN(n){return sc(n).toLocaleString('pt-BR');}
+
+function setScale(s,btn){
+  document.documentElement.style.setProperty('--fscale',s);
+  document.querySelectorAll('.sz').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+}
+function setUnidade(u){curUnit=u;renderTab(curTab,D[curPer]);}
+function setPer(p,btn){
+  if(p==='custom'){document.getElementById('cr').classList.toggle('show');document.querySelectorAll('.pb:not(.sz)').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');return;}
+  document.getElementById('cr').classList.remove('show');
+  curPer=p;document.querySelectorAll('.pb:not(.sz)').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');
+  renderTab(curTab,D[p]);
+}
+function applyC(){document.getElementById('cr').classList.remove('show');document.querySelectorAll('.pb:not(.sz)').forEach(function(b){b.classList.remove('active');});document.getElementById('btn-c').classList.add('active');renderTab(curTab,D['30d']);}
+function goTab(tab,el){curTab=tab;document.querySelectorAll('.ni').forEach(function(n){n.classList.remove('active');});el.classList.add('active');document.querySelectorAll('.tp').forEach(function(p){p.classList.remove('active');});document.getElementById('tp-'+tab).classList.add('active');renderTab(tab,D[curPer]||D['30d']);}
+
+var D = {
+  '30d':{kpis:[{l:'Leads recebidos',t:'#1D5FAD'},{l:'Em atendimento',t:'#BA7517'},{l:'Matrículas',t:'#0F6E56'},{l:'Conversão geral',t:'#0F6E56',fixed:'26,8%'}],
+    fn:[{l:'Leads recebidos',n:142,p:100,c:'#1D5FAD'},{l:'Primeiro contato',n:128,p:90,c:'#378ADD'},{l:'Em negociação',n:74,p:52,c:'#BA7517'},{l:'Matrícula',n:38,p:27,c:'#0F6E56'},{l:'Perdido',n:53,p:37,c:'#A32D2D'}],
+    leads:[4,6,3,8,5,7,9,4,6,7,5,8,6,4,7,9,5,6,8,7,4,5,9,6,7,8,4,6,5,7],mats:[1,2,1,2,1,2,3,1,2,2,1,3,2,1,2,3,1,2,2,2,1,1,3,2,2,2,1,2,1,2],lbls:Array.from({length:30},function(_,i){return ''+(i+1);}),
+    ats:[{n:'Fernanda S.',i:'FS',ac:['#E6F1FB','#0C447C'],ld:54,mt:21,cv:38.9,meta:30,d:3.8,st:'green'},{n:'Rafael M.',i:'RM',ac:['#E1F5EE','#085041'],ld:49,mt:12,cv:24.5,meta:30,d:5.2,st:'amber'},{n:'Juliana C.',i:'JC',ac:['#FAEEDA','#633806'],ld:39,mt:5,cv:12.8,meta:30,d:8.1,st:'red'}],
+    ori:[{l:'WhatsApp',v:62,p:44,c:'#0F6E56',cv:34},{l:'Balcão',v:38,p:27,c:'#1D5FAD',cv:29},{l:'Site',v:28,p:20,c:'#BA7517',cv:19},{l:'Indicação',v:14,p:9,c:'#993C1D',cv:47}],
+    mot:[{l:'Preço',n:18},{l:'Sem retorno',n:14},{l:'Concorrente',n:11},{l:'Sem tempo',n:10}],
+    alerts:[{n:'Carlos Ribeiro',d:6,a:'Rafael M.',e:'Em negociação'},{n:'Patrícia Lima',d:5,a:'Juliana C.',e:'Primeiro contato'},{n:'Thiago Souza',d:7,a:'Juliana C.',e:'Em negociação'},{n:'Ana Beatriz F.',d:8,a:'Rafael M.',e:'Em negociação'}]},
+  '7d':{kpis:[{l:'Leads recebidos',t:'#1D5FAD'},{l:'Em atendimento',t:'#BA7517'},{l:'Matrículas',t:'#0F6E56'},{l:'Conversão geral',t:'#A32D2D',fixed:'23,7%'}],
+    fn:[{l:'Leads recebidos',n:38,p:100,c:'#1D5FAD'},{l:'Primeiro contato',n:33,p:87,c:'#378ADD'},{l:'Em negociação',n:19,p:50,c:'#BA7517'},{l:'Matrícula',n:9,p:24,c:'#0F6E56'},{l:'Perdido',n:16,p:42,c:'#A32D2D'}],
     leads:[3,5,4,7,6,8,5],mats:[1,2,1,2,1,1,1],lbls:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],
     ats:[{n:'Fernanda S.',i:'FS',ac:['#E6F1FB','#0C447C'],ld:14,mt:5,cv:35.7,meta:30,d:4.1,st:'green'},{n:'Rafael M.',i:'RM',ac:['#E1F5EE','#085041'],ld:13,mt:3,cv:23.1,meta:30,d:5.8,st:'amber'},{n:'Juliana C.',i:'JC',ac:['#FAEEDA','#633806'],ld:11,mt:1,cv:9.1,meta:30,d:7.2,st:'red'}],
     ori:[{l:'WhatsApp',v:18,p:47,c:'#0F6E56',cv:31},{l:'Balcão',v:10,p:26,c:'#1D5FAD',cv:28},{l:'Site',v:7,p:18,c:'#BA7517',cv:18},{l:'Indicação',v:3,p:9,c:'#993C1D',cv:44}],
     mot:[{l:'Preço',n:5},{l:'Sem retorno',n:4},{l:'Concorrente',n:3},{l:'Sem tempo',n:4}],
-    alerts:[{n:'Carlos Ribeiro',d:6,a:'Rafael M.',e:'Em negociação'},{n:'Patrícia Lima',d:5,a:'Juliana C.',e:'Primeiro contato'},{n:'Thiago Souza',d:7,a:'Juliana C.',e:'Em negociação'}]},
-  '30d':{kpis:[{l:'Leads recebidos',v:'142',s:'+18% vs mês ant.',t:'#1D5FAD',up:true},{l:'Em atendimento',v:'31',s:'22% do total',t:'#BA7517',up:null},{l:'Matrículas',v:'38',s:'+6 vs mês ant.',t:'#0F6E56',up:true},{l:'Conversão geral',v:'26,8%',s:'Meta: 25% ✓',t:'#0F6E56',up:true}],
-    funnel:[{l:'Leads recebidos',n:142,p:100,c:'#1D5FAD'},{l:'Primeiro contato',n:128,p:90,c:'#378ADD'},{l:'Em negociação',n:74,p:52,c:'#BA7517'},{l:'Matrícula',n:38,p:27,c:'#0F6E56'},{l:'Perdido',n:53,p:37,c:'#A32D2D'}],
-    leads:[4,6,3,8,5,7,9,4,6,7,5,8,6,4,7,9,5,6,8,7,4,5,9,6,7,8,4,6,5,7],mats:[1,2,1,2,1,2,3,1,2,2,1,3,2,1,2,3,1,2,2,2,1,1,3,2,2,2,1,2,1,2],lbls:Array.from({length:30},(_,i)=>''+(i+1)),
-    ats:[{n:'Fernanda S.',i:'FS',ac:['#E6F1FB','#0C447C'],ld:54,mt:21,cv:38.9,meta:30,d:3.8,st:'green'},{n:'Rafael M.',i:'RM',ac:['#E1F5EE','#085041'],ld:49,mt:12,cv:24.5,meta:30,d:5.2,st:'amber'},{n:'Juliana C.',i:'JC',ac:['#FAEEDA','#633806'],ld:39,mt:5,cv:12.8,meta:30,d:8.1,st:'red'}],
-    ori:[{l:'WhatsApp',v:62,p:44,c:'#0F6E56',cv:34},{l:'Balcão',v:38,p:27,c:'#1D5FAD',cv:29},{l:'Site',v:28,p:20,c:'#BA7517',cv:19},{l:'Indicação',v:14,p:9,c:'#993C1D',cv:47}],
-    mot:[{l:'Preço',n:18},{l:'Sem retorno',n:14},{l:'Concorrente',n:11},{l:'Sem tempo',n:10}],
-    alerts:[{n:'Carlos Ribeiro',d:6,a:'Rafael M.',e:'Em negociação'},{n:'Patrícia Lima',d:5,a:'Juliana C.',e:'Primeiro contato'},{n:'Thiago Souza',d:7,a:'Juliana C.',e:'Em negociação'},{n:'Ana Beatriz F.',d:8,a:'Rafael M.',e:'Em negociação'},{n:'Marcos Vieira',d:9,a:'Juliana C.',e:'Primeiro contato'}]},
-  '90d':{kpis:[{l:'Leads recebidos',v:'389',s:'+9% vs trim. ant.',t:'#1D5FAD',up:true},{l:'Em atendimento',v:'31',s:'8% do total',t:'#BA7517',up:null},{l:'Matrículas',v:'104',s:'+14 vs trim. ant.',t:'#0F6E56',up:true},{l:'Conversão geral',v:'26,7%',s:'Meta: 25% ✓',t:'#0F6E56',up:true}],
-    funnel:[{l:'Leads recebidos',n:389,p:100,c:'#1D5FAD'},{l:'Primeiro contato',n:346,p:89,c:'#378ADD'},{l:'Em negociação',n:192,p:49,c:'#BA7517'},{l:'Matrícula',n:104,p:27,c:'#0F6E56'},{l:'Perdido',n:149,p:38,c:'#A32D2D'}],
+    alerts:[{n:'Carlos Ribeiro',d:6,a:'Rafael M.',e:'Em negociação'},{n:'Patrícia Lima',d:5,a:'Juliana C.',e:'Primeiro contato'}]},
+  '90d':{kpis:[{l:'Leads recebidos',t:'#1D5FAD'},{l:'Em atendimento',t:'#BA7517'},{l:'Matrículas',t:'#0F6E56'},{l:'Conversão geral',t:'#0F6E56',fixed:'26,7%'}],
+    fn:[{l:'Leads recebidos',n:389,p:100,c:'#1D5FAD'},{l:'Primeiro contato',n:346,p:89,c:'#378ADD'},{l:'Em negociação',n:192,p:49,c:'#BA7517'},{l:'Matrícula',n:104,p:27,c:'#0F6E56'},{l:'Perdido',n:149,p:38,c:'#A32D2D'}],
     leads:[15,18,12,22,19,17,24,21,18,20,16,22],mats:[4,5,3,7,5,5,8,6,5,7,4,7],lbls:['Out','Nov','Dez','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set'],
     ats:[{n:'Fernanda S.',i:'FS',ac:['#E6F1FB','#0C447C'],ld:148,mt:57,cv:38.5,meta:30,d:3.5,st:'green'},{n:'Rafael M.',i:'RM',ac:['#E1F5EE','#085041'],ld:134,mt:34,cv:25.4,meta:30,d:5.0,st:'amber'},{n:'Juliana C.',i:'JC',ac:['#FAEEDA','#633806'],ld:107,mt:13,cv:12.1,meta:30,d:8.4,st:'red'}],
     ori:[{l:'WhatsApp',v:171,p:44,c:'#0F6E56',cv:36},{l:'Balcão',v:105,p:27,c:'#1D5FAD',cv:28},{l:'Site',v:74,p:19,c:'#BA7517',cv:17},{l:'Indicação',v:39,p:10,c:'#993C1D',cv:48}],
     mot:[{l:'Preço',n:51},{l:'Sem retorno',n:39},{l:'Concorrente',n:31},{l:'Sem tempo',n:28}],
-    alerts:[{n:'Carlos Ribeiro',d:6,a:'Rafael M.',e:'Em negociação'},{n:'Patrícia Lima',d:5,a:'Juliana C.',e:'Primeiro contato'},{n:'Thiago Souza',d:7,a:'Juliana C.',e:'Em negociação'},{n:'Ana Beatriz F.',d:8,a:'Rafael M.',e:'Em negociação'},{n:'Marcos Vieira',d:9,a:'Juliana C.',e:'Primeiro contato'}]},
+    alerts:[{n:'Carlos Ribeiro',d:6,a:'Rafael M.',e:'Em negociação'},{n:'Patrícia Lima',d:5,a:'Juliana C.',e:'Primeiro contato'},{n:'Thiago Souza',d:7,a:'Juliana C.',e:'Em negociação'},{n:'Ana Beatriz F.',d:8,a:'Rafael M.',e:'Em negociação'},{n:'Marcos Vieira',d:9,a:'Juliana C.',e:'Primeiro contato'}]}
 };
 
-let charts={},curPer='30d',curTab='geral',curLabel='30 dias';
-
-function destroyChart(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
-
-function setPer(p,btn){
-  if(p==='custom'){
-    const cr=document.getElementById('custom-range');
-    cr.classList.toggle('show');
-    document.querySelectorAll('.pb').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    return;
-  }
-  document.getElementById('custom-range').classList.remove('show');
-  curPer=p;curLabel={'7d':'últimos 7 dias','30d':'últimos 30 dias','90d':'últimos 3 meses'}[p]||p;
-  document.querySelectorAll('.pb').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  renderTab(curTab,D[p]);
+function kH(kpis,d){
+  var fnRef={leads:d.fn[0].n,atend:Math.round(d.fn[2].n*0.4),mats:d.fn[3].n};
+  var vals=[sc(fnRef.leads),sc(fnRef.atend),sc(fnRef.mats)];
+  return kpis.map(function(k,i){
+    var v=k.fixed||vals[i];
+    return '<div class="kc"><div class="kc-acc" style="background:'+k.t+'"></div><div class="kl">'+k.l+'</div><div class="kv">'+v+'</div><div class="ks">no período</div></div>';
+  }).join('');
 }
-
-function applyCustom(){
-  const s=document.getElementById('d-start').value;
-  const e=document.getElementById('d-end').value;
-  if(!s||!e){return;}
-  const fmt=(d)=>{const p=d.split('-');return p[2]+'/'+p[1]+'/'+p[1]};
-  curLabel=fmt(s)+' → '+fmt(e);
-  curPer='custom';
-  document.getElementById('custom-range').classList.remove('show');
-  document.querySelectorAll('.pb').forEach(b=>b.classList.remove('active'));
-  document.getElementById('btn-custom').classList.add('active');
-  renderTab(curTab,D['30d']);
-}
-
-function goTab(tab,el){
-  curTab=tab;
-  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
-  el.classList.add('active');
-  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('active'));
-  document.getElementById('tp-'+tab).classList.add('active');
-  renderTab(tab,D[curPer]||D['30d']);
-}
-
-function kpiHTML(kpis){return kpis.map(k=>`<div class="kc"><div class="kc-acc" style="background:${k.t}"></div><div class="kl">${k.l}</div><div class="kv">${k.v}</div><div class="ks"><span class="${k.up===true?'up':k.up===false?'dn':''}">${k.s}</span></div></div>`).join('');}
-
-function funnelHTML(stages,big=false){const max=stages[0].n;return stages.map(f=>`<div class="fstage"><div class="flbl">${f.l}</div><div class="fbar" style="height:${big?'28px':'22px'}"><div class="fbi" style="width:${Math.round(f.n/max*100)}%;background:${f.c};height:${big?'28px':'22px'}"><span>${f.n}</span></div></div><div class="fn">${f.n}</div><div class="fp">${f.p}%</div></div>`).join('');}
-
-function atHTML(ats,full=false){const mx=Math.max(...ats.map(a=>a.ld));const extra=full?'<th style="text-align:right">Dias p/ mat.</th>':'';const rows=ats.map(a=>{const w=Math.min(100,Math.round(a.cv/a.meta*100));const bc=a.st==='green'?'#0F6E56':a.st==='amber'?'#BA7517':'#A32D2D';const bdg=a.st==='green'?'bg':a.st==='amber'?'ba':'br';const exr=full?`<td style="text-align:right;color:var(--text-secondary)">${a.d.toFixed(1)}d</td>`:'';return `<tr><td><div style="display:flex;align-items:center;gap:6px"><div class="av" style="background:${a.ac[0]};color:${a.ac[1]}">${a.i}</div><span>${a.n}</span></div></td><td style="text-align:right;font-weight:500">${a.ld}</td><td style="text-align:right;font-weight:500">${a.mt}</td><td style="text-align:right"><span class="badge ${bdg}">${a.cv.toFixed(1)}%</span></td><td><div style="display:flex;align-items:center;gap:4px"><div style="width:50px;height:5px;background:var(--surface-0);border-radius:3px;overflow:hidden"><div style="width:${w}%;height:100%;background:${bc};border-radius:3px"></div></div><span style="font-size:9px;color:var(--text-muted)">${a.meta}%</span></div></td>${exr}</tr>`;}).join('');return `<thead><tr><th>Atendente</th><th style="text-align:right">Leads</th><th style="text-align:right">Mat.</th><th style="text-align:right">Conv.</th><th>vs meta</th>${extra}</tr></thead><tbody>${rows}</tbody>`;}
-
-function oriHTML(ori,big=false){return ori.map(o=>`<div class="ob"><div class="ol">${o.l}</div><div class="obar"><div class="obi" style="width:${o.p}%;background:${o.c};height:${big?'12px':'8px'}"></div></div><div class="ov">${o.v}</div><div style="font-size:10px;color:var(--text-muted);min-width:28px;text-align:right">${o.p}%</div></div>`).join('');}
-
-function motHTML(mot){return mot.map(m=>`<div class="mi"><div class="mn">${m.n}</div><div class="ml">${m.l}</div></div>`).join('');}
+function fnH(fn,big){var mx=sc(fn[0].n);return fn.map(function(f){var w=mx>0?Math.round(sc(f.n)/mx*100):0;return '<div class="fstage"><div class="flbl">'+f.l+'</div><div class="fbar" style="height:'+( big?'calc(28px * var(--fscale))':'calc(22px * var(--fscale))')+'"><div class="fbi" style="width:'+w+'%;background:'+f.c+'"><span>'+sc(f.n)+'</span></div></div><div class="fn">'+sc(f.n)+'</div><div class="fp">'+f.p+'%</div></div>';}).join('');}
+function atH(ats,full){var extra=full?'<th style="text-align:right">Dias p/ mat.</th>':'';var rows=ats.map(function(a){var w=Math.min(100,Math.round(a.cv/a.meta*100));var bc=a.st==='green'?'#0F6E56':a.st==='amber'?'#BA7517':'#A32D2D';var bdg=a.st==='green'?'bg':a.st==='amber'?'ba':'br';var exr=full?'<td style="text-align:right;color:var(--text-secondary)">'+a.d.toFixed(1)+'d</td>':'';return '<tr><td><div style="display:flex;align-items:center;gap:6px"><div class="av" style="background:'+a.ac[0]+';color:'+a.ac[1]+'">'+a.i+'</div><span>'+a.n+'</span></div></td><td style="text-align:right;font-weight:500">'+sc(a.ld)+'</td><td style="text-align:right;font-weight:500">'+sc(a.mt)+'</td><td style="text-align:right"><span class="badge '+bdg+'">'+a.cv.toFixed(1)+'%</span></td><td><div style="display:flex;align-items:center;gap:4px"><div style="width:48px;height:5px;background:var(--surface-0);border-radius:3px;overflow:hidden"><div style="width:'+w+'%;height:100%;background:'+bc+';border-radius:3px"></div></div><span style="font-size:calc(9px * var(--fscale));color:var(--text-muted)">'+a.meta+'%</span></div></td>'+exr+'</tr>';}).join('');return '<thead><tr><th>Atendente</th><th style="text-align:right">Leads</th><th style="text-align:right">Mat.</th><th style="text-align:right">Conv.</th><th>vs meta</th>'+extra+'</tr></thead><tbody>'+rows+'</tbody>';}
+function oriH(ori,big){return ori.map(function(o){return '<div class="ob"><div class="ol">'+o.l+'</div><div class="obar"><div class="obi" style="width:'+o.p+'%;background:'+o.c+';height:'+(big?'12px':'8px')+'"></div></div><div class="ov">'+sc(o.v)+'</div><div style="font-size:calc(10px * var(--fscale));color:var(--text-muted);min-width:28px;text-align:right">'+o.p+'%</div></div>';}).join('');}
+function motH(mot){return mot.map(function(m){return '<div class="mi"><div class="mn">'+sc(m.n)+'</div><div class="ml">'+m.l+'</div></div>';}).join('');}
 
 function renderTab(tab,d){
   if(tab==='geral'){
-    document.getElementById('k-geral').innerHTML=kpiHTML(d.kpis);
-    document.getElementById('f-geral').innerHTML=funnelHTML(d.funnel);
-    document.getElementById('at-geral').innerHTML=atHTML(d.ats,false);
-    document.getElementById('ori-geral').innerHTML=oriHTML(d.ori);
-    document.getElementById('mot-geral').innerHTML=motHTML(d.mot);
-    destroyChart('lc');
-    charts['lc']=new Chart(document.getElementById('lc'),{type:'bar',data:{labels:d.lbls,datasets:[{label:'Leads',data:d.leads,backgroundColor:'#1D5FAD',borderRadius:3},{label:'Matrículas',data:d.mats,backgroundColor:'#0F6E56',borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:9},color:'#888',autoSkip:true,maxTicksLimit:10},grid:{display:false}},y:{ticks:{font:{size:9},color:'#888'},grid:{color:'rgba(128,128,128,0.08)'}}}}});
+    document.getElementById('k-geral').innerHTML=kH(d.kpis,d);
+    document.getElementById('f-geral').innerHTML=fnH(d.fn,false);
+    document.getElementById('at-geral').innerHTML=atH(d.ats,false);
+    document.getElementById('ori-geral').innerHTML=oriH(d.ori,false);
+    document.getElementById('mot-geral').innerHTML=motH(d.mot);
+    dc('lc');
+    var sf=UNIT_F[curUnit];
+    charts['lc']=new Chart(document.getElementById('lc'),{type:'bar',data:{labels:d.lbls,datasets:[{label:'Leads',data:d.leads.map(function(v){return Math.round(v*sf);}),backgroundColor:'#1D5FAD',borderRadius:3},{label:'Matrículas',data:d.mats.map(function(v){return Math.round(v*sf);}),backgroundColor:'#0F6E56',borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{ticks:{font:{size:9},color:'#888',autoSkip:true,maxTicksLimit:10},grid:{display:false}},y:{ticks:{font:{size:9},color:'#888'},grid:{color:'rgba(128,128,128,0.08)'}}}}});
   } else if(tab==='funil'){
-    document.getElementById('k-funil').innerHTML=kpiHTML(d.kpis);
-    document.getElementById('f-full').innerHTML=funnelHTML(d.funnel,true);
-    let q='';for(let i=1;i<d.funnel.length-1;i++){const pr=d.funnel[i-1],cu=d.funnel[i];const drop=100-Math.round(cu.n/pr.n*100);const c=drop>30?'#A32D2D':drop>15?'#BA7517':'#0F6E56';q+=`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:.5px solid var(--border);font-size:12px"><span style="color:var(--text-secondary)">${pr.l} → ${cu.l}</span><span style="font-weight:500;color:${c}">−${drop}% (${pr.n-cu.n} leads)</span></div>`;}
+    document.getElementById('k-funil').innerHTML=kH(d.kpis,d);
+    document.getElementById('f-full').innerHTML=fnH(d.fn,true);
+    var q='';for(var i=1;i<d.fn.length-1;i++){var pr=d.fn[i-1],cu=d.fn[i];var drop=100-Math.round(cu.n/pr.n*100);var c=drop>30?'#A32D2D':drop>15?'#BA7517':'#0F6E56';q+='<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:.5px solid var(--border);font-size:calc(12px * var(--fscale))"><span style="color:var(--text-secondary)">'+pr.l+' → '+cu.l+'</span><span style="font-weight:500;color:'+c+'">−'+drop+'% ('+sc(pr.n-cu.n)+' leads)</span></div>';}
     document.getElementById('queda').innerHTML=q;
-    document.getElementById('mot-funil').innerHTML=motHTML(d.mot);
+    document.getElementById('mot-funil').innerHTML=motH(d.mot);
   } else if(tab==='atend'){
-    const mel=d.ats.reduce((a,b)=>a.cv>b.cv?a:b);
-    document.getElementById('k-atend').innerHTML=kpiHTML([{l:'Melhor conversão',v:mel.n.split(' ')[0],s:mel.cv.toFixed(1)+'%',t:'#0F6E56',up:true},{l:'Total convertido',v:''+d.ats.reduce((s,a)=>s+a.mt,0),s:'matrículas',t:'#1D5FAD',up:null},{l:'Tempo médio (melhor)',v:Math.min(...d.ats.map(a=>a.d)).toFixed(1)+'d',s:'lead → matrícula',t:'#BA7517',up:null},{l:'Leads em aberto',v:''+d.ats.reduce((s,a)=>s+(a.ld-a.mt),0),s:'distribuídos',t:'#BA7517',up:null}]);
-    document.getElementById('at-full').innerHTML=atHTML(d.ats,true);
-    document.getElementById('at-cards').innerHTML=d.ats.map(a=>{const w=Math.min(100,Math.round(a.cv/a.meta*100));const bc=a.st==='green'?'#0F6E56':a.st==='amber'?'#BA7517':'#A32D2D';const bdg=a.st==='green'?'bg':a.st==='amber'?'ba':'br';return `<div style="background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:14px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><div class="av" style="width:32px;height:32px;font-size:12px;background:${a.ac[0]};color:${a.ac[1]}">${a.i}</div><div><div style="font-weight:500;font-size:13px">${a.n}</div><span class="badge ${bdg}">${a.cv.toFixed(1)}% conv.</span></div></div><div style="font-size:11px;display:flex;flex-direction:column;gap:5px;color:var(--text-secondary)"><div style="display:flex;justify-content:space-between"><span>Leads</span><strong style="color:var(--text-primary)">${a.ld}</strong></div><div style="display:flex;justify-content:space-between"><span>Matrículas</span><strong style="color:var(--text-primary)">${a.mt}</strong></div><div style="display:flex;justify-content:space-between"><span>Meta</span><strong style="color:var(--text-primary)">${a.meta}%</strong></div><div style="display:flex;justify-content:space-between"><span>Tempo médio</span><strong style="color:var(--text-primary)">${a.d.toFixed(1)}d</strong></div></div><div style="margin-top:8px"><div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text-muted);margin-bottom:3px"><span>vs meta</span><span>${w}%</span></div><div style="height:5px;background:var(--surface-0);border-radius:3px;overflow:hidden"><div style="width:${w}%;height:100%;background:${bc};border-radius:3px"></div></div></div></div>`;}).join('');
+    var mel=d.ats.reduce(function(a,b){return a.cv>b.cv?a:b;});
+    document.getElementById('k-atend').innerHTML='<div class="kc"><div class="kc-acc" style="background:#0F6E56"></div><div class="kl">Melhor conversão</div><div class="kv">'+mel.n.split(' ')[0]+'</div><div class="ks">'+mel.cv.toFixed(1)+'%</div></div><div class="kc"><div class="kc-acc" style="background:#1D5FAD"></div><div class="kl">Total matrículas</div><div class="kv">'+sc(d.ats.reduce(function(s,a){return s+a.mt;},0))+'</div><div class="ks">no período</div></div><div class="kc"><div class="kc-acc" style="background:#BA7517"></div><div class="kl">Tempo médio</div><div class="kv">'+Math.min.apply(null,d.ats.map(function(a){return a.d;})).toFixed(1)+'d</div><div class="ks">lead→matrícula</div></div><div class="kc"><div class="kc-acc" style="background:#BA7517"></div><div class="kl">Leads em aberto</div><div class="kv">'+sc(d.ats.reduce(function(s,a){return s+(a.ld-a.mt);},0))+'</div><div class="ks">distribuídos</div></div>';
+    document.getElementById('at-full').innerHTML=atH(d.ats,true);
+    document.getElementById('at-cards').innerHTML=d.ats.map(function(a){var w=Math.min(100,Math.round(a.cv/a.meta*100));var bc=a.st==='green'?'#0F6E56':a.st==='amber'?'#BA7517':'#A32D2D';var bdg=a.st==='green'?'bg':a.st==='amber'?'ba':'br';return '<div style="background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:14px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><div class="av" style="width:32px;height:32px;font-size:calc(12px * var(--fscale));background:'+a.ac[0]+';color:'+a.ac[1]+'">'+a.i+'</div><div><div style="font-weight:500;font-size:calc(13px * var(--fscale))">'+a.n+'</div><span class="badge '+bdg+'">'+a.cv.toFixed(1)+'% conv.</span></div></div><div style="font-size:calc(11px * var(--fscale));display:flex;flex-direction:column;gap:5px;color:var(--text-secondary)"><div style="display:flex;justify-content:space-between"><span>Leads</span><strong style="color:var(--text-primary)">'+sc(a.ld)+'</strong></div><div style="display:flex;justify-content:space-between"><span>Matrículas</span><strong style="color:var(--text-primary)">'+sc(a.mt)+'</strong></div><div style="display:flex;justify-content:space-between"><span>Meta</span><strong style="color:var(--text-primary)">'+a.meta+'%</strong></div></div><div style="margin-top:8px"><div style="display:flex;justify-content:space-between;font-size:calc(9px * var(--fscale));color:var(--text-muted);margin-bottom:3px"><span>vs meta</span><span>'+w+'%</span></div><div style="height:5px;background:var(--surface-0);border-radius:3px;overflow:hidden"><div style="width:'+w+'%;height:100%;background:'+bc+';border-radius:3px"></div></div></div></div>';}).join('');
   } else if(tab==='origens'){
-    const tot=d.ori.reduce((s,o)=>s+o.v,0);
-    document.getElementById('k-orig').innerHTML=kpiHTML([{l:'Total de leads',v:''+tot,s:'no período',t:'#1D5FAD',up:null},{l:'Principal canal',v:d.ori[0].l,s:d.ori[0].p+'% do total',t:'#0F6E56',up:null},{l:'Melhor conversão',v:d.ori.reduce((a,b)=>a.cv>b.cv?a:b).l,s:d.ori.reduce((a,b)=>a.cv>b.cv?a:b).cv+'%',t:'#0F6E56',up:true},{l:'Canais ativos',v:''+d.ori.length,s:'fontes',t:'#BA7517',up:null}]);
-    document.getElementById('ori-full').innerHTML=oriHTML(d.ori,true);
-    destroyChart('oc');
-    charts['oc']=new Chart(document.getElementById('oc'),{type:'doughnut',data:{labels:d.ori.map(o=>o.l),datasets:[{data:d.ori.map(o=>o.v),backgroundColor:d.ori.map(o=>o.c),borderWidth:2,borderColor:'var(--surface-2)'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false}}}});
-    document.getElementById('conv-canal').innerHTML=d.ori.map(o=>{const cc=o.cv>=35?'#0F6E56':o.cv>=25?'#BA7517':'#A32D2D';return `<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:.5px solid var(--border);font-size:12px"><span style="flex:1;color:var(--text-secondary)">${o.l}</span><div style="width:90px;height:5px;background:var(--surface-0);border-radius:3px;overflow:hidden"><div style="width:${o.cv}%;height:100%;background:${cc};border-radius:3px"></div></div><span style="font-weight:500;min-width:30px;text-align:right;color:${cc}">${o.cv}%</span></div>`;}).join('');
+    document.getElementById('k-orig').innerHTML='<div class="kc"><div class="kc-acc" style="background:#1D5FAD"></div><div class="kl">Total de leads</div><div class="kv">'+sc(d.ori.reduce(function(s,o){return s+o.v;},0))+'</div><div class="ks">no período</div></div><div class="kc"><div class="kc-acc" style="background:#0F6E56"></div><div class="kl">Principal canal</div><div class="kv">'+d.ori[0].l+'</div><div class="ks">'+d.ori[0].p+'% do total</div></div><div class="kc"><div class="kc-acc" style="background:#0F6E56"></div><div class="kl">Melhor conversão</div><div class="kv">'+d.ori.reduce(function(a,b){return a.cv>b.cv?a:b;}).l+'</div><div class="ks">'+d.ori.reduce(function(a,b){return a.cv>b.cv?a:b;}).cv+'%</div></div><div class="kc"><div class="kc-acc" style="background:#BA7517"></div><div class="kl">Canais ativos</div><div class="kv">'+d.ori.length+'</div><div class="ks">fontes</div></div>';
+    document.getElementById('ori-full').innerHTML=oriH(d.ori,true);
+    dc('oc');
+    charts['oc']=new Chart(document.getElementById('oc'),{type:'doughnut',data:{labels:d.ori.map(function(o){return o.l;}),datasets:[{data:d.ori.map(function(o){return o.v;}),backgroundColor:d.ori.map(function(o){return o.c;}),borderWidth:2,borderColor:'var(--surface-2)'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false}}}});
+    document.getElementById('conv-canal').innerHTML=d.ori.map(function(o){var cc=o.cv>=35?'#0F6E56':o.cv>=25?'#BA7517':'#A32D2D';return '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:.5px solid var(--border);font-size:calc(12px * var(--fscale))"><span style="flex:1;color:var(--text-secondary)">'+o.l+'</span><div style="width:90px;height:5px;background:var(--surface-0);border-radius:3px;overflow:hidden"><div style="width:'+o.cv+'%;height:100%;background:'+cc+';border-radius:3px"></div></div><span style="font-weight:500;min-width:30px;text-align:right;color:'+cc+'">'+o.cv+'%</span></div>';}).join('');
   } else if(tab==='alertas'){
-    const al=d.alerts;const crit=al.filter(a=>a.d>=8).length;
-    document.getElementById('k-alert').innerHTML=kpiHTML([{l:'Leads parados',v:''+al.length,s:'acima de 5 dias',t:'#A32D2D',up:false},{l:'Críticos (8+ dias)',v:''+crit,s:'ação imediata',t:'#A32D2D',up:false},{l:'Mais tempo parado',v:Math.max(...al.map(a=>a.d))+'d',s:'sem movimentação',t:'#A32D2D',up:false},{l:'Atendentes afetados',v:''+[...new Set(al.map(a=>a.a))].length,s:'têm leads parados',t:'#BA7517',up:null}]);
-    document.getElementById('alert-list').innerHTML=al.map(a=>{const sev=a.d>=8?'#A32D2D':a.d>=6?'#BA7517':'#E24B4A';return `<div class="alr"><div class="dot" style="background:${sev}"></div><div style="flex:1"><div style="font-size:12px;font-weight:500">${a.n}</div><div style="font-size:10px;color:var(--text-secondary)">Etapa: ${a.e}</div></div><div style="text-align:right"><div style="font-size:10px;color:var(--text-secondary)">${a.a}</div><div style="font-size:11px;font-weight:500;color:${sev}">${a.d} dias parado</div></div></div>`;}).join('');
+    var al=d.alerts.slice(0,Math.max(1,Math.round(d.alerts.length*UNIT_F[curUnit])));
+    var crit=al.filter(function(a){return a.d>=8;}).length;
+    document.getElementById('k-alert').innerHTML='<div class="kc"><div class="kc-acc" style="background:#A32D2D"></div><div class="kl">Leads parados</div><div class="kv">'+al.length+'</div><div class="ks dn">acima de 5 dias</div></div><div class="kc"><div class="kc-acc" style="background:#A32D2D"></div><div class="kl">Críticos (8+ dias)</div><div class="kv">'+crit+'</div><div class="ks dn">ação imediata</div></div><div class="kc"><div class="kc-acc" style="background:#A32D2D"></div><div class="kl">Mais tempo parado</div><div class="kv">'+Math.max.apply(null,al.map(function(a){return a.d;}))+'d</div><div class="ks">sem movimentação</div></div><div class="kc"><div class="kc-acc" style="background:#BA7517"></div><div class="kl">Atendentes afetados</div><div class="kv">'+[...new Set(al.map(function(a){return a.a;}))].length+'</div><div class="ks">têm leads parados</div></div>';
+    document.getElementById('alert-list').innerHTML=al.map(function(a){var sev=a.d>=8?'#A32D2D':a.d>=6?'#BA7517':'#E24B4A';return '<div class="alr"><div class="dot" style="background:'+sev+'"></div><div style="flex:1"><div style="font-size:calc(12px * var(--fscale));font-weight:500">'+a.n+'</div><div style="font-size:calc(10px * var(--fscale));color:var(--text-secondary)">Etapa: '+a.e+'</div></div><div style="text-align:right"><div style="font-size:calc(10px * var(--fscale));color:var(--text-secondary)">'+a.a+'</div><div style="font-size:calc(11px * var(--fscale));font-weight:500;color:'+sev+'">'+a.d+' dias</div></div></div>';}).join('');
   }
 }
 
